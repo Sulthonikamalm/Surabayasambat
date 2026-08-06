@@ -18,7 +18,7 @@ import {
   shortText,
   statusLabel,
   statusTone,
-} from "../format.js?v=20260718-03";
+} from "../format.js";
 
 const ACTIVE_STATUSES = new Set(["QUEUED", "RUNNING", "STOPPING", "PENDING"]);
 const FINAL_STATUSES = new Set(["COMPLETED", "SUCCEEDED", "FAILED", "STOPPED", "CANCELLED", "PARTIAL"]);

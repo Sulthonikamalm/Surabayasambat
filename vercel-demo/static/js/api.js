@@ -1,11 +1,35 @@
 /**
  * Demo API layer for Vercel static deployment.
  * 
- * Routes API calls to static JSON files served by Vercel rewrites.
+ * Routes API calls to static JSON files served by Vercel rewrites or direct fallback.
  * POST/PUT/DELETE calls are intercepted and return demo-mode responses.
  */
 
 const DEMO_MODE = true;
+
+const DIRECT_JSON_MAP = {
+  "/api/analytics/dashboard": "/api/analytics_dashboard.json",
+  "/api/analytics/summary": "/api/analytics_summary.json",
+  "/api/acquisition/status": "/api/acquisition_status.json",
+  "/api/acquisition/sources": "/api/acquisition_sources.json",
+  "/api/acquisition/usage": "/api/usage.json",
+  "/api/acquisition/monitoring-settings": "/api/monitoring-settings.json",
+  "/api/acquisition/runs": "/api/acquisition_runs_page.json",
+  "/api/acquisition/posts": "/api/posts.json",
+  "/api/acquisition/comments": "/api/acquisition_comments.json",
+  "/api/system/ai-status": "/api/ai-status.json",
+  "/api/system/analysis-progress": "/api/analysis-progress.json",
+  "/api/system/analysis-audit": "/api/analysis-audit.json",
+  "/api/health": "/api/health.json",
+  "/api/status": "/api/status.json",
+  "/api/sync-status": "/api/sync-status.json",
+  "/api/sources": "/api/sources.json",
+  "/api/usage": "/api/usage.json",
+  "/api/comments": "/api/comments.json",
+  "/api/posts": "/api/posts.json",
+  "/api/dashboard-init": "/api/dashboard-init.json",
+  "/api/geospatial/candidates": "/api/geospatial_candidates.json",
+};
 
 function errorMessage(body, status) {
   const detail = body?.detail ?? body?.message ?? body?.error;
@@ -35,15 +59,12 @@ export function withQuery(path, params = {}) {
 
 /**
  * Map API paths to static JSON file paths.
- * Vercel rewrites handle most of this, but for paginated dashboard
- * we need to pick the right JSON file based on the page param.
  */
 function resolveStaticPath(path) {
   const url = new URL(path, window.location.origin);
   const pathname = url.pathname;
   const page = url.searchParams.get("page");
 
-  // Dashboard pagination — pick pre-generated page files
   if (pathname === "/api/analytics/dashboard") {
     const pageNum = parseInt(page, 10);
     if (pageNum > 1 && pageNum <= 5) {
@@ -52,8 +73,10 @@ function resolveStaticPath(path) {
     return `/api/analytics_dashboard.json`;
   }
 
-  // For all other paths, Vercel rewrites will handle the mapping
-  // But as a fallback, try the direct path
+  if (DIRECT_JSON_MAP[pathname]) {
+    return DIRECT_JSON_MAP[pathname];
+  }
+
   return pathname;
 }
 
@@ -64,7 +87,6 @@ export async function api(path, options = {}) {
   if (DEMO_MODE && method !== "GET") {
     window.dispatchEvent(new CustomEvent("surabayasambat:connection", { detail: { reachable: true } }));
 
-    // Return mock responses for write operations
     if (path.includes("/api/system/ai-status") && method === "PUT") {
       return { ai_enabled: false, model_connected: false, demo_mode: true };
     }
@@ -93,13 +115,12 @@ export async function api(path, options = {}) {
     return { success: true, demo_mode: true };
   }
 
-  // For GET requests, resolve to static JSON path
   const resolvedPath = resolveStaticPath(path);
 
   const headers = new Headers(options.headers || {});
   const request = { ...options, headers };
   delete request.json;
-  delete request.method; // Force GET
+  delete request.method;
 
   let response;
   try {

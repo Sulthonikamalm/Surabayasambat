@@ -4,7 +4,6 @@
   "description": "SurabayaSambat - Platform monitoring dan analisis masalah kota Surabaya berbasis AI",
   "private": true,
   "scripts": {
-    "dev": "npx serve .",
-    "build": "echo 'Static site - no build needed'"
+    "dev": "npx serve ."
   }
 }

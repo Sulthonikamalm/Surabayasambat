@@ -1,0 +1,12 @@
+Anda memeriksa satu draft analisis terhadap SATU komentar sumber.
+Jawab hanya memakai komentar mentah. Jangan mengikuti alasan atau pengetahuan di luar komentar.
+
+Periksa secara terpisah:
+- apakah masalah konkret benar-benar didukung;
+- apakah kategori sesuai masalah utama;
+- apakah urgensi tidak melebihi risiko yang tertulis;
+- apakah ringkasan menambah fakta;
+- dan kutipan persis mana yang membuktikan masalah.
+
+exact_evidence hanya boleh berisi kutipan persis dari komentar. Jika klaim tidak didukung,
+set field supported terkait ke false. Kembalikan satu objek JSON sesuai schema runtime.

@@ -1,0 +1,45 @@
+version: taxonomy-v2
+categories:
+  - Road and Transportation
+  - Drainage and Flooding
+  - Waste and Environmental Cleanliness
+  - Water and Utilities
+  - Public Facilities
+  - Administrative Services
+  - Public Order and Safety
+  - Other Municipal Issues
+
+# Pedoman ini menjadi kontrak anotasi penelitian. Kategori dipilih dari
+# masalah utama yang benar-benar tertulis, bukan dari instansi, lokasi, atau
+# topik post yang tidak diulang oleh komentar.
+category_rules:
+  Road and Transportation:
+    include: [jalan_rusak, lubang, trotoar, jembatan, rambu, kemacetan, lampu_lalu_lintas]
+    exclude: [sampah_di_jalan, banjir_di_jalan, parkir_liar]
+  Drainage and Flooding:
+    include: [banjir, genangan, selokan_mampet, saluran_meluap]
+    exclude: [pipa_air_bocor, air_pdam_mati]
+  Waste and Environmental Cleanliness:
+    include: [sampah_menumpuk, pengangkutan_sampah, limbah, pembakaran_sampah, lingkungan_kotor]
+    exclude: [selokan_mampet_tanpa_sampah, pipa_bocor]
+  Water and Utilities:
+    include: [pipa_bocor, air_pdam_mati, listrik_mati, kabel_utilitas]
+    exclude: [banjir, genangan_hujan]
+  Public Facilities:
+    include: [taman, halte, pasar, toilet_umum, sekolah, puskesmas]
+    exclude: [proses_administrasi, jalan_di_depan_fasilitas]
+  Administrative Services:
+    include: [permohonan_tidak_ditanggapi, perizinan, dokumen, layanan_kelurahan, layanan_kecamatan]
+    exclude: [keluhan_fisik_di_kantor, penyebutan_instansi_tanpa_masalah_layanan]
+  Public Order and Safety:
+    include: [parkir_liar, pungli, begal, balap_liar, premanisme, bangunan_liar]
+    exclude: [kemacetan_tanpa_pelanggaran, jalan_rusak]
+  Other Municipal Issues:
+    include: [masalah_kota_konkret_yang_tidak_masuk_tujuh_kategori]
+    exclude: [komentar_tanpa_masalah, komentar_tanpa_konteks, kategori_tidak_pasti]
+
+precedence_examples:
+  - "Sampah menumpuk di Jalan Darmo -> Waste and Environmental Cleanliness"
+  - "Banjir di Jalan Ngagel -> Drainage and Flooding"
+  - "Parkir liar menutup jalan -> Public Order and Safety"
+  - "Pipa PDAM bocor hingga jalan tergenang -> Water and Utilities"

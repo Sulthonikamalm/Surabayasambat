@@ -1,0 +1,2 @@
+"""Verified complaint case domain."""
+

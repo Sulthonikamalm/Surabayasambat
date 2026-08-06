@@ -1,0 +1,10 @@
+.env
+.git
+.pytest_cache
+__pycache__
+*.pyc
+data/*.db*
+data/exports
+data/annotations
+baseline/runtime_copy
+baseline/runtime_logs

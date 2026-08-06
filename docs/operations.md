@@ -1,0 +1,92 @@
+# Runbook operasi
+
+## Startup satu aplikasi
+
+Cara normal untuk mitra adalah menjalankan `run_surabayasambat.bat`. File ini memilih Python 3.11/3.12, memeriksa dependency, menjalankan migrasi database, mencoba menyalakan Ollama bila terpasang, memeriksa model Sahabat-AI, memeriksa konfigurasi Apify, menjalankan FastAPI, dan membuka browser.
+
+Persiapan pertama kali:
+
+```powershell
+Copy-Item .env.example .env
+python -m pip install -e ".[test]"
+python scripts\migrate_old_data.py
+ollama pull csalab/sahabatai1:llama3_instruct_Q4_K_M
+```
+
+Isi minimal satu token Apify aktif pada `APIFY_TOKEN_1` untuk pengambilan data baru. Token kedua dan ketiga bersifat cadangan. Jangan memakai kembali token legacy yang pernah tersimpan di ZIP/repository; rotasi token tersebut terlebih dahulu.
+
+Untuk pengembang, startup setara adalah:
+
+```powershell
+python scripts\runtime_preflight.py
+python run.py
+```
+
+Periksa:
+
+- `http://127.0.0.1:8000/api/health`
+- `http://127.0.0.1:8000/api/intelligence/health`
+- `http://127.0.0.1:8000/api/acquisition/health`
+- `http://127.0.0.1:8000/api/system/ai-status`
+
+Hentikan server dengan `Ctrl+C`. Lifecycle aplikasi menghentikan scheduler akuisisi/analisis dan melepas koneksi database.
+
+## Bila server langsung berhenti
+
+Jika `python run.py` kembali ke prompt tanpa traceback, cek apakah port sudah dimiliki proses lain:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen
+```
+
+Hentikan hanya proses yang memang Anda jalankan. Alternatifnya ubah `APP_PORT` dan `CORS_ORIGINS` di `.env`, lalu buka port baru tersebut.
+
+Jangan menjalankan beberapa worker dengan scheduler aktif terhadap database yang sama. Runtime ini ditujukan sebagai satu proses lokal dan tidak membutuhkan Redis, Kafka, atau microservice tambahan.
+
+## Status komponen
+
+Kegagalan satu komponen tidak boleh merusak data komponen lain:
+
+- Apify belum dikonfigurasi: dashboard dan analisis data yang sudah ada tetap dapat dipakai, tetapi **Ambil Data Terbaru** akan gagal dengan pesan yang jelas.
+- Ollama/model tidak tersambung: scraping tetap berjalan; komentar baru tersimpan, sementara proses AI dijeda atau memakai jalur kegagalan/fallback yang diaudit.
+- Nominatim gagal: prediksi tetap tersimpan dengan lokasi `NOT_FOUND`/belum pasti dan tanpa koordinat palsu.
+- Browser ditutup: server tetap berjalan sampai terminal ditutup atau `Ctrl+C` ditekan.
+
+Status AI disimpan pada database. Mengubah toggle tidak mengantrekan seluruh data lama. Tombol **Analisis Data Sekarang** memulai batch eksplisit (default 10, maksimum 50 melalui API).
+
+## Monitoring otomatis
+
+Pengaturan `monitoring_enabled`, interval, jumlah post per sumber, dan komentar per post tersimpan di database melalui:
+
+```text
+GET /api/acquisition/monitoring-settings
+PUT /api/acquisition/monitoring-settings
+```
+
+Satu coordinator melakukan discovery post, relevance scoring, antrean, scraping komentar, deduplikasi, dan penyimpanan. Tombol hentikan meminta proses aktif berhenti secara aman; hasil yang sudah committed tidak dibuang.
+
+## Geocoding dan privasi
+
+Dengan `EXTERNAL_GEOCODING_ENABLED=true`, teks lokasi yang diekstraksi dikirim ke Nominatim. Modul geospatial:
+
+1. menormalisasi variasi `Jl.`, `Jln.`, `Jalan`, kecamatan, dan kelurahan;
+2. mencari gazetteer lokal lebih dahulu;
+3. membatasi dan memvalidasi kandidat Nominatim ke Surabaya;
+4. menyimpan provider, confidence, status, dan kandidat terpilih;
+5. hanya mengeluarkan koordinat untuk hasil presisi dengan confidence memadai.
+
+Matikan external geocoding bila kebijakan organisasi tidak mengizinkan pengiriman potongan lokasi. Sistem tetap hidup, tetapi hanya kandidat gazetteer lokal yang tersedia.
+
+## Secrets dan keamanan
+
+- `.env` dan database runtime di-ignore; endpoint tidak mengembalikan nilai token.
+- Jangan menaruh token pada screenshot, log pengujian, atau commit.
+- Batasi aplikasi ke localhost. Runtime belum dilengkapi autentikasi/otorisasi production, HTTPS, rate limiting, atau kebijakan akses publik.
+- Sebelum deployment jaringan nyata, tetapkan lawful basis, retention, deletion policy, dan kontrol akses untuk komentar serta account publik.
+- Frontend membangun teks pengguna melalui DOM aman; tetap jangan menganggap URL atau konten sumber sebagai tepercaya.
+
+## Backup dan recovery
+
+Baseline dan `baseline/runtime_copy/` adalah bukti historis dan tidak boleh diedit. Sebelum perubahan database besar, salin file database ke `data/backups/`. Migrasi Alembic dan `scripts/migrate_old_data.py` dirancang idempoten.
+
+Jika database target harus dibangun ulang, gunakan file database target baru, jalankan migrasi, lalu migrator legacy. Periksa `data/migration/rejected_rows.csv` sebelum hasil dianggap lengkap. Jangan mengedit CSV/SQLite baseline untuk membuat hitungan tampak sesuai.

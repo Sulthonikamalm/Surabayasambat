@@ -1,0 +1,940 @@
+version: 1
+places:
+  # === JALAN UTAMA ===
+  - name: Jalan Ngagel
+    aliases: [Ngagel, Jl Ngagel]
+    type: street
+    latitude: -7.2907
+    longitude: 112.7455
+  - name: Jalan Tunjungan
+    aliases: [Tunjungan, Jl Tunjungan]
+    type: street
+    latitude: -7.2594
+    longitude: 112.7390
+  - name: Jalan Darmo
+    aliases: [Darmo, Raya Darmo, Jl Darmo]
+    type: street
+    latitude: -7.2894
+    longitude: 112.7332
+  - name: Jalan Manukan
+    aliases: [Manukan, Manukan Sememi, Jalan Manukan Sememi]
+    type: street
+    latitude: -7.2611
+    longitude: 112.6724
+  - name: Jalan Raya Banjar Sugihan
+    aliases: [Banjar Sugihan, Raya Banjar Sugihan]
+    type: street
+    latitude: -7.2540
+    longitude: 112.6585
+  - name: Jalan Pulo Wonokromo
+    aliases: [Pulo Wonokromo, Jl Pulo Wonokromo]
+    type: street
+    latitude: -7.3016
+    longitude: 112.7344
+  - name: Jalan Kyai Abdul Karim
+    aliases: [Kyai Abdul Karim, Jalan Kyai Abdul Karim Rungkut, Kyai Abdul Karim Rungkut Menanggal]
+    type: street
+    latitude: -7.3392
+    longitude: 112.7729
+  - name: Jalan Kedungdoro
+    aliases: [Kedungdoro, Jl Kedungdoro, Jl. Kedungdoro]
+    type: street
+    latitude: -7.2636
+    longitude: 112.7384
+  - name: Jalan Pasar Kembang
+    aliases: [Pasar Kembang, Jl Pasar Kembang, Jl. Pasar Kembang]
+    type: street
+    latitude: -7.2611
+    longitude: 112.7356
+  - name: Jalan Basuki Rahmat
+    aliases: [Basuki Rahmat, Jl Basuki Rahmat, Jl. Basuki Rahmat]
+    type: street
+    latitude: -7.2665
+    longitude: 112.7422
+  - name: Jalan Pemuda
+    aliases: [Pemuda, Jl Pemuda, Jl. Pemuda]
+    type: street
+    latitude: -7.2667
+    longitude: 112.7510
+  - name: Jalan Ahmad Yani
+    aliases: [Ahmad Yani, Jl Ahmad Yani, Jl. Ahmad Yani, A. Yani]
+    type: street
+    latitude: -7.3162
+    longitude: 112.7334
+  - name: Jalan Mayjen Sungkono
+    aliases: [Mayjen Sungkono, Mayjend Sungkono, Jl Mayjen Sungkono, Sungkono]
+    type: street
+    latitude: -7.2917
+    longitude: 112.7128
+  - name: Jalan Raya Gubeng
+    aliases: [Gubeng, Raya Gubeng, Jl. Gubeng]
+    type: street
+    latitude: -7.2726
+    longitude: 112.7520
+  - name: Jalan Dupak
+    aliases: [Dupak, Jl Dupak, Jl. Dupak]
+    type: street
+    latitude: -7.2464
+    longitude: 112.7190
+  - name: Jalan Kalianak
+    aliases: [Kalianak, Jl Kalianak, Jl. Kalianak, Raya Kalianak]
+    type: street
+    latitude: -7.2297
+    longitude: 112.7064
+  - name: Jalan Diponegoro
+    aliases: [Diponegoro, Jl Diponegoro, Jl. Diponegoro]
+    type: street
+    latitude: -7.2761
+    longitude: 112.7432
+  - name: Jalan Embong Malang
+    aliases: [Embong Malang, Jl Embong Malang]
+    type: street
+    latitude: -7.2616
+    longitude: 112.7372
+  - name: Jalan Raya Kenjeran
+    aliases: [Kenjeran, Raya Kenjeran, Jl. Kenjeran]
+    type: street
+    latitude: -7.2440
+    longitude: 112.7714
+  - name: Jalan Raya Darmo Permai
+    aliases: [Darmo Permai, Jl. Darmo Permai]
+    type: street
+    latitude: -7.2840
+    longitude: 112.7145
+  - name: Jalan Wonokromo
+    aliases: [Wonokromo, Jl Wonokromo, Raya Wonokromo]
+    type: street
+    latitude: -7.3017
+    longitude: 112.7370
+  - name: Jalan Kertajaya
+    aliases: [Kertajaya, Jl Kertajaya, Jl. Kertajaya]
+    type: street
+    latitude: -7.2735
+    longitude: 112.7630
+  - name: Jalan Dharmahusada
+    aliases: [Dharmahusada, Jl Dharmahusada, Jl. Dharmahusada]
+    type: street
+    latitude: -7.2648
+    longitude: 112.7705
+  - name: Jalan Mulyosari
+    aliases: [Mulyosari, Jl Mulyosari, Jl. Mulyosari]
+    type: street
+    latitude: -7.2560
+    longitude: 112.7875
+  - name: Jalan Raya Menganti
+    aliases: [Menganti, Raya Menganti]
+    type: street
+    latitude: -7.2975
+    longitude: 112.6451
+  - name: Jalan Rungkut Industri
+    aliases: [Rungkut Industri, SIER, Jl. Rungkut Industri]
+    type: street
+    latitude: -7.3285
+    longitude: 112.7615
+  - name: Jalan Raya Wiyung
+    aliases: [Wiyung, Raya Wiyung, Jl. Wiyung]
+    type: street
+    latitude: -7.3155
+    longitude: 112.6977
+
+  # === KECAMATAN ===
+  - name: Rungkut
+    aliases: [Kecamatan Rungkut]
+    type: district
+    latitude: -7.3305
+    longitude: 112.7818
+  - name: Gunung Anyar
+    aliases: [Kecamatan Gunung Anyar, Gununganyar]
+    type: district
+    latitude: -7.3384
+    longitude: 112.7977
+  - name: Wonokromo
+    aliases: [Kecamatan Wonokromo]
+    type: district
+    latitude: -7.3022
+    longitude: 112.7341
+  - name: Gubeng
+    aliases: [Kecamatan Gubeng]
+    type: district
+    latitude: -7.2783
+    longitude: 112.7580
+  - name: Kenjeran
+    aliases: [Kecamatan Kenjeran]
+    type: district
+    latitude: -7.2375
+    longitude: 112.7891
+  - name: Tegalsari
+    aliases: [Kecamatan Tegalsari]
+    type: district
+    latitude: -7.2685
+    longitude: 112.7380
+  - name: Sawahan
+    aliases: [Kecamatan Sawahan]
+    type: district
+    latitude: -7.2680
+    longitude: 112.7250
+  - name: Genteng
+    aliases: [Kecamatan Genteng]
+    type: district
+    latitude: -7.2580
+    longitude: 112.7430
+  - name: Bubutan
+    aliases: [Kecamatan Bubutan]
+    type: district
+    latitude: -7.2487
+    longitude: 112.7315
+  - name: Tambaksari
+    aliases: [Kecamatan Tambaksari]
+    type: district
+    latitude: -7.2581
+    longitude: 112.7620
+  - name: Sukolilo
+    aliases: [Kecamatan Sukolilo]
+    type: district
+    latitude: -7.2908
+    longitude: 112.7845
+  - name: Mulyorejo
+    aliases: [Kecamatan Mulyorejo]
+    type: district
+    latitude: -7.2650
+    longitude: 112.7870
+  - name: Semampir
+    aliases: [Kecamatan Semampir]
+    type: district
+    latitude: -7.2295
+    longitude: 112.7500
+  - name: Pabean Cantian
+    aliases: [Kecamatan Pabean Cantian, Pabean Cantikan]
+    type: district
+    latitude: -7.2330
+    longitude: 112.7380
+  - name: Krembangan
+    aliases: [Kecamatan Krembangan]
+    type: district
+    latitude: -7.2370
+    longitude: 112.7215
+  - name: Asemrowo
+    aliases: [Kecamatan Asemrowo]
+    type: district
+    latitude: -7.2430
+    longitude: 112.6990
+  - name: Tandes
+    aliases: [Kecamatan Tandes]
+    type: district
+    latitude: -7.2570
+    longitude: 112.6840
+  - name: Sukomanunggal
+    aliases: [Kecamatan Sukomanunggal]
+    type: district
+    latitude: -7.2750
+    longitude: 112.7060
+  - name: Benowo
+    aliases: [Kecamatan Benowo]
+    type: district
+    latitude: -7.2320
+    longitude: 112.6440
+  - name: Pakal
+    aliases: [Kecamatan Pakal]
+    type: district
+    latitude: -7.2430
+    longitude: 112.6190
+  - name: Sambikerep
+    aliases: [Kecamatan Sambikerep]
+    type: district
+    latitude: -7.2780
+    longitude: 112.6580
+  - name: Lakarsantri
+    aliases: [Kecamatan Lakarsantri]
+    type: district
+    latitude: -7.2950
+    longitude: 112.6470
+  - name: Wiyung
+    aliases: [Kecamatan Wiyung]
+    type: district
+    latitude: -7.3120
+    longitude: 112.6970
+  - name: Karangpilang
+    aliases: [Kecamatan Karangpilang]
+    type: district
+    latitude: -7.3290
+    longitude: 112.7020
+  - name: Jambangan
+    aliases: [Kecamatan Jambangan]
+    type: district
+    latitude: -7.3270
+    longitude: 112.7230
+  - name: Gayungan
+    aliases: [Kecamatan Gayungan]
+    type: district
+    latitude: -7.3200
+    longitude: 112.7340
+  - name: Dukuh Pakis
+    aliases: [Kecamatan Dukuh Pakis, Dukuhpakis]
+    type: district
+    latitude: -7.2870
+    longitude: 112.7160
+  - name: Wonocolo
+    aliases: [Kecamatan Wonocolo]
+    type: district
+    latitude: -7.3180
+    longitude: 112.7490
+  - name: Tenggilis Mejoyo
+    aliases: [Kecamatan Tenggilis Mejoyo, Tenggilis]
+    type: district
+    latitude: -7.3180
+    longitude: 112.7630
+  - name: Bulak
+    aliases: [Kecamatan Bulak]
+    type: district
+    latitude: -7.2340
+    longitude: 112.7900
+
+  # === KELURAHAN ===
+  - name: Balongsari
+    aliases: [Kelurahan Balongsari, Balongsari Krajan]
+    type: village
+    latitude: -7.2560
+    longitude: 112.6791
+  - name: Kebonsari
+    aliases: [Kelurahan Kebonsari]
+    type: village
+    latitude: -7.3266
+    longitude: 112.7149
+  - name: Kedungdoro
+    aliases: [Kelurahan Kedungdoro]
+    type: village
+    latitude: -7.2636
+    longitude: 112.7384
+
+  # === LANDMARK & TEMPAT PENTING ===
+  - name: Kali Jagir
+    aliases: [Jagir, Sungai Jagir]
+    type: landmark
+    latitude: -7.3002
+    longitude: 112.7395
+  - name: Tugu Pahlawan
+    aliases: [Monumen Tugu Pahlawan]
+    type: landmark
+    latitude: -7.2458
+    longitude: 112.7378
+  - name: Balai Kota Surabaya
+    aliases: [Balai Kota, Pemkot Surabaya]
+    type: landmark
+    latitude: -7.2592
+    longitude: 112.7468
+  - name: Pasar Turi
+    aliases: [Stasiun Pasar Turi]
+    type: landmark
+    latitude: -7.2481
+    longitude: 112.7312
+  - name: Gelora Bung Tomo
+    aliases: [GBT, Stadion GBT]
+    type: landmark
+    latitude: -7.2253
+    longitude: 112.6221
+  - name: Taman Bungkul
+    aliases: [Bungkul, Taman Bungkul Surabaya]
+    type: landmark
+    latitude: -7.2913
+    longitude: 112.7376
+  - name: Kebun Binatang Surabaya
+    aliases: [KBS, Bonbin Surabaya, Kebun Binatang]
+    type: landmark
+    latitude: -7.2940
+    longitude: 112.7361
+  - name: Tunjungan Plaza
+    aliases: [TP, Tunjungan Plaza Surabaya]
+    type: landmark
+    latitude: -7.2631
+    longitude: 112.7386
+  - name: Pakuwon Mall
+    aliases: [Pakuwon Trade Center, PTC]
+    type: landmark
+    latitude: -7.2865
+    longitude: 112.6710
+  - name: Galaxy Mall
+    aliases: [Galaxy Mall Surabaya]
+    type: landmark
+    latitude: -7.2872
+    longitude: 112.7767
+  - name: Ciputra World Surabaya
+    aliases: [Ciputra World, CWS]
+    type: landmark
+    latitude: -7.2928
+    longitude: 112.7120
+  - name: ITS Surabaya
+    aliases: [Institut Teknologi Sepuluh Nopember, ITS, Kampus ITS]
+    type: landmark
+    latitude: -7.2816
+    longitude: 112.7945
+  - name: Universitas Airlangga
+    aliases: [UNAIR, Kampus Airlangga, Unair Surabaya]
+    type: landmark
+    latitude: -7.2734
+    longitude: 112.7617
+  - name: Terminal Purabaya
+    aliases: [Purabaya, Terminal Bungurasih, Bungurasih]
+    type: landmark
+    latitude: -7.3387
+    longitude: 112.7289
+  - name: Stasiun Surabaya Gubeng
+    aliases: [Stasiun Gubeng, Gubeng Station]
+    type: landmark
+    latitude: -7.2658
+    longitude: 112.7528
+  - name: Pelabuhan Tanjung Perak
+    aliases: [Tanjung Perak, Pelabuhan Perak]
+    type: landmark
+    latitude: -7.2013
+    longitude: 112.7330
+  - name: RSUD Dr. Soetomo
+    aliases: [RS Soetomo, RSUD Soetomo, Rumah Sakit Soetomo]
+    type: landmark
+    latitude: -7.2720
+    longitude: 112.7565
+  - name: Jembatan Suramadu
+    aliases: [Suramadu, Jembatan Suramadu Surabaya]
+    type: landmark
+    latitude: -7.1916
+    longitude: 112.7783
+  - name: Sungai Kalimas
+    aliases: [Kalimas, Kali Mas]
+    type: landmark
+    latitude: -7.2483
+    longitude: 112.7413
+  - name: Masjid Al-Akbar Surabaya
+    aliases: [Masjid Agung Surabaya, Al Akbar, MAS]
+    type: landmark
+    latitude: -7.3376
+    longitude: 112.7166
+  - name: Rumah Makan Apeng
+    aliases: [RM Apeng, RM. Apeng, Apeng Kedungdoro, Apeng, Parkiran Apeng, Parkiran RM Apeng, Parkiran RM. Apeng]
+    type: poi
+    latitude: -7.2653
+    longitude: 112.7378
+  - name: Pasar Keputran
+    aliases: [Keputran, Pasar Keputran Surabaya]
+    type: poi
+    latitude: -7.2683
+    longitude: 112.7440
+  - name: Pasar Genteng
+    aliases: [Genteng Market]
+    type: poi
+    latitude: -7.2570
+    longitude: 112.7410
+  - name: Pasar Kapasan
+    aliases: [Kapasan]
+    type: poi
+    latitude: -7.2432
+    longitude: 112.7448
+  - name: Pasar Atom
+    aliases: [Atom, Pasar Atom Surabaya]
+    type: poi
+    latitude: -7.2485
+    longitude: 112.7335
+  - name: Pasar Atum
+    aliases: [Atum, Pasar Atum Surabaya]
+    type: poi
+    latitude: -7.2478
+    longitude: 112.7340
+
+  # === SUNGAI & SALURAN (penting untuk keluhan banjir/drainase) ===
+  - name: Kali Surabaya
+    aliases: [Sungai Surabaya, Kali Surabaya]
+    type: landmark
+    latitude: -7.2565
+    longitude: 112.6815
+  - name: Kali Jagir
+    aliases: [Jagir, Sungai Jagir, Kali Jagir Wonokromo]
+    type: landmark
+    latitude: -7.3002
+    longitude: 112.7395
+  - name: Kali Wonokromo
+    aliases: [Sungai Wonokromo, Kali Wonokromo]
+    type: landmark
+    latitude: -7.3010
+    longitude: 112.7370
+  - name: Kali Kedurus
+    aliases: [Sungai Kedurus, Kedurus]
+    type: landmark
+    latitude: -7.3090
+    longitude: 112.7080
+  - name: Kali Kalidami
+    aliases: [Kalidami, Sungai Kalidami]
+    type: landmark
+    latitude: -7.2670
+    longitude: 112.7660
+  - name: Kali Perbatasan
+    aliases: [Sungai Perbatasan, Kali Perbatasan]
+    type: landmark
+    latitude: -7.2590
+    longitude: 112.6620
+  - name: Kali Greges
+    aliases: [Sungai Greges, Greges]
+    type: landmark
+    latitude: -7.2370
+    longitude: 112.7080
+  - name: Kali Bokor
+    aliases: [Sungai Bokor, Bokor]
+    type: landmark
+    latitude: -7.3170
+    longitude: 112.7620
+  - name: Kali Rungkut
+    aliases: [Sungai Rungkut]
+    type: landmark
+    latitude: -7.3280
+    longitude: 112.7680
+  - name: Kali Kenjeran
+    aliases: [Sungai Kenjeran]
+    type: landmark
+    latitude: -7.2400
+    longitude: 112.7850
+
+  # === FLYOVER & JEMBATAN ===
+  - name: Flyover Jemursari
+    aliases: [Jemursari, Flyover Jemursari Ahmad Yani]
+    type: landmark
+    latitude: -7.3220
+    longitude: 112.7360
+  - name: Flyover Wonokromo
+    aliases: [Flyover WR Supratman, Jembatan Wonokromo]
+    type: landmark
+    latitude: -7.2985
+    longitude: 112.7375
+  - name: Flyover Dupak
+    aliases: [Dupak Flyover]
+    type: landmark
+    latitude: -7.2470
+    longitude: 112.7190
+  - name: Jembatan Merah
+    aliases: [Red Bridge, Jembatan Merah Surabaya]
+    type: landmark
+    latitude: -7.2432
+    longitude: 112.7365
+  - name: Jembatan Petekan
+    aliases: [Petekan]
+    type: landmark
+    latitude: -7.2330
+    longitude: 112.7290
+
+  # === RUMAH SAKIT ===
+  - name: RSUD Dr. Soewandhie
+    aliases: [RS Soewandhie, RSUD Soewandhie, RS Dr Soewandhie]
+    type: landmark
+    latitude: -7.2530
+    longitude: 112.7580
+  - name: RS Universitas Airlangga
+    aliases: [RSUA, RS UNAIR, Rumah Sakit Airlangga]
+    type: landmark
+    latitude: -7.2740
+    longitude: 112.7630
+  - name: RS PHC Surabaya
+    aliases: [RS PHC, Rumah Sakit PHC]
+    type: landmark
+    latitude: -7.2240
+    longitude: 112.7310
+  - name: RS National Hospital
+    aliases: [National Hospital, RS National]
+    type: landmark
+    latitude: -7.2900
+    longitude: 112.7950
+  - name: RSAL Dr. Ramelan
+    aliases: [RS Ramelan, RSAL Surabaya]
+    type: landmark
+    latitude: -7.2930
+    longitude: 112.7460
+
+  # === PERUMAHAN & AREA POPULER ===
+  - name: Pakuwon City
+    aliases: [Pakuwon City Surabaya, Laguna, Pakuwon]
+    type: poi
+    latitude: -7.2650
+    longitude: 112.7920
+  - name: CitraLand Surabaya
+    aliases: [CitraLand, Citraland, Citra Land]
+    type: poi
+    latitude: -7.2880
+    longitude: 112.6550
+  - name: Pantai Kenjeran
+    aliases: [Kenjeran Park, Pantai Kenjeran Surabaya, THP Kenjeran]
+    type: poi
+    latitude: -7.2310
+    longitude: 112.7950
+  - name: Dolly
+    aliases: [Eks Dolly, Gang Dolly, Putat Jaya]
+    type: poi
+    latitude: -7.2780
+    longitude: 112.7260
+  - name: Perak
+    aliases: [Perak Surabaya, Jalan Perak]
+    type: poi
+    latitude: -7.2210
+    longitude: 112.7350
+  - name: Ampel
+    aliases: [Kampung Ampel, Masjid Ampel]
+    type: poi
+    latitude: -7.2310
+    longitude: 112.7430
+  - name: Kota Lama Surabaya
+    aliases: [Kota Lama, Kota Tua Surabaya]
+    type: poi
+    latitude: -7.2440
+    longitude: 112.7370
+
+  # === KELURAHAN/AREA tambahan dari data keluhan nyata ===
+  - name: Keputih
+    aliases: [Keputih Surabaya, Kel Keputih]
+    type: area
+    latitude: -7.2923
+    longitude: 112.7960
+  - name: Menur
+    aliases: [Menur Pumpungan, Menur Surabaya]
+    type: area
+    latitude: -7.2850
+    longitude: 112.7600
+  - name: Peneleh
+    aliases: [Peneleh Surabaya]
+    type: area
+    latitude: -7.2520
+    longitude: 112.7450
+  - name: Bulak Banteng
+    aliases: [Bulak Banteng Surabaya]
+    type: area
+    latitude: -7.2260
+    longitude: 112.7540
+  - name: Wonokromo
+    aliases: [Wonokromo Surabaya]
+    type: area
+    latitude: -7.2990
+    longitude: 112.7380
+  - name: Gubeng
+    aliases: [Gubeng Surabaya, Kec Gubeng]
+    type: area
+    latitude: -7.2722
+    longitude: 112.7520
+  - name: Karah
+    aliases: [Karah Surabaya, Bibis Karah]
+    type: area
+    latitude: -7.3180
+    longitude: 112.7180
+  - name: Tenggumung
+    aliases: [Tenggumung Surabaya]
+    type: area
+    latitude: -7.2370
+    longitude: 112.7510
+  - name: Kedinding
+    aliases: [Kedinding Surabaya, Pondok Kedinding]
+    type: area
+    latitude: -7.2360
+    longitude: 112.7620
+
+  # === JALAN tambahan dari data keluhan nyata ===
+  - name: Jalan Margorejo
+    aliases: [Margorejo, Margorejo Indah, Jl Margorejo]
+    type: street
+    latitude: -7.3130
+    longitude: 112.7410
+  - name: Jalan Tenggilis
+    aliases: [Tenggilis, Raya Tenggilis, Jl Tenggilis]
+    type: street
+    latitude: -7.3200
+    longitude: 112.7500
+  - name: Jalan Tanjungsari
+    aliases: [Tanjungsari, Jl Tanjungsari]
+    type: street
+    latitude: -7.2490
+    longitude: 112.6830
+  - name: Jalan Tambak Osowilangon
+    aliases: [Tambak Osowilangon, Jl Tambak Osowilangon]
+    type: street
+    latitude: -7.2230
+    longitude: 112.7000
+  - name: Jalan Tambak Wedi
+    aliases: [Tambak Wedi, Jl Tambak Wedi]
+    type: street
+    latitude: -7.2260
+    longitude: 112.7620
+  - name: Jalan Sumberrejo
+    aliases: [Sumberrejo, Raya Sumberrejo, Jl Sumberrejo]
+    type: street
+    latitude: -7.2280
+    longitude: 112.6560
+  - name: Jalan Demak
+    aliases: [Demak, Jl Demak]
+    type: street
+    latitude: -7.2480
+    longitude: 112.7220
+  - name: Jalan Kaliwaron
+    aliases: [Kaliwaron, Jl Kaliwaron]
+    type: street
+    latitude: -7.2680
+    longitude: 112.7630
+  - name: Jalan Gebang Putih
+    aliases: [Gebang Putih, Jl Gebang Putih]
+    type: street
+    latitude: -7.2860
+    longitude: 112.7950
+  - name: Jalan Kedung Cowek
+    aliases: [Kedung Cowek, Jl Kedung Cowek]
+    type: street
+    latitude: -7.2380
+    longitude: 112.7680
+  - name: Jalan Tanah Merah
+    aliases: [Tanah Merah, Jl Tanah Merah]
+    type: street
+    latitude: -7.2310
+    longitude: 112.7560
+  - name: Jalan Raya Manyar
+    aliases: [Manyar, Raya Manyar, Jl Manyar]
+    type: street
+    latitude: -7.2860
+    longitude: 112.7610
+  - name: Jalan Achmad Jais
+    aliases: [Achmad Jais, Ahmad Jais, Jl Achmad Jais]
+    type: street
+    latitude: -7.2630
+    longitude: 112.7410
+  - name: Jalan Lontar
+    aliases: [Lontar, Jl Lontar]
+    type: street
+    latitude: -7.2790
+    longitude: 112.7050
+  - name: Jalan Nias
+    aliases: [Nias, Jl Nias]
+    type: street
+    latitude: -7.2660
+    longitude: 112.7330
+  - name: Jalan Platuk Donomulyo
+    aliases: [Platuk Donomulyo, Jl Platuk Donomulyo]
+    type: street
+    latitude: -7.2340
+    longitude: 112.7580
+  - name: Jalan Sepanjang
+    aliases: [Jl Sepanjang, Jalan Sepanjang, Jl. Sepanjang]
+    type: street
+    latitude: -7.2460
+    longitude: 112.7190
+  - name: Jalan Kerangan
+    aliases: [Kerangan, Jl Kerangan]
+    type: street
+    latitude: -7.2720
+    longitude: 112.7540
+  - name: Jalan HR Muhammad
+    aliases: [HR Muhammad, Jl HR Muhammad, Hayam Wuruk]
+    type: street
+    latitude: -7.2810
+    longitude: 112.7070
+  - name: Jalan Kutai
+    aliases: [Kutai, Jl Kutai]
+    type: street
+    latitude: -7.2850
+    longitude: 112.7460
+  - name: Jalan Banyu Urip
+    aliases: [Banyu Urip, Banyu Urip Wetan, Jl Banyu Urip]
+    type: street
+    latitude: -7.2680
+    longitude: 112.7200
+  - name: Jalan Raya Kedungdoro
+    aliases: [Kedungdoro, Raya Kedungdoro, Jl Kedungdoro]
+    type: street
+    latitude: -7.2640
+    longitude: 112.7360
+  - name: Jalan Donorejo
+    aliases: [Donorejo, Jl Donorejo]
+    type: street
+    latitude: -7.2420
+    longitude: 112.7730
+
+  # === POI/LANDMARK tambahan dari data keluhan nyata ===
+  - name: Taman Apsari
+    aliases: [Taman Apsari Surabaya, Jl Taman Apsari]
+    type: landmark
+    latitude: -7.2600
+    longitude: 112.7410
+  - name: Makam Kembang Kuning
+    aliases: [Kembang Kuning, Makam Kembang Kuning Surabaya]
+    type: landmark
+    latitude: -7.2700
+    longitude: 112.7250
+  - name: Sekolah Barunawati
+    aliases: [Barunawati, SMA Barunawati, SMK Barunawati]
+    type: landmark
+    latitude: -7.2270
+    longitude: 112.7350
+  - name: Stasiun Kandangan
+    aliases: [Kandangan, Stasiun Kandangan Surabaya]
+    type: landmark
+    latitude: -7.2520
+    longitude: 112.6530
+  - name: RS Premier Surabaya
+    aliases: [RS Premier, Premier Hospital]
+    type: landmark
+    latitude: -7.3020
+    longitude: 112.7400
+  - name: BG Junction
+    aliases: [BJ Junction, BG Junction Surabaya, Bubutan Junction]
+    type: landmark
+    latitude: -7.2510
+    longitude: 112.7330
+
+  # === TAMBAHAN DEEP SCAN Juli 2026 ===
+  - name: Jalan Margomulyo
+    aliases: [Margomulyo, Jl Margomulyo, Raya Margomulyo, Margomulyo Indah]
+    type: street
+    latitude: -7.2415
+    longitude: 112.6863
+  - name: Manukan Lor
+    aliases: [Manukan Lor, Jl Manukan Lor, Jalan Manukan Lor]
+    type: street
+    latitude: -7.2591
+    longitude: 112.6700
+  - name: Jalan Sepanjang
+    aliases: [Jl Sepanjang, Jl. Sepanjang, Jalan Sepanjang]
+    type: street
+    latitude: -7.2561
+    longitude: 112.6680
+  - name: Kedungdoro
+    aliases: [Kedungdoro, Jl Kedungdoro, Jalan Kedungdoro, kedungdoro]
+    type: street
+    latitude: -7.2667
+    longitude: 112.7361
+  - name: Pasar Kembang
+    aliases: [Pasar Kembang, Kembang, ps kembang]
+    type: landmark
+    latitude: -7.2633
+    longitude: 112.7333
+  - name: Jalan Dupak
+    aliases: [Dupak, Jl Dupak, Raya Dupak, dupak]
+    type: street
+    latitude: -7.2483
+    longitude: 112.7167
+  - name: Jalan Gresik
+    aliases: [Gresik, Jl Gresik, Raya Gresik, jl gresik]
+    type: street
+    latitude: -7.2367
+    longitude: 112.7200
+  - name: Perak
+    aliases: [Perak, Jl Perak, Perak Surabaya, Perak Timur, Perak Barat]
+    type: area
+    latitude: -7.2317
+    longitude: 112.7350
+  - name: Tandes
+    aliases: [Tandes, Kec Tandes, Kecamatan Tandes]
+    type: area
+    latitude: -7.2556
+    longitude: 112.6833
+  - name: Benowo
+    aliases: [Benowo, Kec Benowo, Kecamatan Benowo]
+    type: area
+    latitude: -7.2333
+    longitude: 112.6333
+  - name: Lakarsantri
+    aliases: [Lakarsantri, Kec Lakarsantri, Lakar Santri]
+    type: area
+    latitude: -7.3167
+    longitude: 112.6500
+  - name: Gunung Anyar
+    aliases: [Gunung Anyar, Kec Gunung Anyar, Gununganyar, gunung anyar]
+    type: area
+    latitude: -7.3333
+    longitude: 112.7833
+  - name: Rungkut
+    aliases: [Rungkut, Kec Rungkut, Rungkut Surabaya, rungkut]
+    type: area
+    latitude: -7.3233
+    longitude: 112.7700
+  - name: Jalan Kalibokor
+    aliases: [Kalibokor, Jl Kalibokor, kalibokor]
+    type: street
+    latitude: -7.2917
+    longitude: 112.7583
+  - name: Jalan Jemursari
+    aliases: [Jemursari, Jl Jemursari, Raya Jemursari, jemursari]
+    type: street
+    latitude: -7.3200
+    longitude: 112.7500
+  - name: Jalan Gayung Sari
+    aliases: [Gayung Sari, Gayungsari, gayung sari, jl gayung sari]
+    type: street
+    latitude: -7.3100
+    longitude: 112.7350
+  - name: Jalan Medokan Ayu
+    aliases: [Medokan Ayu, Medokan, medokan ayu, jl medokan ayu]
+    type: street
+    latitude: -7.3283
+    longitude: 112.7833
+  - name: Jalan Kutisari
+    aliases: [Kutisari, Jl Kutisari, kutisari]
+    type: street
+    latitude: -7.3167
+    longitude: 112.7550
+  - name: Semolowaru
+    aliases: [Semolowaru, Jl Semolowaru, semolowaru]
+    type: area
+    latitude: -7.2950
+    longitude: 112.7783
+  - name: Mulyosari
+    aliases: [Mulyosari, Jl Mulyosari, mulyosari, Raya Mulyosari]
+    type: area
+    latitude: -7.2733
+    longitude: 112.7900
+  - name: Jalan Klampis
+    aliases: [Klampis, Jl Klampis, klampis, Klampis Jaya]
+    type: street
+    latitude: -7.2967
+    longitude: 112.7717
+  - name: Jalan Manyar
+    aliases: [Manyar, Jl Manyar, Raya Manyar, manyar]
+    type: street
+    latitude: -7.2883
+    longitude: 112.7617
+  - name: Karang Menjangan
+    aliases: [Karangmenjangan, Karang Menjangan, Jl Karangmenjangan, karang menjangan]
+    type: street
+    latitude: -7.2750
+    longitude: 112.7617
+  - name: Jalan Dharmahusada
+    aliases: [Dharmahusada, Jl Dharmahusada, Dharma Husada, dharmahusada]
+    type: street
+    latitude: -7.2717
+    longitude: 112.7700
+  - name: Jalan Tambak Rejo
+    aliases: [Tambak Rejo, Tambakrejo, tambak rejo, Jl Tambakrejo]
+    type: street
+    latitude: -7.2350
+    longitude: 112.7517
+  - name: Bulak
+    aliases: [Bulak, Kec Bulak, Kecamatan Bulak, bulak]
+    type: area
+    latitude: -7.2367
+    longitude: 112.7833
+  - name: Sukolilo
+    aliases: [Sukolilo, Kec Sukolilo, Kecamatan Sukolilo, sukolilo]
+    type: area
+    latitude: -7.2900
+    longitude: 112.7850
+  - name: Tegalsari
+    aliases: [Tegalsari, Kec Tegalsari, tegalsari]
+    type: area
+    latitude: -7.2750
+    longitude: 112.7350
+  - name: Simokerto
+    aliases: [Simokerto, Kec Simokerto, simokerto]
+    type: area
+    latitude: -7.2417
+    longitude: 112.7533
+  - name: Semampir
+    aliases: [Semampir, Kec Semampir, semampir]
+    type: area
+    latitude: -7.2333
+    longitude: 112.7417
+  - name: Pabean Cantian
+    aliases: [Pabean Cantian, Kec Pabean Cantian, Pabean Cantikan, pabean cantian]
+    type: area
+    latitude: -7.2300
+    longitude: 112.7350
+  - name: Krembangan
+    aliases: [Krembangan, Kec Krembangan, krembangan]
+    type: area
+    latitude: -7.2367
+    longitude: 112.7183

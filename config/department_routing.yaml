@@ -1,0 +1,11 @@
+version: routing-v1
+routes:
+  Road and Transportation: Dinas Perhubungan / DSDABM
+  Drainage and Flooding: DSDABM / BPBD
+  Waste and Environmental Cleanliness: Dinas Lingkungan Hidup
+  Water and Utilities: PDAM / Unit Utilitas Terkait
+  Public Facilities: Dinas Perumahan Rakyat dan Kawasan Permukiman
+  Administrative Services: Unit Layanan Administrasi Terkait
+  Public Order and Safety: Satpol PP / Unit Keamanan Terkait
+  Other Municipal Issues: Command Center untuk verifikasi unit
+

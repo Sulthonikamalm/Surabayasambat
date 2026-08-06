@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126149">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <title>Analisis Masalah — SurabayaSambat</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=1.9.4">
+  <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
+  <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3">
+  <link rel="stylesheet" href="/static/styles.css?v=20260718-01">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div id="offline-banner" class="connection-banner" role="status" hidden>
+    Koneksi terputus. Data terakhir tetap terlihat, tetapi pembaruan belum dapat dilakukan.
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#analysis" aria-label="SurabayaSambat — Analisis Masalah">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-copy">
+          <strong>SurabayaSambat</strong>
+          <small>Monitoring dan analisis masalah kota</small>
+        </span>
+      </a>
+      <nav class="view-tabs" aria-label="Tampilan utama">
+        <a href="#analysis" data-view="analysis">Analisis Masalah</a>
+        <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
+        <a href="#ai-analysis" data-view="ai-analysis">Analisis AI</a>
+      </nav>
+      <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="app-content" class="page-container" aria-live="polite"></div>
+  </main>
+
+  <dialog id="app-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="/static/vendor/leaflet/leaflet.js?v=1.9.4"></script>
+  <script defer src="/static/vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3"></script>
+  <script defer src="/static/vendor/leaflet-heat/leaflet-heat.js?v=0.2.0"></script>
+  <script defer src="/static/vendor/chartjs/chart.umd.min.js?v=4.4.9"></script>
+  <script type="module" src="/static/js/app.js?v=20260718-06"></script>
+</body>
+</html>

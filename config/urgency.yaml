@@ -1,0 +1,11 @@
+version: urgency-v1
+levels:
+  critical:
+    indicators: [immediate_threat_to_life, accident_in_progress, access_isolated, acute_safety_threat]
+  high:
+    indicators: [clear_safety_risk, major_disruption, rapidly_worsening, multiple_people_affected]
+  medium:
+    indicators: [material_disruption, damaged_facility, service_not_functioning]
+  low:
+    indicators: [suggestion, minor_inconvenience, facility_improvement_request]
+

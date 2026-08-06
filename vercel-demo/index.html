@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126149">
+  <meta name="description" content="SurabayaSambat — Platform monitoring dan analisis masalah kota Surabaya berbasis AI. Dashboard interaktif untuk mendeteksi keluhan warga dari komentar media sosial.">
+  <title>Analisis Masalah — SurabayaSambat</title>
+  <!-- Vendor CSS from CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div id="offline-banner" class="connection-banner" role="status" hidden>
+    Koneksi terputus. Data terakhir tetap terlihat, tetapi pembaruan belum dapat dilakukan.
+  </div>
+
+  <!-- Demo Mode Banner -->
+  <div id="demo-banner" style="background: linear-gradient(135deg, #126149 0%, #175cd3 100%); color: white; text-align: center; padding: 10px 16px; font-size: 0.875rem; letter-spacing: 0.02em;">
+    <strong>🎯 Demo Mode</strong> — Data asli dari database SurabayaSambat. Fitur scraping dan analisis AI memerlukan server lokal.
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#analysis" aria-label="SurabayaSambat — Analisis Masalah">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-copy">
+          <strong>SurabayaSambat</strong>
+          <small>Monitoring dan analisis masalah kota</small>
+        </span>
+      </a>
+      <nav class="view-tabs" aria-label="Tampilan utama">
+        <a href="#analysis" data-view="analysis">Analisis Masalah</a>
+        <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
+        <a href="#ai-analysis" data-view="ai-analysis">Analisis AI</a>
+      </nav>
+      <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="app-content" class="page-container" aria-live="polite"></div>
+  </main>
+
+  <dialog id="app-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Vendor JS from CDN -->
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script defer src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" crossorigin=""></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -20,7 +20,8 @@
     { "source": "/api/comments", "destination": "/api/comments.json" },
     { "source": "/api/posts", "destination": "/api/posts.json" },
     { "source": "/api/dashboard-init", "destination": "/api/dashboard-init.json" },
-    { "source": "/api/geospatial/candidates", "destination": "/api/geospatial_candidates.json" }
+    { "source": "/api/geospatial/candidates", "destination": "/api/geospatial_candidates.json" },
+    { "source": "/((?!api|static).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

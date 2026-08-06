@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    { "source": "/api/analytics/dashboard", "destination": "/vercel-demo/api/analytics_dashboard.json" },
+    { "source": "/api/analytics/summary", "destination": "/vercel-demo/api/analytics_summary.json" },
+    { "source": "/api/acquisition/status", "destination": "/vercel-demo/api/acquisition_status.json" },
+    { "source": "/api/acquisition/sources", "destination": "/vercel-demo/api/acquisition_sources.json" },
+    { "source": "/api/acquisition/usage", "destination": "/vercel-demo/api/usage.json" },
+    { "source": "/api/acquisition/monitoring-settings", "destination": "/vercel-demo/api/monitoring-settings.json" },
+    { "source": "/api/acquisition/runs", "destination": "/vercel-demo/api/acquisition_runs_page.json" },
+    { "source": "/api/acquisition/posts", "destination": "/vercel-demo/api/posts.json" },
+    { "source": "/api/acquisition/comments", "destination": "/vercel-demo/api/acquisition_comments.json" },
+    { "source": "/api/system/ai-status", "destination": "/vercel-demo/api/ai-status.json" },
+    { "source": "/api/system/analysis-progress", "destination": "/vercel-demo/api/analysis-progress.json" },
+    { "source": "/api/system/analysis-audit", "destination": "/vercel-demo/api/analysis-audit.json" },
+    { "source": "/api/health", "destination": "/vercel-demo/api/health.json" },
+    { "source": "/api/status", "destination": "/vercel-demo/api/status.json" },
+    { "source": "/api/sync-status", "destination": "/vercel-demo/api/sync-status.json" },
+    { "source": "/api/sources", "destination": "/vercel-demo/api/sources.json" },
+    { "source": "/api/usage", "destination": "/vercel-demo/api/usage.json" },
+    { "source": "/api/comments", "destination": "/vercel-demo/api/comments.json" },
+    { "source": "/api/posts", "destination": "/vercel-demo/api/posts.json" },
+    { "source": "/api/dashboard-init", "destination": "/vercel-demo/api/dashboard-init.json" },
+    { "source": "/api/geospatial/candidates", "destination": "/vercel-demo/api/geospatial_candidates.json" },
+    { "source": "/static/(.*)", "destination": "/vercel-demo/static/$1" },
+    { "source": "/(.*)", "destination": "/vercel-demo/index.html" }
+  ]
+}

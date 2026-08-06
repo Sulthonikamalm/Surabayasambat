@@ -1,9 +1,0 @@
-{
-  "name": "surabayasambat-demo",
-  "version": "1.0.0",
-  "description": "SurabayaSambat - Platform monitoring dan analisis masalah kota Surabaya berbasis AI",
-  "private": true,
-  "scripts": {
-    "dev": "npx serve ."
-  }
-}

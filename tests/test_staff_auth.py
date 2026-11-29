@@ -40,11 +40,16 @@ def test_staff_login_and_permissions(project_root, tmp_path):
                     assert (await field.get(route, headers=forged)).status_code == 401
                 landing = await field.get("/")
                 assert landing.status_code == 200 and 'href="/login"' in landing.text and 'id="app-content"' not in landing.text
+                assert (await field.get("/dashboard")).headers["location"] == "/login"
                 assert (await field.get("/account")).headers["location"] == "/login"
                 response = await admin.post("/api/auth/login", json={"username": "ROOT", "password": ADMIN_PASSWORD})
                 assert response.status_code == 200, response.text
                 assert all(flag in response.headers["set-cookie"].lower() for flag in ("httponly", "secure", "samesite=lax"))
-                assert (await admin.get("/")).status_code == 200
+                admin_landing = await admin.get("/")
+                assert admin_landing.status_code == 200 and 'href="/login"' in admin_landing.text and 'id="app-content"' not in admin_landing.text
+                admin_dashboard = await admin.get("/dashboard")
+                assert admin_dashboard.status_code == 200 and 'id="app-content"' in admin_dashboard.text
+                assert (await admin.get("/login")).headers["location"] == "/dashboard"
 
                 def payload(username):
                     return {"username": username, "name": username.title()}
@@ -58,11 +63,15 @@ def test_staff_login_and_permissions(project_root, tmp_path):
                 path = f"/api/admin/users/{budi['account']['id']}"
                 assert (await field.post("/api/auth/login", json={"username": "budi", "password": budi["temporary_password"]})).status_code == 200
                 assert (await field.get("/api/field-tasks")).status_code == 403
+                assert (await field.get("/dashboard")).headers["location"] == "/account"
                 response = await field.post("/api/auth/change-password", json={
                     "current_password": budi["temporary_password"], "new_password": FIELD_PASSWORD})
                 assert response.status_code == 200, response.text
                 assert response.json()["must_change_password"] is False
-                assert (await field.get("/")).headers["location"] == "/tugas-saya"
+                field_landing = await field.get("/")
+                assert field_landing.status_code == 200 and 'id="app-content"' not in field_landing.text
+                assert (await field.get("/dashboard")).headers["location"] == "/tugas-saya"
+                assert (await field.get("/login")).headers["location"] == "/tugas-saya"
                 assert (await field.get("/api/admin/users", headers=forged)).status_code == 403
                 assert (await field.get("/api/cases")).status_code == 403
 

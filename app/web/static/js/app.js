@@ -50,7 +50,7 @@ async function renderView() {
   const currentHash = window.location.hash.replace(/^#/, "");
   if (window.location.pathname === "/penugasan") {
     const query = currentHash.includes("?") ? currentHash.slice(currentHash.indexOf("?")) : window.location.search;
-    window.history.replaceState(null, "", `/#${view}${query}`);
+    window.history.replaceState(null, "", `/dashboard#${view}${query}`);
   } else if (currentHash.split("?")[0] !== view) {
     window.history.replaceState(null, "", `#${view}`);
   }

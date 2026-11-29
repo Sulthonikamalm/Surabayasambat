@@ -201,3 +201,79 @@ def test_hosted_demo_10_batches_ai_and_seeded_assignments(project_root, tmp_path
             assert assign_resp.status_code == 201, assign_resp.text
 
     asyncio.run(scenario())
+
+
+def test_hosted_landing_and_dashboard_routes_are_strictly_separated(project_root, tmp_path, monkeypatch):
+    async def scenario():
+        from api import hosted as hosted_module
+
+        password = "hosted-route-test-passphrase"
+        origin = hosted_module.settings.auth_origin
+        settings = Settings(
+            project_root=project_root,
+            database_url=f"sqlite:///{tmp_path / 'hosted_routes.db'}",
+            auth_origin=origin,
+            scheduler_enabled=False,
+            external_geocoding_enabled=False,
+            llm_provider="rule_based",
+        )
+        upgrade_database(settings)
+        session.configure_database(settings)
+        monkeypatch.setattr(hosted_module.app.state, "login_limits", LoginLimits())
+
+        with session.SessionLocal() as db:
+            for uname, role in (
+                ("admin", UserRole.ADMIN),
+                ("operator", UserRole.OPERATOR),
+                ("petugas", UserRole.FIELD_OFFICER),
+            ):
+                db.add(new_account(AccountCreate(username=uname, name=uname.title()), password, role, temporary=False))
+            db.commit()
+
+        def client():
+            return httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=hosted_module.app),
+                base_url=origin,
+                headers={"Origin": origin},
+            )
+
+        async with client() as guest, client() as admin, client() as operator, client() as officer:
+            # Unauthenticated visitor: / is landing page, /dashboard redirects to /login
+            for path in ("/", "/beranda", "/landing"):
+                resp = await guest.get(path)
+                assert resp.status_code == 200
+                assert 'href="/login"' in resp.text and 'id="app-content"' not in resp.text
+            assert (await guest.get("/dashboard")).headers["location"] == "/login"
+            assert (await guest.get("/login")).status_code == 200
+
+            # Log in all 3 roles
+            for conn, uname in ((admin, "admin"), (operator, "operator"), (officer, "petugas")):
+                resp = await conn.post("/api/auth/login", json={"username": uname, "password": password})
+                assert resp.status_code == 200, resp.text
+
+            # Logged-in Admin: / stays on landing page, /dashboard serves dashboard, /login redirects to /dashboard
+            resp = await admin.get("/")
+            assert resp.status_code == 200 and 'id="app-content"' not in resp.text and 'href="/dashboard"' in resp.text
+            dash = await admin.get("/dashboard")
+            assert dash.status_code == 200 and 'id="app-content"' in dash.text
+            assert (await admin.get("/login")).headers["location"] == "/dashboard"
+            assert (await admin.get("/tugas-saya")).headers["location"] == "/dashboard"
+
+            # Logged-in Operator: / stays on landing page, /dashboard serves dashboard, /penugasan redirects to /dashboard
+            resp = await operator.get("/")
+            assert resp.status_code == 200 and 'id="app-content"' not in resp.text
+            dash = await operator.get("/dashboard")
+            assert dash.status_code == 200 and 'id="app-content"' in dash.text
+            assert (await operator.get("/login")).headers["location"] == "/dashboard"
+            assert (await operator.get("/penugasan")).headers["location"] == "/dashboard"
+
+            # Logged-in Field Officer: / stays on landing page, /dashboard & /login & /penugasan redirect to /tugas-saya
+            resp = await officer.get("/")
+            assert resp.status_code == 200 and 'id="app-content"' not in resp.text
+            assert (await officer.get("/dashboard")).headers["location"] == "/tugas-saya"
+            assert (await officer.get("/login")).headers["location"] == "/tugas-saya"
+            assert (await officer.get("/penugasan")).headers["location"] == "/tugas-saya"
+            assert (await officer.get("/tugas-saya")).status_code == 200
+
+    asyncio.run(scenario())
+

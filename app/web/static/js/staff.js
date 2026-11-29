@@ -270,7 +270,7 @@ function showLogin() {
           method: "POST",
           json: { username: usernameInput.value.trim(), password: passwordInput.value },
         });
-        location.replace(user.must_change_password ? "/account" : "/");
+        location.replace(homeFor(user));
       } catch (error) {
         report(error.message, true);
       }
@@ -317,11 +317,17 @@ function showLogin() {
   syncReady();
 }
 
+function homeFor(user) {
+  if (user.must_change_password) return "/account";
+  if (user.role === "FIELD_OFFICER") return "/tugas-saya";
+  return "/dashboard";
+}
+
 function showAccount(user) {
   title.textContent = { ADMIN: "Akun Superadmin", OPERATOR: "Akun Operator", FIELD_OFFICER: "Akun Petugas" }[user.role];
   const toolbar = el("div", { className: "staff-toolbar" }, [
     ["ADMIN", "OPERATOR"].includes(user.role) && !user.must_change_password
-      ? el("a", { href: "/", className: "button button-secondary", text: "Kembali ke dashboard" }) : null,
+      ? el("a", { href: "/dashboard", className: "button button-secondary", text: "Kembali ke dashboard" }) : null,
     user.role === "FIELD_OFFICER" && !user.must_change_password
       ? el("a", { href: location.pathname === "/tugas-saya" ? "/account" : "/tugas-saya", className: "button button-secondary",
         text: location.pathname === "/tugas-saya" ? "Pengaturan akun" : "Tugas Saya" }) : null,
@@ -348,7 +354,7 @@ function showAccount(user) {
     input("new_password", "Kata sandi baru (minimal 12 karakter)", "password", "new-password"),
   ], async json => {
     await api("/api/auth/change-password", { method: "POST", json });
-    if (user.must_change_password) location.replace("/");
+    if (user.must_change_password) location.replace(user.role === "FIELD_OFFICER" ? "/tugas-saya" : "/dashboard");
     else report("Kata sandi diperbarui.");
   })));
 }

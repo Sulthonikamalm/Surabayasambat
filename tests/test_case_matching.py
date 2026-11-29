@@ -58,9 +58,12 @@ def test_match_and_triage_recurring_finding(project_root, tmp_path, hosted, monk
             assert account.status_code == 201, account.text
             temp = account.json()["temporary_password"]
             assert (await operator.post("/api/auth/login", json={"username": "operator", "password": temp})).status_code == 200
-            assert (await operator.get("/")).headers["location"] == "/account"
+            assert (await operator.get("/dashboard")).headers["location"] == "/account"
             assert (await operator.post("/api/auth/change-password", json={"current_password": temp, "new_password": password})).status_code == 200
-            assert (await operator.get("/")).status_code == 200
+            op_landing = await operator.get("/")
+            assert op_landing.status_code == 200 and 'id="app-content"' not in op_landing.text
+            op_dashboard = await operator.get("/dashboard")
+            assert op_dashboard.status_code == 200 and 'id="app-content"' in op_dashboard.text
             assert (await operator.get("/api/analytics/dashboard")).status_code == 200
             assert (await operator.get("/api/assignments/all")).status_code == 403
             assert (await operator.get("/api/admin/users")).status_code == 403

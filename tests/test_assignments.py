@@ -45,7 +45,7 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
                 response = await connection.post("/api/auth/login", json={"username": username, "password": password})
                 assert response.status_code == 200, response.text
             assert (await owner.get("/tugas-saya")).status_code == 200
-            assert (await admin.get("/tugas-saya")).headers["location"] == "/"
+            assert (await admin.get("/tugas-saya")).headers["location"] == "/dashboard"
 
             await _finding(admin, "Mohon perbaiki jalan berlubang, berbahaya untuk pengendara.")
             dashboard = "/api/analytics/dashboard?quality=all"
@@ -85,7 +85,7 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
             assert (await admin.get(dashboard)).json()["table"]["items"][0]["assignment"]["id"] == assignment["id"]
 
             assert (await admin.get("/penugasan")).status_code == 200
-            assert (await owner.get("/penugasan")).headers["location"] == "/"
+            assert (await owner.get("/penugasan")).headers["location"] == "/tugas-saya"
             board = f"{endpoint}/all"
             assert (await owner.get(board)).status_code == 403
             updates = detail + "/updates"

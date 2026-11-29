@@ -249,16 +249,26 @@ def install_staff_pages(application, templates_dir: Path) -> None:
             headers={"Cache-Control": "public, max-age=86400"},
         )
 
+    def _home_for(user) -> str:
+        if user.must_change_password:
+            return "/account"
+        if user.role == UserRole.FIELD_OFFICER:
+            return "/tugas-saya"
+        if user.role in {UserRole.ADMIN, UserRole.OPERATOR}:
+            return "/dashboard"
+        return "/account"
+
+    @application.get("/", include_in_schema=False)
     @application.get("/beranda", include_in_schema=False)
     @application.get("/landing", include_in_schema=False)
     def landing_page():
         return FileResponse(templates_dir / "landing.html", headers={"Cache-Control": "no-store"})
 
-    @application.get("/", include_in_schema=False)
-    def index(request: Request):
+    @application.get("/dashboard", include_in_schema=False)
+    def dashboard_page(request: Request):
         user = request.state.staff_user
         if user is None:
-            return FileResponse(templates_dir / "landing.html", headers={"Cache-Control": "no-store"})
+            return RedirectResponse("/login")
         if user.must_change_password:
             return RedirectResponse("/account")
         if user.role == UserRole.FIELD_OFFICER:
@@ -276,13 +286,13 @@ def install_staff_pages(application, templates_dir: Path) -> None:
         if request.url.path != "/login" and user is None:
             return RedirectResponse("/login")
         if request.url.path == "/login" and user is not None:
-            return RedirectResponse("/account" if user.must_change_password else "/")
+            return RedirectResponse(_home_for(user))
         if request.url.path in {"/tugas-saya", "/penugasan"}:
             if user.must_change_password:
                 return RedirectResponse("/account")
             role = UserRole.ADMIN if request.url.path == "/penugasan" else UserRole.FIELD_OFFICER
             if user.role != role:
-                return RedirectResponse("/")
+                return RedirectResponse(_home_for(user))
             if request.url.path == "/penugasan":
                 return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
         return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})

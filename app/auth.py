@@ -75,11 +75,12 @@ def validate_origin(origin: str) -> str:
 def install_access_boundary(application, origin: str, test_identity=None):
     auth_paths = {"/api/auth/me", "/api/auth/logout", "/api/auth/change-password"}
     public_paths = {"/api/health", "/api/auth/login"}
+    page_paths = {"/dashboard", "/login", "/account", "/tugas-saya", "/penugasan"}
 
     @application.middleware("http")
     async def access(request, call_next):
         path = request.url.path.rstrip("/")
-        if not path.startswith("/api/") and path not in {"", "/login", "/account", "/tugas-saya", "/penugasan"}:
+        if not path.startswith("/api/") and path not in page_paths:
             return await call_next(request)
 
         if path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}:
@@ -91,7 +92,7 @@ def install_access_boundary(application, origin: str, test_identity=None):
         user = (test_identity(request) if test_identity is not None
                 else await run_in_threadpool(session_user, request.cookies.get(COOKIE)))
         request.state.staff_user = user
-        if path in {"", "/login", "/account", "/tugas-saya", "/penugasan"}:
+        if path in page_paths:
             return await call_next(request)
         if user is None:
             return JSONResponse({"detail": "Silakan masuk terlebih dahulu."}, status_code=401)

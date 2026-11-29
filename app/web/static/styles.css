@@ -176,21 +176,25 @@ a:hover { color: var(--accent-hover); }
 }
 .brand:hover { color: #ffffff; }
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 41px;
-  height: 41px;
+  position: relative;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
-  border: 1px solid #e8cfa867;
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  background: #ffffff10;
-  color: var(--portal-cream);
-  font-size: 1.0625rem;
-  font-weight: 750;
-  letter-spacing: -.025em;
+  background: var(--portal-white);
+}
+/* Frame the emblem from the full lockup. */
+.brand-mark img {
+  position: absolute;
+  top: -11.3%;
+  left: -22.1%;
+  width: 144.2%;
+  height: auto;
 }
 .brand-copy { display: grid; }
 .brand-copy strong { font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
+.brand-copy strong span { color: var(--portal-cream); }
 .brand-copy small { color: #e4eee7; font-size: .8125rem; }
 
 .view-tabs {
@@ -1240,7 +1244,7 @@ main:focus { outline: none; }
 /* Responsive */
 @media (max-width: 420px) {
   .brand-copy strong { font-size: 1rem; }
-  .brand-mark { width: 34px; height: 34px; font-size: 1rem; }
+  .brand-mark { width: 34px; height: 34px; }
   .theme-toggle { padding-inline: 8px; font-size: .8125rem; }
   .filter-bar { padding-inline: 14px; }
   .filter-row > .field { flex: 1 1 100%; min-width: 0; }

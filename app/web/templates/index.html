@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#126149">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <title>Analisis Masalah — SurabayaSambat</title>
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3">
-  <link rel="stylesheet" href="/static/styles.css?v=20260718-01">
+  <script src="/static/js/theme.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261130">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -27,6 +28,10 @@
           <small>Monitoring dan analisis masalah kota</small>
         </span>
       </a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+        Mode gelap
+      </button>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
         <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
@@ -49,6 +54,6 @@
   <script defer src="/static/vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3"></script>
   <script defer src="/static/vendor/leaflet-heat/leaflet-heat.js?v=0.2.0"></script>
   <script defer src="/static/vendor/chartjs/chart.umd.min.js?v=4.4.9"></script>
-  <script type="module" src="/static/js/app.js?v=20260718-06"></script>
+  <script type="module" src="/static/js/app.js?v=20261130"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ const PERIOD_LABELS = {
   "30d": "30 Hari",
   custom: "Tanggal Khusus",
 };
-const CHART_COLORS = ["#18755a", "#175cd3", "#e86516", "#9a6700", "#7f56d9", "#0891b2", "#b42318", "#667085"];
+const CHART_COLORS = ["#a45d42", "#4777a4", "#bc813f", "#387d70", "#8a6da2", "#a75b73", "#637a95", "#6e7770"];
 const URGENCY_COLORS = { critical: "#b42318", high: "#e86516", medium: "#d29b00", low: "#23855e" };
 
 function number(value, fallback = 0) {
@@ -461,17 +461,19 @@ export async function mountAnalysis(ctx) {
       el("div", { className: "field compact-field" }, [el("label", { htmlFor: "analysis-urgency", text: "Urgensi" }), urgencySelect]),
       resetFilters,
     ]),
-    el("p", { className: "section-subtitle", text: "Filter kategori, urgensi, dan pencarian memperbarui kartu, grafik, peta, daftar urgent, dan tabel secara bersamaan." }),
   ]);
 
   const content = el("div", { id: "analysis-results", className: "section-stack" });
   root.append(
-    pageHeading(
-      "Dashboard Analisis",
-      "Masalah Kota Surabaya",
-      "Lihat masalah yang meningkat, titik yang mendesak, lokasi yang berhasil ditemukan, serta komentar yang menjadi dasar analisis Sahabat-AI.",
-      [el("a", { className: "button button-primary", href: "#monitoring", text: "Ambil Data Terbaru" })],
-    ),
+    el("div", { className: "analysis-intro" }, [
+      pageHeading(
+        "Surabaya · Aspirasi warga",
+        "Masalah Kota Surabaya",
+        "Telusuri indikasi masalah dari komentar warga menurut kategori, urgensi, dan lokasi.",
+        [el("a", { className: "button button-primary", href: "#monitoring", text: "Buka monitoring data" })],
+      ),
+      el("div", { className: "analysis-intro-photo", "aria-hidden": "true" }),
+    ]),
     filterBar,
     content,
   );
@@ -575,7 +577,6 @@ export async function mountAnalysis(ctx) {
   }
 
   function renderSummary(payload) {
-    const currentOnly = state.quality === "current";
     const cards = [
       [
         "Total Masalah",
@@ -916,16 +917,32 @@ export async function mountAnalysis(ctx) {
     renderAnalysisChart(payload.analysisActivity);
   }
 
+  function themeColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function refreshChartTheme() {
+    for (const chart of charts.values()) chart.update("none");
+  }
+
   function chartBase() {
+    const axis = () => ({
+      grid: { color: () => themeColor("--border") },
+      border: { color: () => themeColor("--border") },
+      ticks: { color: () => themeColor("--muted") },
+    });
+    const y = axis();
+    y.beginAtZero = true;
+    y.ticks.precision = 0;
     return {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 9, padding: 15 } },
+        legend: { position: "bottom", labels: { color: () => themeColor("--ink-secondary"), usePointStyle: true, boxWidth: 9, padding: 15 } },
         tooltip: { displayColors: true },
       },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+      scales: { x: axis(), y },
     };
   }
 
@@ -940,6 +957,7 @@ export async function mountAnalysis(ctx) {
       return;
     }
     canvas.hidden = false;
+    config.options.font = { family: themeColor("--font-sans") };
     charts.get(key)?.destroy();
     charts.set(key, new window.Chart(canvas, config));
   }
@@ -961,7 +979,7 @@ export async function mountAnalysis(ctx) {
         label: "Indikasi masalah",
         data: chartRows(rows),
         borderColor: CHART_COLORS[0],
-        backgroundColor: "rgba(24,117,90,.12)",
+        backgroundColor: `${CHART_COLORS[0]}20`,
         tension: .28,
         fill: true,
       }];
@@ -976,7 +994,7 @@ export async function mountAnalysis(ctx) {
     if (type === "bar") options.indexAxis = "y";
     createChart(key, canvasId, {
       type,
-      data: { labels, datasets: [{ label: "Jumlah", data: rows.map(row => row.count), backgroundColor: colors, borderWidth: type === "doughnut" ? 2 : 0 }] },
+      data: { labels, datasets: [{ label: "Jumlah", data: rows.map(row => row.count), backgroundColor: colors, borderColor: () => themeColor("--surface"), borderWidth: type === "doughnut" ? 2 : 0 }] },
       options,
     }, rows.some(row => row.count > 0));
   }
@@ -995,7 +1013,7 @@ export async function mountAnalysis(ctx) {
     const labels = rows.map(row => formatShortDate(firstValue(row.date, row.day, row.label)));
     createChart("analysis", "analysis-chart", {
       type: "line",
-      data: { labels, datasets: [{ label: "Komentar dianalisis", data: chartRows(rows), borderColor: CHART_COLORS[4], backgroundColor: "rgba(127,86,217,.12)", fill: true, tension: .28 }] },
+      data: { labels, datasets: [{ label: "Komentar dianalisis", data: chartRows(rows), borderColor: CHART_COLORS[4], backgroundColor: `${CHART_COLORS[4]}20`, fill: true, tension: .28 }] },
       options: chartBase(),
     }, rows.length > 0);
   }
@@ -1050,6 +1068,7 @@ export async function mountAnalysis(ctx) {
 
   const onDataChanged = () => loadDashboard({ quiet: Boolean(latestPayload) });
   window.addEventListener("surabayasambat:data-changed", onDataChanged);
+  window.addEventListener("surabayasambat:theme-changed", refreshChartTheme);
   updatePresetButtons();
   await loadDashboard();
 
@@ -1058,6 +1077,7 @@ export async function mountAnalysis(ctx) {
     controller?.abort();
     window.clearTimeout(searchTimer);
     window.removeEventListener("surabayasambat:data-changed", onDataChanged);
+    window.removeEventListener("surabayasambat:theme-changed", refreshChartTheme);
     destroyVisuals();
   };
 }

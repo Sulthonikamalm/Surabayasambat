@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#126149">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="SurabayaSambat — Platform monitoring dan analisis masalah kota Surabaya berbasis AI. Dashboard interaktif untuk mendeteksi keluhan warga dari komentar media sosial.">
   <title>Analisis Masalah — SurabayaSambat</title>
   <!-- Vendor CSS from CDN -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
-  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/js/theme.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261130">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -28,6 +29,10 @@
           <small>Monitoring dan analisis masalah kota</small>
         </span>
       </a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+        Mode gelap
+      </button>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
         <a href="#monitoring" data-view="monitoring">Monitoring Data</a>

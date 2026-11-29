@@ -35,6 +35,7 @@
 
   applyTheme();
   applyAccess();
+  if (location.pathname === "/login") root.dataset.staffView = "login";
   systemTheme.addEventListener("change", () => {
     if (!preference) applyTheme();
   });

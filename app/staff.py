@@ -1,6 +1,7 @@
 """Account administration and password-based staff sessions."""
 
 from datetime import timedelta
+from pathlib import Path
 from secrets import token_urlsafe
 from threading import Lock
 from time import monotonic
@@ -10,6 +11,7 @@ from uuid import uuid4
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
@@ -224,3 +226,24 @@ def reset_password(account_id: str, db: Session = Depends(get_db)):
     revoke_sessions(db, account.id)
     db.commit()
     return {"account": account_public(account), "temporary_password": temporary}
+
+
+def install_staff_pages(application, templates_dir: Path) -> None:
+    @application.get("/", include_in_schema=False)
+    def index(request: Request):
+        user = request.state.staff_user
+        if user is None:
+            return RedirectResponse("/login")
+        if user.role != UserRole.ADMIN or user.must_change_password:
+            return RedirectResponse("/account")
+        return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
+
+    @application.get("/login", include_in_schema=False)
+    @application.get("/account", include_in_schema=False)
+    def account_page(request: Request):
+        user = request.state.staff_user
+        if request.url.path == "/account" and user is None:
+            return RedirectResponse("/login")
+        if request.url.path == "/login" and user is not None:
+            return RedirectResponse("/" if user.role == UserRole.ADMIN and not user.must_change_password else "/account")
+        return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})

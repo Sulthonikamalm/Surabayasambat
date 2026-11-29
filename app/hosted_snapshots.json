@@ -1,0 +1,23 @@
+{
+  "analytics/dashboard": "analytics_dashboard.json",
+  "analytics/summary": "analytics_summary.json",
+  "acquisition/status": "acquisition_status.json",
+  "acquisition/sources": "acquisition_sources.json",
+  "acquisition/usage": "usage.json",
+  "acquisition/monitoring-settings": "monitoring-settings.json",
+  "acquisition/runs": "acquisition_runs_page.json",
+  "acquisition/posts": "posts.json",
+  "acquisition/comments": "acquisition_comments.json",
+  "system/ai-status": "ai-status.json",
+  "system/analysis-progress": "analysis-progress.json",
+  "system/analysis-audit": "analysis-audit.json",
+  "health": "health.json",
+  "status": "status.json",
+  "sync-status": "sync-status.json",
+  "sources": "sources.json",
+  "usage": "usage.json",
+  "comments": "comments.json",
+  "posts": "posts.json",
+  "dashboard-init": "dashboard-init.json",
+  "geospatial/candidates": "geospatial_candidates.json"
+}

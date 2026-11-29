@@ -91,6 +91,8 @@ class Settings(BaseModel):
         return self.project_root / "app" / "modules" / "intelligence" / "prompts" / "complaint_verification_v1.txt"
 
     def ensure_directories(self) -> None:
+        if os.getenv("VERCEL") == "1":
+            return
         for relative in ("data", "data/raw", "data/snapshots", "data/annotations", "data/evaluation", "data/exports"):
             (self.project_root / relative).mkdir(parents=True, exist_ok=True)
 

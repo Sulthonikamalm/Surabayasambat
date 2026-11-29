@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Generator
 
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.config import Settings, get_settings
 
@@ -14,6 +16,8 @@ def build_engine(settings: Settings) -> Engine:
     kwargs: dict = {"pool_pre_ping": True}
     if settings.database_url.startswith("sqlite:"):
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
+    if os.getenv("VERCEL") == "1" and settings.database_url.startswith("postgresql+psycopg:"):
+        kwargs.update(poolclass=NullPool, connect_args={"prepare_threshold": None, "connect_timeout": 5})
     engine = create_engine(settings.database_url, **kwargs)
     if settings.database_url.startswith("sqlite:"):
         @event.listens_for(engine, "connect")

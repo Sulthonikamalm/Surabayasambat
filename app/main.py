@@ -9,7 +9,7 @@ from contextlib import aclosing, asynccontextmanager
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -18,7 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from app.auth import COOKIE, install_access_boundary, session_user, validate_origin
 from app.config import Settings, get_settings
 from app.domain import UserRole
-from app.staff import LoginLimits, admin as staff_admin_router, router as auth_router
+from app.staff import LoginLimits, admin as staff_admin_router, install_staff_pages, router as auth_router
 from app.database import session as db_session
 from app.database.migrate import upgrade_database
 from app.database.models import AcquisitionSource, IngestionRun, ModelPrediction, RawSignal
@@ -127,24 +127,7 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
     templates_dir = settings.project_root / "app" / "web" / "templates"
     application.mount("/static", StaticFiles(directory=static_dir), name="static")
 
-    @application.get("/", include_in_schema=False)
-    def index(request: Request):
-        user = request.state.staff_user
-        if user is None:
-            return RedirectResponse("/login")
-        if user.role != UserRole.ADMIN or user.must_change_password:
-            return RedirectResponse("/account")
-        return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
-
-    @application.get("/login", include_in_schema=False)
-    @application.get("/account", include_in_schema=False)
-    def account_page(request: Request):
-        user = request.state.staff_user
-        if request.url.path == "/account" and user is None:
-            return RedirectResponse("/login")
-        if request.url.path == "/login" and user is not None:
-            return RedirectResponse("/" if user.role == UserRole.ADMIN and not user.must_change_password else "/account")
-        return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})
+    install_staff_pages(application, templates_dir)
 
     @application.get("/api/health")
     def health(db: Session = Depends(get_db)):

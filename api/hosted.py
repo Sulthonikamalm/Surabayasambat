@@ -1,6 +1,7 @@
 """Vercel runtime for staff login and the existing read-only dashboard."""
 
 import json
+import logging
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -66,7 +67,12 @@ def health():
     try:
         with session.SessionLocal() as db:
             db.execute(text("SELECT 1 FROM staff_accounts LIMIT 1"))
-    except SQLAlchemyError:
+    except SQLAlchemyError as exc:
+        cause = str(getattr(exc, "orig", "")).lower()
+        signatures = ("tenant or user not found", "password authentication failed", "timeout",
+                      "could not translate host", "permission denied", "does not exist")
+        reason = next((signature for signature in signatures if signature in cause), type(exc).__name__)
+        logging.getLogger(__name__).warning("Hosted staff database unavailable: %s", reason)
         return JSONResponse({"status": "unavailable"}, status_code=503)
     return {"status": "ok", "mode": "snapshot"}
 

@@ -103,7 +103,9 @@ masuk pertama kali.
 
 Untuk pilot internal, sajikan FastAPI di origin HTTPS yang sesuai dengan
 `AUTH_ORIGIN`, dengan reverse proxy tepercaya dan database persisten. Aplikasi
-lokal memakai origin loopback. Vercel menyajikan demo snapshot secara terpisah.
+lokal memakai origin loopback. Vercel memakai origin produksi HTTPS dan database PostgreSQL terpisah untuk
+akun serta sesi. Dashboard Vercel membaca snapshot melalui API yang dilindungi.
+Penyegaran data dan pekerjaan latar tetap dijalankan melalui FastAPI internal.
 
 API staf menggunakan sesi login. Endpoint pemeriksaan hidup `/api/health`
 tetap publik dengan metadata minimum untuk launcher. Dashboard kesehatan

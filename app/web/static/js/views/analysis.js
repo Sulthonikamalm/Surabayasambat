@@ -1,5 +1,5 @@
 import { api, withQuery } from "../api.js";
-import { assignmentBadge, assignmentDetail, openAssignmentForm } from "../assignments.js";
+import { assignmentBadge, openAssignmentForm } from "../assignments.js";
 import {
   badge,
   clear,
@@ -757,8 +757,8 @@ export async function mountAnalysis(ctx) {
       return el("button", { type: "button", className: "button button-quiet", text: "Coba lagi", onClick: () => loadDashboard() });
     }
     if (issue.assignment) {
-      return el("button", { type: "button", className: "button button-quiet", text: "Lihat penugasan",
-        onClick: () => ctx.openDialog({ title: "Detail penugasan", body: assignmentDetail(issue.assignment) }) });
+      return el("a", { className: "button button-quiet", text: "Lihat penugasan",
+        href: `/penugasan?tugas=${encodeURIComponent(issue.assignment.id)}` });
     }
     if (issue.assignment_ref) {
       return el("button", { type: "button", className: "button button-quiet", text: "Tugaskan", onClick: async () => {

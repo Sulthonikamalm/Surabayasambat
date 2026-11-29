@@ -245,15 +245,17 @@ def install_staff_pages(application, templates_dir: Path) -> None:
     @application.get("/login", include_in_schema=False)
     @application.get("/account", include_in_schema=False)
     @application.get("/tugas-saya", include_in_schema=False)
+    @application.get("/penugasan", include_in_schema=False)
     def account_page(request: Request):
         user = request.state.staff_user
         if request.url.path != "/login" and user is None:
             return RedirectResponse("/login")
         if request.url.path == "/login" and user is not None:
             return RedirectResponse("/account" if user.must_change_password else "/")
-        if request.url.path == "/tugas-saya":
+        if request.url.path in {"/tugas-saya", "/penugasan"}:
             if user.must_change_password:
                 return RedirectResponse("/account")
-            if user.role != UserRole.FIELD_OFFICER:
+            role = UserRole.ADMIN if request.url.path == "/penugasan" else UserRole.FIELD_OFFICER
+            if user.role != role:
                 return RedirectResponse("/")
         return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})

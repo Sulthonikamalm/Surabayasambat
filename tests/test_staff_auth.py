@@ -86,6 +86,13 @@ def test_staff_login_and_permissions(project_root, tmp_path):
                 assert (await field.post(f"/api/field-tasks/{own}/complete",
                                          json={"result": "INCONCLUSIVE", "notes": "Perlu cek kembali."})).status_code == 200
 
+                legacy = f"/api/assignments/legacy-{own}"
+                history = (await field.get(legacy)).json()["history"]
+                assert [event["action"] for event in history] == ["REPORT_RESULT", "PROGRESS", "ASSIGNED"]
+                assert history[0]["note"] == "Perlu cek kembali."
+                assert (await admin.get(legacy)).json()["history"] == history
+                assert (await field.get(f"/api/assignments/legacy-{someone_elses}")).status_code == 404
+
                 assert (await admin.patch(path, json={"active": False})).status_code == 200
                 assert (await field.get("/api/auth/me")).status_code == 401
                 assert (await admin.patch(path, json={"active": True})).status_code == 200
@@ -123,6 +130,7 @@ def test_auth_migration_upgrades_existing_database(project_root, tmp_path):
     engine = session.build_engine(Settings(database_url=url))
     with engine.begin() as database:
         # The bootstrap migration uses current metadata for an empty database.
+        database.execute(text("DROP TABLE finding_assignment_updates"))
         database.execute(text("DROP TABLE finding_assignments"))
         database.execute(text("DROP TABLE staff_sessions"))
         database.execute(text("DROP TABLE staff_accounts"))

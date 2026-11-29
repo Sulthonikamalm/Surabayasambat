@@ -5,7 +5,8 @@ import { formatDate } from "./format.js";
 export function assignmentBadge(task) {
   const labels = {
     ASSIGNED: ["Ditugaskan", "running"],
-    IN_PROGRESS: ["Sedang dicek", "running"],
+    IN_PROGRESS: ["Sedang dikerjakan", "running"],
+    REPORTED: ["Hasil dilaporkan", "done"],
     COMPLETED: ["Pengecekan selesai", "done"],
     CANCELLED: ["Dibatalkan", "review"],
   };

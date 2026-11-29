@@ -27,3 +27,14 @@
 .staff-task { padding: 14px 0; border-bottom: 1px solid var(--border); }
 .staff-task summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; }
 .staff-task-detail { display: grid; gap: 10px; margin-block: 14px; overflow-wrap: anywhere; }
+
+.staff-task-row { padding: 10px 0 14px; border-bottom: 1px solid var(--border); }
+.staff-task-row .staff-task { border-bottom: 0; }
+.staff-task-preview { display: grid; gap: 8px; overflow-wrap: anywhere; }
+.staff-task-preview p, .staff-history p { margin: 0; white-space: pre-wrap; }
+.staff-task[open] + .staff-task-preview { display: none; }
+.staff-task-filters { margin-bottom: 14px; align-items: flex-end; }
+.staff-task-filters label { cursor: pointer; }
+.staff-update-fields { padding: 0; margin: 0; border: 0; min-width: 0; }
+.staff-history { display: grid; gap: 12px; padding-inline-start: 24px; }
+.staff-history small { display: block; }

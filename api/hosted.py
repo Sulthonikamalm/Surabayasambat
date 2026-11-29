@@ -89,6 +89,7 @@ def health():
         with session.SessionLocal() as db:
             db.execute(text("SELECT 1 FROM staff_accounts LIMIT 1"))
             db.execute(text("SELECT 1 FROM finding_assignments LIMIT 1"))
+            db.execute(text("SELECT 1 FROM finding_assignment_updates LIMIT 1"))
     except SQLAlchemyError as exc:
         cause = str(getattr(exc, "orig", "")).lower()
         signatures = ("tenant or user not found", "password authentication failed", "timeout",

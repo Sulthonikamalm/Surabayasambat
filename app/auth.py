@@ -79,7 +79,7 @@ def install_access_boundary(application, origin: str, test_identity=None):
     @application.middleware("http")
     async def access(request, call_next):
         path = request.url.path.rstrip("/")
-        if not path.startswith("/api/") and path not in {"", "/login", "/account", "/tugas-saya"}:
+        if not path.startswith("/api/") and path not in {"", "/login", "/account", "/tugas-saya", "/penugasan"}:
             return await call_next(request)
 
         if path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}:
@@ -91,7 +91,7 @@ def install_access_boundary(application, origin: str, test_identity=None):
         user = (test_identity(request) if test_identity is not None
                 else await run_in_threadpool(session_user, request.cookies.get(COOKIE)))
         request.state.staff_user = user
-        if path in {"", "/login", "/account", "/tugas-saya"}:
+        if path in {"", "/login", "/account", "/tugas-saya", "/penugasan"}:
             return await call_next(request)
         if user is None:
             return JSONResponse({"detail": "Silakan masuk terlebih dahulu."}, status_code=401)
@@ -99,8 +99,11 @@ def install_access_boundary(application, origin: str, test_identity=None):
             if user.must_change_password:
                 return JSONResponse({"detail": "Ganti kata sandi terlebih dahulu."}, status_code=403)
             field_path = path == "/api/field-tasks" or path.startswith("/api/field-tasks/")
-            read_assignment = request.method == "GET" and path.startswith("/api/assignments/")
-            if user.role != UserRole.ADMIN and not (user.role == UserRole.FIELD_OFFICER and (field_path or read_assignment)):
+            assignment_path = path.split("/")
+            staff_assignment = (request.method == "GET" and path.startswith("/api/assignments/")
+                                or request.method == "POST" and len(assignment_path) == 5
+                                and assignment_path[1:3] == ["api", "assignments"] and assignment_path[-1] == "updates")
+            if user.role != UserRole.ADMIN and not (user.role == UserRole.FIELD_OFFICER and (field_path or staff_assignment)):
                 return JSONResponse({"detail": "Akses tidak diizinkan."}, status_code=403)
 
         response = await call_next(request)

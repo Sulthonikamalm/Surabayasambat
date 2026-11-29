@@ -115,3 +115,7 @@ tersimpan pada database masing-masing.
 API staf menggunakan sesi login. Endpoint pemeriksaan hidup `/api/health`
 tetap publik dengan metadata minimum untuk launcher. Dashboard kesehatan
 internal dan endpoint diagnostik lainnya tersedia setelah Superadmin masuk.
+
+Petugas mencatat progres, hambatan, dan hasil melalui **Tugas Saya**.
+Superadmin membuka **Semua Penugasan** untuk membaca pembaruan dan menyaring
+tugas menurut petugas, status, hambatan aktif, atau keterlambatan.

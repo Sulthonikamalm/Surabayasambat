@@ -421,3 +421,24 @@ class FindingAssignment(Base):
     due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     context_json: Mapped[str] = mapped_column(Text)
+
+
+class FindingAssignmentUpdate(Base):
+    __tablename__ = "finding_assignment_updates"
+    __table_args__ = (
+        UniqueConstraint("assignment_id", "revision"),
+        UniqueConstraint("assignment_id", "request_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    assignment_id: Mapped[str] = mapped_column(ForeignKey("finding_assignments.id"), nullable=False)
+    revision: Mapped[int] = mapped_column(Integer)
+    request_id: Mapped[str] = mapped_column(String(36))
+    action: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20))
+    note: Mapped[str] = mapped_column(Text)
+    blocker: Mapped[str | None] = mapped_column(Text)
+    result: Mapped[str | None] = mapped_column(String(20))
+    actor_id: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id"))
+    actor_name: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -231,6 +231,24 @@ def reset_password(account_id: str, db: Session = Depends(get_db)):
 
 
 def install_staff_pages(application, templates_dir: Path) -> None:
+    brand_dir = templates_dir.parent / "static" / "brand"
+
+    @application.get("/favicon.ico", include_in_schema=False)
+    def favicon():
+        return FileResponse(
+            brand_dir / "favicon.ico",
+            media_type="image/x-icon",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+
+    @application.get("/apple-touch-icon.png", include_in_schema=False)
+    def apple_touch_icon():
+        return FileResponse(
+            brand_dir / "apple-touch-icon.png",
+            media_type="image/png",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+
     @application.get("/beranda", include_in_schema=False)
     @application.get("/landing", include_in_schema=False)
     def landing_page():

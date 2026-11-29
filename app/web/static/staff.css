@@ -61,3 +61,106 @@
   .staff-task-filters .field { width: 100%; }
   .staff-toolbar .button { min-height: 44px; }
 }
+
+/* Field officer workspace */
+.staff-page[data-staff-view="tasks"] { padding-block: clamp(14px, 3vw, 40px); }
+.staff-page[data-staff-view="tasks"] .staff-content { width: min(100%, 1080px); }
+.staff-page[data-staff-view="tasks"] .staff-heading {
+  --city-color: #123f3a;
+  --city-photo: url("brand/kalimas.webp");
+  --city-picture-opacity: .23;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: center;
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 30px);
+}
+.staff-page[data-staff-view="tasks"] .staff-heading > strong { grid-area: 1 / 1; font-size: .875rem; }
+.staff-page[data-staff-view="tasks"] .staff-heading h1 { grid-area: 2 / 1; margin-block: 4px; }
+.staff-page[data-staff-view="tasks"] .staff-heading .theme-toggle { grid-area: 1 / 2; margin-top: 0; justify-self: end; }
+.officer-identity { grid-area: 3 / 1; margin: 2px 0 0; font-size: .9rem; color: #edf4ee; overflow-wrap: anywhere; }
+.officer-header-links { grid-area: 3 / 2; justify-content: end; }
+.officer-header-links .button { min-height: 36px; border-color: #ffffff54; background: #ffffff16; color: #fff6e8; }
+.officer-header-links .button:hover { background: #ffffff32; }
+#staff-feedback:empty, .officer-result-status:empty, .officer-paging:empty, .officer-focused:empty { display: none; }
+
+.officer-workspace { display: grid; gap: 16px; }
+.officer-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.officer-metric {
+  min-width: 0; padding: 12px 14px;
+  display: grid; gap: 5px;
+  border: 1px solid var(--border); border-top: 3px solid var(--metric-accent);
+  border-radius: 9px;
+  background: var(--metric-bg); color: var(--ink);
+  text-align: start; cursor: pointer;
+}
+.officer-metric--active { --metric-accent: var(--accent); --metric-bg: var(--accent-soft); }
+.officer-metric--late { --metric-accent: var(--red); --metric-bg: var(--red-soft); }
+.officer-metric--review { --metric-accent: var(--blue); --metric-bg: var(--blue-soft); }
+.officer-metric--archive { --metric-accent: var(--positive); --metric-bg: var(--positive-soft); }
+.officer-metric strong { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.officer-metric span { font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
+.officer-metric:hover, .officer-metric[aria-pressed="true"] { border-color: var(--metric-accent); }
+
+.officer-toolbar, .officer-detail-top, .officer-task-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.officer-tabs {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 3px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-alt);
+}
+.officer-tabs .button { border-color: transparent; }
+.officer-tabs .button[aria-pressed="true"] {
+  border-color: var(--border-strong); background: var(--surface); color: var(--accent);
+}
+.officer-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .36fr); align-items: start; gap: 16px; }
+.officer-board, .officer-next, .officer-detail { padding: clamp(12px, 2vw, 20px); }
+.officer-workspace h2 { margin: 0 0 10px; font-size: 1.12rem; }
+.officer-next > div { display: grid; gap: 9px; overflow-wrap: anywhere; }
+.officer-next strong { display: block; line-height: 1.35; }
+.officer-next p, .officer-next time { margin: 0; color: var(--muted); font-size: .875rem; }
+.officer-next .button, .officer-next .badge { justify-self: start; }
+.officer-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, .6fr) auto; gap: 8px; align-items: end; }
+.officer-results { display: grid; gap: 10px; margin-top: 14px; }
+.officer-result-status { margin: 12px 0 0; color: var(--muted); }
+.officer-empty { padding: 18px; border-radius: 8px; background: var(--surface-alt); }
+.officer-empty h3, .officer-empty p { margin: 0; }
+.officer-empty p { margin-top: 4px; color: var(--muted); }
+.officer-empty .button { margin-top: 10px; }
+
+.officer-task-card { min-width: 0; padding: 13px; border-radius: 9px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+.officer-task-card .staff-task, .officer-detail .staff-task { padding: 8px 0; border-bottom: 0; }
+.officer-task-card .staff-task summary { font-size: 1rem; }
+.officer-task-kind, .officer-task-meta { color: var(--muted); font-size: .82rem; }
+.officer-task-kind { font-weight: 650; }
+.officer-task-meta, .officer-card-actions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.officer-task-note { color: var(--muted); font-size: .875rem; margin: 7px 0 0; }
+.officer-card-actions { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; gap: 5px; }
+.officer-card-actions .button { padding-inline: 11px; }
+.officer-paging { margin-top: 14px; }
+.officer-activity { margin: 0; padding: 0; list-style: none; }
+.officer-activity-item { display: grid; gap: 8px; grid-template-columns: minmax(96px, 125px) minmax(0, 1fr) auto; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.officer-activity-item:last-child { border-bottom: 0; }
+.officer-activity-item time, .officer-activity-item small { color: var(--muted); font-size: .8125rem; }
+.officer-activity-item strong, .officer-activity-item small, .officer-activity-label { display: block; overflow-wrap: anywhere; }
+.officer-activity-label { color: var(--accent); font-weight: 650; font-size: .82rem; }
+.officer-activity-item p { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.officer-focused { scroll-margin-block-start: 12px; }
+
+@media (max-width: 760px) {
+  .officer-columns { grid-template-columns: minmax(0, 1fr); }
+  .officer-next { grid-row: 1; }
+}
+@media (max-width: 540px) {
+  .staff-page[data-staff-view="tasks"] .staff-heading { column-gap: 8px; }
+  .officer-header-links { grid-area: 4 / 1 / 5 / -1; justify-content: start; margin-top: 8px; }
+  .officer-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .officer-toolbar > .button { padding-inline: 9px; }
+  .officer-tabs .button { padding-inline: 9px; }
+  .officer-filters { grid-template-columns: minmax(0, 1fr) auto; }
+  .officer-filters .field:first-child { grid-column: 1 / -1; }
+  .officer-activity-item { grid-template-columns: minmax(0, 1fr); }
+  .officer-activity-item .button { justify-self: start; }
+  .officer-card-actions .button { min-height: 44px; }
+}

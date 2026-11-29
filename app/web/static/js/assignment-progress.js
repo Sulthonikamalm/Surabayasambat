@@ -3,7 +3,7 @@ import { assignmentBadge, assignmentDetail, assignmentKind } from "./assignments
 import { badge, detailValue, el, field } from "./dom.js";
 import { formatDate } from "./format.js";
 
-const actions = {
+export const assignmentActions = {
   ASSIGNED: "Tugas dibuat",
   PROGRESS: "Catat progres",
   BLOCK: "Laporkan hambatan",
@@ -48,7 +48,7 @@ function evidence(task, event, description) {
 
 function taskHistory(task) {
   return el("ol", { className: "staff-history" }, task.history.map(event => el("li", {}, [
-    el("strong", { text: actions[event.action] }),
+    el("strong", { text: assignmentActions[event.action] }),
     el("small", { text: [event.phase === "ACTION" ? "Tindakan" : "Pengecekan", event.actor_name,
       timestamp(event.created_at)].join(" · ") }),
     event.result ? detailValue("Hasil", results[task.kind][event.result]) : null,
@@ -75,7 +75,7 @@ function taskStages(task) {
 
 let panelNumber = 0;
 
-function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
+export function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
   const admin = user.role === "ADMIN";
   const prefix = `panel-${++panelNumber}`;
   const heading = el("summary", { text: fallbackSummary });
@@ -85,9 +85,13 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
   const feedback = el("p", { role: "status" });
   const formArea = el("div");
   const record = el("div");
-  body.append(record, formArea, feedback);
+  const timeline = el("div", { className: "staff-task-timeline" });
+  const historyTitle = el("h3", { text: "Riwayat pembaruan", tabindex: "-1" });
+  timeline.append(historyTitle);
+  body.append(record, formArea, feedback, timeline);
   let current;
   let inFlight = false;
+  let requestedFocus;
 
   function control(name, label, attributes = {}) {
     return field({ id: `${prefix}-${name}`, name, label, ...attributes });
@@ -100,8 +104,8 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
       ...assignmentDetail(current), current.overdue ? badge("Lewat tenggat", "review") : null,
       current.blocker ? detailValue("Hambatan aktif", current.blocker) : null,
       current.legacy ? null : taskStages(current),
-      el("h3", { text: "Riwayat pembaruan" }), taskHistory(current),
     ].filter(Boolean));
+    timeline.replaceChildren(historyTitle, taskHistory(current));
   }
 
   function formFor(endpoint, title, fields, prepare, multipart = false) {
@@ -181,8 +185,8 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
       if (!canApprove && !canClose) formArea.append(el("p", { text: "Minta petugas melengkapi foto pengecekan." }));
       formArea.append(formFor("reviews", "Simpan keputusan", [decision, reason], data => data));
     } else if (!admin && current.assignee_id === user.id && ["ASSIGNED", "IN_PROGRESS"].includes(current.status)) {
-      const activeActions = { PROGRESS: actions.PROGRESS, BLOCK: actions.BLOCK };
-      if (current.blocker) activeActions.UNBLOCK = actions.UNBLOCK;
+      const activeActions = { PROGRESS: assignmentActions.PROGRESS, BLOCK: assignmentActions.BLOCK };
+      if (current.blocker) activeActions.UNBLOCK = assignmentActions.UNBLOCK;
       formArea.append(formFor("updates", "Simpan pembaruan", [
         control("action", "Jenis pembaruan", { options: choices(activeActions) }), note(),
       ], data => data));
@@ -203,6 +207,32 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
     }
   }
 
+  function focusSection() {
+    const target = requestedFocus;
+    if (!target) return;
+    requestedFocus = undefined;
+    const forms = formArea.querySelectorAll("form");
+    if (target === "block") {
+      const action = forms[0]?.querySelector('select[name="action"]');
+      if (action) action.value = current.blocker ? "UNBLOCK" : "BLOCK";
+    }
+    if (target === "progress") {
+      const action = forms[0]?.querySelector('select[name="action"]');
+      if (action) action.value = "PROGRESS";
+    }
+    const element = target === "history" ? historyTitle : target === "detail" ? heading :
+      forms[target === "report" ? 1 : 0]?.querySelector('textarea[name="note"]');
+    (element || heading).focus();
+  }
+
+  function reveal(target) {
+    details.open = true;
+    requestedFocus = target;
+    if (inFlight) return;
+    if (current) focusSection();
+    else load();
+  }
+
   async function load() {
     if (inFlight) return;
     inFlight = true;
@@ -210,6 +240,7 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
       await refresh();
       feedback.textContent = "";
       await buildForms();
+      focusSection();
     } catch (error) {
       feedback.replaceChildren(error.message, " ", el("button", {
         type: "button", className: "button button-quiet", text: "Coba lagi", onClick: load,
@@ -220,7 +251,7 @@ function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
   }
   details.addEventListener("toggle", () => { if (details.open && !current) load(); });
   if (open) load();
-  return { details, preview };
+  return { details, preview, reveal };
 }
 
 export async function showAssignments({ user, title, content, report, section, button }) {

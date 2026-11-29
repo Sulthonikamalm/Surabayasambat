@@ -74,6 +74,14 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
             assert (await other.get(detail)).status_code == 404
             assert (await owner.get(f"{endpoint}/mine")).json()["items"] == [assignment]
             assert (await other.get(f"{endpoint}/mine")).json()["items"] == []
+            assert (await other.get(f"{endpoint}/activity")).json()["items"] == []
+            active = (await owner.get(f"{endpoint}/mine", params={"queue": "active", "search": "kelurahan"})).json()
+            assert [task["id"] for task in active["items"]] == [assignment["id"]]
+            assert active["next_due"]["id"] == assignment["id"]
+            assert active["counts"] == {"active": 1, "review": 0, "archive": 0, "late": 0}
+            assert (await owner.get(f"{endpoint}/mine", params={"search": "tidak ada hasil"})).json()["items"] == []
+            assert (await admin.get(f"{endpoint}/activity")).status_code == 403
+
             assert (await admin.get(dashboard)).json()["table"]["items"][0]["assignment"]["id"] == assignment["id"]
 
             assert (await admin.get("/penugasan")).status_code == 200
@@ -153,6 +161,13 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
             assert (await admin.post(dispatch, json=dispatch_payload)).json() == handoff.json()
             assert (await other.get(check_photo)).status_code == 200
             assert (await other.get(f"{endpoint}/mine")).json()["items"][0]["phase"] == "ACTION"
+            previous_queue = (await owner.get(f"{endpoint}/mine", params={"queue": "archive"})).json()
+            assert previous_queue["counts"]["active"] == 0 and previous_queue["items"][0]["id"] == assignment["id"]
+            handed_off = (await other.get(f"{endpoint}/activity")).json()
+            assert handed_off["items"][0]["action"] == "DISPATCH"
+            assert handed_off["items"][-1]["action"] == "ASSIGNED"
+            assert all(event["task_id"] == assignment["id"] for event in handed_off["items"])
+
             assert (await owner.post(updates, json=entry(9, "PROGRESS", "Petugas lama"))).status_code == 403
             action = fields(9, phase="ACTION", note="Lubang sudah ditambal.")
             assert (await other.post(reports, data=action)).status_code == 422
@@ -167,6 +182,11 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
             assert len(latest["history"]) == 14
             assert latest["history"][0]["actor_name"] == "Admin"
             assert (await admin.get(dashboard)).json()["table"]["items"][0]["assignment"]["status"] == "APPROVED"
+            journal = (await other.get(f"{endpoint}/activity")).json()
+            assert journal["items"][0]["action"] == "APPROVE"
+            assert "evidence_key" not in journal["items"][1]
+            assert (await other.get(f"{endpoint}/mine", params={"queue": "archive"})).json()["items"][0]["status"] == "APPROVED"
+
 
             await _finding(admin, "Mohon periksa banjir di kawasan ini.")
             rows = (await admin.get(dashboard)).json()["table"]["items"]

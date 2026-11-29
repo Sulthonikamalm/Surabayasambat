@@ -1,5 +1,6 @@
 import { api, submitOnce } from "./api.js";
 import { showAssignments } from "./assignment-progress.js";
+import { showOfficerWorkspace } from "./officer-workspace.js";
 import { el, field } from "./dom.js";
 
 document.body.dataset.staffView = ({
@@ -83,7 +84,7 @@ function showLogin() {
 
 function showAccount(user) {
   title.textContent = { ADMIN: "Akun Superadmin", OPERATOR: "Akun Operator", FIELD_OFFICER: "Akun Petugas" }[user.role];
-  content.append(el("div", { className: "staff-toolbar" }, [
+  const toolbar = el("div", { className: "staff-toolbar" }, [
     ["ADMIN", "OPERATOR"].includes(user.role) && !user.must_change_password
       ? el("a", { href: "/", className: "button button-secondary", text: "Kembali ke dashboard" }) : null,
     user.role === "FIELD_OFFICER" && !user.must_change_password
@@ -98,7 +99,13 @@ function showAccount(user) {
         else report(error.message, true);
       }
     }),
-  ]));
+  ]);
+  if (location.pathname === "/tugas-saya") {
+    toolbar.classList.add("officer-header-links");
+    content.querySelector(".staff-heading").append(toolbar);
+    return;
+  }
+  content.append(toolbar);
   if (location.pathname !== "/account") return;
   if (user.must_change_password) report("Ganti kata sandi sementara untuk melanjutkan.");
   content.append(section(user.name, form("Simpan kata sandi", [
@@ -162,6 +169,8 @@ try {
     showAccount(user);
     if (location.pathname === "/account") {
       if (user.role === "ADMIN" && !user.must_change_password) await manageAccounts();
+    } else if (location.pathname === "/tugas-saya" && user.role === "FIELD_OFFICER") {
+      await showOfficerWorkspace({ user, title, content });
     } else {
       await showAssignments({ user, title, content, report, section, button });
     }

@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Respon
 from pydantic import AwareDatetime, BaseModel, Field, StringConstraints, ValidationError
 from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.orm import aliased
 
 from app.assignment_evidence import EvidenceStorage, MAX_BYTES, sanitize_photo
 from app.auth import require_roles, token_digest
@@ -62,6 +63,7 @@ class DispatchCreate(Submission):
 
 
 OPEN_STATES = {"ASSIGNED", "IN_PROGRESS"}
+REVIEW_STATES = {"REPORTED", "ACTION_REVIEW", "AWAITING_DISPATCH"}
 LEGACY_EVENTS = {
     "FIELD_TASK_ASSIGNED": "ASSIGNED", "FIELD_TASK_STARTED": "PROGRESS", "FIELD_TASK_COMPLETED": "REPORT_RESULT",
 }
@@ -286,9 +288,62 @@ def assignment_router(snapshot_lookup=None):
         start = (page - 1) * 20
         return {"items": tasks[start:start + 20], "page": page, "has_next": len(tasks) > start + 20}
 
+    def officer_queue(task, user):
+        if task["assignee_id"] != user.id:
+            return "archive"
+        if task["status"] in OPEN_STATES:
+            return "active"
+        return "review" if task["status"] in REVIEW_STATES else "archive"
+
     @router.get("/mine")
-    def mine(page: int = Query(1, ge=1), user=Depends(require_roles(UserRole.FIELD_OFFICER)), db=Depends(get_db)):
-        return paginate(list_tasks(db, user.id), page, user.id)
+    def mine(page: int = Query(1, ge=1), queue: Literal["all", "active", "late", "review", "archive"] = "all",
+             search: str = Query("", max_length=120), user=Depends(require_roles(UserRole.FIELD_OFFICER)), db=Depends(get_db)):
+        tasks = list_tasks(db, user.id)
+        buckets = {key: [] for key in ("active", "review", "archive")}
+        for task in tasks:
+            buckets[officer_queue(task, user)].append(task)
+        buckets["late"] = [task for task in buckets["active"] if task["overdue"]]
+        next_task = min((task for task in buckets["active"] if task["due_at"]),
+                        key=lambda task: (task["due_at"], task["id"]), default=None)
+        selection = tasks if queue == "all" else buckets[queue]
+        terms = search.casefold().split()
+        if terms:
+            selection = [task for task in selection if all(term in " ".join(
+                task.get(key) or "" for key in ("summary", "location_hint", "category")
+            ).casefold() for term in terms)]
+        return {**paginate(selection, page, user.id), "counts": {key: len(items) for key, items in buckets.items()},
+                "next_due": {key: next_task[key] for key in ("id", "summary", "due_at", "overdue")} if next_task else None}
+
+    @router.get("/activity")
+    def activity(page: int = Query(1, ge=1), user=Depends(require_roles(UserRole.FIELD_OFFICER)), db=Depends(get_db)):
+        # Once a task is handed off, both of its officers can see its existing journal.
+        handed_off = select(FindingAssignmentUpdate.assignment_id).where(FindingAssignmentUpdate.action_assignee_id == user.id)
+        owned = select(FindingAssignment).where(or_(FindingAssignment.assignee_id == user.id,
+                                                   FindingAssignment.id.in_(handed_off)))
+        limit = page * 20 + 1
+        journal_rows = db.execute(select(FindingAssignmentUpdate, FindingAssignment)
+                                  .join(FindingAssignment, FindingAssignment.id == FindingAssignmentUpdate.assignment_id)
+                                  .where(FindingAssignment.id.in_(owned.with_only_columns(FindingAssignment.id)))
+                                  .order_by(FindingAssignmentUpdate.created_at.desc(),
+                                            FindingAssignmentUpdate.assignment_id, FindingAssignmentUpdate.revision.desc())
+                                  .limit(limit))
+        activity_items = [{**journal_entry(event), "task_id": task.id, "summary": json.loads(task.context_json)["summary"]}
+                          for event, task in journal_rows]
+        creator = aliased(StaffAccount)
+        created = db.execute(owned.add_columns(creator.name).join(creator, creator.id == FindingAssignment.created_by)
+                             .order_by(FindingAssignment.created_at.desc(), FindingAssignment.id)
+                             .limit(limit))
+        activity_items.extend({**assignment_entry(name, task.created_at, task.instructions), "task_id": task.id,
+                               "summary": json.loads(task.context_json)["summary"]} for task, name in created)
+        if not hosted:
+            for row in db.execute(legacy_rows().where(FieldVerification.assigned_to == user.id)):
+                task = legacy_public(*row)
+                activity_items.extend({**event, "task_id": task["id"], "summary": task["summary"]}
+                                      for event in legacy_history(db, row[0]))
+        activity_items.sort(key=lambda entry: (-entry["created_at"].timestamp(), entry["task_id"],
+                                              -entry.get("revision", 0)))
+        start = (page - 1) * 20
+        return {"items": activity_items[start:start + 20], "page": page, "has_next": len(activity_items) > start + 20}
 
     @router.get("/all", dependencies=[Depends(require_roles(UserRole.ADMIN))])
     def all_tasks(page: int = Query(1, ge=1), assignee_id: str | None = None,

@@ -526,7 +526,6 @@ export async function mountAnalysis(ctx) {
       if (sequence !== requestSequence) return;
       latestPayload = normalizePayload(raw || {});
       renderDashboard(latestPayload);
-      ctx.setHeaderStatus(`${formatNumber(latestPayload.summary.total)} indikasi pada filter ${PERIOD_LABELS[state.period]}`);
     } catch (error) {
       if (error?.name === "AbortError" || sequence !== requestSequence) return;
       if (!latestPayload) clear(content, errorState(error.message, () => loadDashboard()));

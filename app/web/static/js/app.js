@@ -57,6 +57,7 @@ async function renderView() {
     else link.removeAttribute("aria-current");
   });
   document.title = `${meta.title} — SurabayaSambat`;
+  headerStatus.hidden = view === "analysis";
   headerStatus.textContent = "Memuat data…";
 
   const routeMount = el("div", { className: "route-view", dataset: { view, sequence } }, [loading()]);

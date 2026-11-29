@@ -53,29 +53,29 @@ const ZONES = {
 
 const FEATURES = [
   {
-    img: "/static/brand/kalimas.webp",
-    alt: "Analisis Masalah dan Peta Sebaran SurabayaSambat",
+    img: "/static/brand/real/jembatan-suroboyo.webp",
+    alt: "Jembatan Suroboyo — Analisis Masalah dan Peta Sebaran SurabayaSambat",
     tag: "Analisis & Geospasial",
     title: "ANALISIS MASALAH & PETA SEBARAN ADUAN WARGA",
     desc: "Himpun indikasi masalah dari komentar publik, saring berdasarkan kategori, tingkat urgensi, dan kecamatan, lalu pantau sebarannya pada peta interaktif.",
   },
   {
-    img: "/static/brand/tugu-pahlawan.webp",
-    alt: "Verifikasi Bukti dan Penilaian Urgensi Sambat-AI",
+    img: "/static/brand/real/tugu-pahlawan-asli.webp",
+    alt: "Monumen Tugu Pahlawan — Verifikasi Bukti dan Penilaian Urgensi Sambat-AI",
     tag: "Sambat-AI Teraudit",
     title: "EKSTRAKSI BUKTI KOMENTAR & PENILAIAN URGENSI OTOMATIS",
     desc: "Setiap hasil klasifikasi Sambat-AI diaudit terhadap kutipan teks komentar asli dan penyebutan lokasi agar pengambil keputusan melihat bukti yang terukur.",
   },
   {
-    img: "/static/brand/bungkul.webp",
-    alt: "Penugasan Petugas dan Progres Lapangan SurabayaSambat",
+    img: "/static/brand/real/taman-suroboyo.webp",
+    alt: "Taman Suroboyo — Penugasan Petugas dan Progres Lapangan SurabayaSambat",
     tag: "Koordinasi Lapangan",
     title: "PENUGASAN PETUGAS, PROGRES REAL-TIME & FOTO BUKTI",
     desc: "Superadmin menugaskan klarifikasi atau cek lapangan langsung dari temuan, memantau tenggat dan hambatan, serta memverifikasi foto bukti penyelesaian.",
   },
   {
-    img: "/static/brand/kembang-jepun.webp",
-    alt: "Pencocokan Kasus Berulang SurabayaSambat",
+    img: "/static/brand/real/jalan-tunjungan.webp",
+    alt: "Jalan Tunjungan Surabaya — Pencocokan Kasus Berulang SurabayaSambat",
     tag: "Validasi Kasus",
     title: "PENCOCOKAN KASUS BERULANG & RIWAYAT KEPUTUSAN",
     desc: "Operator dapat menautkan komentar warga baru ke kasus terverifikasi yang relevan atau menugaskan cek ulang bila masalah kembali muncul di lokasi yang sama.",
@@ -145,7 +145,16 @@ const CATEGORIES = {
   },
 };
 
-function selectZone(zoneKey) {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function triggerSwap(node) {
+  if (!node || reducedMotion) return;
+  node.classList.remove("is-swapping");
+  void node.offsetWidth;
+  node.classList.add("is-swapping");
+}
+
+function selectZone(zoneKey, animate = true) {
   const data = ZONES[zoneKey];
   if (!data) return;
   document.querySelectorAll(".lp-zone-btn").forEach(btn => {
@@ -165,10 +174,11 @@ function selectZone(zoneKey) {
   document.getElementById("lp-zone-focus-note").textContent = data.focusNote;
   const bar = document.getElementById("lp-zone-kel-bar");
   bar.className = `lp-progress-fill ${data.barClass}`;
+  if (animate) triggerSwap(document.getElementById("lp-map-panel"));
 }
 
 let activeFeature = 0;
-function selectFeature(index) {
+function selectFeature(index, animate = true) {
   activeFeature = (index + FEATURES.length) % FEATURES.length;
   const item = FEATURES[activeFeature];
   const img = document.getElementById("lp-feature-img");
@@ -182,9 +192,10 @@ function selectFeature(index) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", String(active));
   });
+  if (animate) triggerSwap(document.getElementById("lp-feature-stage"));
 }
 
-function selectCategory(catKey) {
+function selectCategory(catKey, animate = true) {
   const data = CATEGORIES[catKey];
   if (!data) return;
   document.querySelectorAll(".lp-medallion").forEach(btn => {
@@ -193,7 +204,55 @@ function selectCategory(catKey) {
   document.getElementById("lp-cat-detail-tag").textContent = data.tag;
   document.getElementById("lp-cat-detail-title").textContent = data.title;
   document.getElementById("lp-cat-detail-desc").textContent = data.desc;
+  if (animate) triggerSwap(document.getElementById("lp-cat-detail"));
 }
+
+// Interactive scroll-reveal choreography & count-up stats
+function animateCounter(node) {
+  const target = Number(node.dataset.count);
+  const suffix = node.dataset.suffix || "";
+  if (!Number.isFinite(target) || reducedMotion) {
+    node.textContent = `${target}${suffix}`;
+    return;
+  }
+  const duration = 900;
+  const start = performance.now();
+  const tick = now => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.max(1, Math.round(target * eased));
+    node.textContent = `${value}${suffix}`;
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
+if (!reducedMotion && "IntersectionObserver" in window && revealNodes.length) {
+  document.documentElement.classList.add("lp-anim-ready");
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-visible");
+      const counter = entry.target.querySelector("[data-count]");
+      if (counter && !counter.dataset.counted) {
+        counter.dataset.counted = "true";
+        animateCounter(counter);
+      }
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+
+  for (const node of revealNodes) revealObserver.observe(node);
+}
+
+// Header elevation on scroll
+const header = document.getElementById("lp-header");
+const syncHeaderScroll = () => {
+  header?.classList.toggle("is-scrolled", window.scrollY > 24);
+};
+window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+syncHeaderScroll();
 
 // Wire map interactions
 document.querySelectorAll(".lp-zone-btn").forEach(btn => {
@@ -209,7 +268,7 @@ document.querySelectorAll(".lp-map-zone").forEach(zone => {
   });
 });
 
-// Wire feature spotlight
+// Wire feature explorer
 document.querySelectorAll(".lp-feature-item").forEach(btn => {
   btn.addEventListener("click", () => selectFeature(Number(btn.dataset.feature)));
 });
@@ -221,7 +280,7 @@ document.querySelectorAll(".lp-medallion").forEach(btn => {
   btn.addEventListener("click", () => selectCategory(btn.dataset.cat));
 });
 
-// Wire interactive warm-sand hero search bar
+// Wire interactive quick-search bar
 const searchEntries = [
   ...Object.entries(CATEGORIES).map(([key, item]) => ({
     label: item.title,

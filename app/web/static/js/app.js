@@ -1,8 +1,9 @@
 import { api } from "./api.js";
 import { el, loading } from "./dom.js";
-import { mountAnalysis } from "./views/analysis.js?v=20261130-11";
+import { mountAnalysis } from "./views/analysis.js?v=20261130-14";
 import { mountMonitoring } from "./views/monitoring.js?v=20261130-11";
 import { mountAiAnalysis } from "./views/ai-analysis.js?v=20261130-12";
+import { mountAssignments } from "./views/assignments.js?v=20261130-15";
 
 const mount = document.getElementById("app-content");
 const main = document.getElementById("main-content");
@@ -15,6 +16,7 @@ const VIEW_META = {
   analysis: { title: "Analisis Masalah", mount: mountAnalysis },
   monitoring: { title: "Monitoring Data", mount: mountMonitoring },
   "ai-analysis": { title: "Analisis AI", mount: mountAiAnalysis },
+  assignments: { title: "Penugasan", mount: mountAssignments },
 };
 
 let currentCleanup = null;
@@ -36,7 +38,8 @@ const context = {
 };
 
 function activeView() {
-  const raw = window.location.hash.replace(/^#/, "").split("?")[0];
+  const raw = window.location.hash.replace(/^#/, "").split("?")[0]
+    || (window.location.pathname === "/penugasan" ? "assignments" : "");
   return VIEW_META[raw] && (context.user?.role !== "OPERATOR" || raw === "analysis") ? raw : "analysis";
 }
 
@@ -44,7 +47,11 @@ async function renderView() {
   const sequence = ++renderSequence;
   const view = activeView();
   const meta = VIEW_META[view];
-  if (window.location.hash.replace(/^#/, "").split("?")[0] !== view) {
+  const currentHash = window.location.hash.replace(/^#/, "");
+  if (window.location.pathname === "/penugasan") {
+    const query = currentHash.includes("?") ? currentHash.slice(currentHash.indexOf("?")) : window.location.search;
+    window.history.replaceState(null, "", `/#${view}${query}`);
+  } else if (currentHash.split("?")[0] !== view) {
     window.history.replaceState(null, "", `#${view}`);
   }
 

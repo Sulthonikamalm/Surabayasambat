@@ -867,3 +867,83 @@
   }
 }
 
+/* ── In-page Superadmin Penugasan Tab (uses established design tokens) ── */
+.assignments-focused:empty,
+.assignments-paging:empty {
+  display: none;
+}
+
+.assignments-filters .filter-row {
+  gap: 12px;
+}
+
+.assignments-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.assignments-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.assignments-check:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.assignments-check:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.assignments-check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.assignments-filter-actions {
+  margin-inline-start: auto;
+}
+
+.assignments-board .staff-task-row:first-child {
+  padding-top: 0;
+}
+
+.assignments-board .staff-task-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.assignments-paging {
+  margin-top: 16px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .assignments-filter-actions {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+
+

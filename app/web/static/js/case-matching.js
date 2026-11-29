@@ -95,7 +95,7 @@ export function caseMatching(ctx, issue, onAssigned) {
         el("ul", {}, item.linked_comments.map(comment => el("li", { text: comment.text }))),
       ]) : null,
       decision ? el("p", { text: `${decision.decision === "RECHECK" ? "Cek ulang ditugaskan" : "Indikasi diabaikan"} · ${decision.actor_name} · ${formatDate(decision.created_at)} WIB${decision.note ? ` · ${decision.note}` : ""}` }) : null,
-      decision?.assignment_ref && admin ? el("a", { href: `/penugasan?tugas=${encodeURIComponent(decision.assignment_ref)}`,
+      decision?.assignment_ref && admin ? el("a", { href: `#assignments?tugas=${encodeURIComponent(decision.assignment_ref)}`,
         text: "Buka penugasan cek ulang" }) : null,
       ticket,
       ...actions,

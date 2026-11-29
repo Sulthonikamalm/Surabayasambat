@@ -26,7 +26,7 @@ const choices = entries => Object.entries(entries).map(([value, label]) => ({ va
 const timestamp = value => value ? `${formatDate(value)} WIB` : "Belum ditentukan";
 const taskPath = id => `/api/assignments/${encodeURIComponent(id)}`;
 
-function taskSummary(task) {
+export function taskSummary(task) {
   return [
     el("div", { className: "staff-toolbar" }, [
       assignmentBadge(task),
@@ -36,7 +36,7 @@ function taskSummary(task) {
     el("p", { text: [assignmentKind(task.kind), task.assignee_name, `Tenggat ${timestamp(task.due_at)}`].filter(Boolean).join(" · ") }),
     task.latest_update ? detailValue("Catatan terbaru", task.latest_update.note) : null,
     task.blocker ? detailValue("Hambatan aktif", task.blocker) : null,
-  ];
+  ].filter(Boolean);
 }
 
 function evidence(task, event, description) {

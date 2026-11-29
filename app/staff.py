@@ -260,4 +260,6 @@ def install_staff_pages(application, templates_dir: Path) -> None:
             role = UserRole.ADMIN if request.url.path == "/penugasan" else UserRole.FIELD_OFFICER
             if user.role != role:
                 return RedirectResponse("/")
+            if request.url.path == "/penugasan":
+                return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
         return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})

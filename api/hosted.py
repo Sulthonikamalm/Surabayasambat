@@ -107,8 +107,9 @@ app.include_router(admin)
 app.include_router(assignment_router(lambda ref: snapshot_catalog().get(ref)))
 app.include_router(matching_router(lambda ref: snapshot_catalog().get(ref)))
 install_staff_pages(app, ROOT / "app/web/templates")
-# The Vercel runtime can lack the OS MIME registry for WebP.
+# The Vercel runtime can lack OS MIME registry entries for WebP and SVG.
 mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("image/svg+xml", ".svg")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
 

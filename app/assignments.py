@@ -351,12 +351,21 @@ def assignment_router(snapshot_lookup=None):
                                   "CLOSED_NO_ACTION", "APPROVED", "COMPLETED", "CANCELLED"] | None = None,
                   review: bool = False,
                   blocked: bool = False, late: bool = False, db=Depends(get_db)):
-        tasks = [task for task in list_tasks(db, assignee_id) if
+        all_items = list_tasks(db)
+        counts = {
+            "total": len(all_items),
+            "active": sum(1 for task in all_items if task["status"] in OPEN_STATES),
+            "review": sum(1 for task in all_items if task["status"] in REVIEW_STATES),
+            "done": sum(1 for task in all_items if task["status"] in {"APPROVED", "COMPLETED", "CLOSED_NO_ACTION"}),
+            "blocked": sum(1 for task in all_items if task["blocker"]),
+            "late": sum(1 for task in all_items if task["overdue"]),
+        }
+        tasks = [task for task in all_items if
                  (status is None or task["status"] == status) and
                  (not review or task["status"] in {"REPORTED", "ACTION_REVIEW"}) and
                  (assignee_id is None or task["assignee_id"] == assignee_id) and
                  (not blocked or task["blocker"]) and (not late or task["overdue"])]
-        return paginate(tasks, page)
+        return {**paginate(tasks, page), "counts": counts, "total_filtered": len(tasks)}
 
     @router.get("/{task_id}")
     def detail(task_id: str, user=Depends(require_roles(UserRole.ADMIN, UserRole.FIELD_OFFICER)), db=Depends(get_db)):

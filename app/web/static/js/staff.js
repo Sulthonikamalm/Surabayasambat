@@ -2,6 +2,13 @@ import { api, submitOnce } from "./api.js";
 import { showAssignments } from "./assignment-progress.js";
 import { el, field } from "./dom.js";
 
+document.body.dataset.staffView = ({
+  "/login": "login",
+  "/account": "account",
+  "/tugas-saya": "tasks",
+  "/penugasan": "assignments",
+})[location.pathname] || "account";
+
 const content = document.getElementById("staff-content");
 const feedback = document.getElementById("staff-feedback");
 const title = document.getElementById("staff-title");

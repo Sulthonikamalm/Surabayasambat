@@ -5,8 +5,9 @@
   margin-bottom: 18px;
   padding: clamp(18px, 4vw, 32px);
   border-radius: var(--radius-lg);
-  background: var(--portal-deep);
-  color: var(--portal-white);
+  --city-color: #0e4440;
+  --city-photo: url("brand/kalimas.webp");
+  --city-picture-opacity: .3;
 }
 .staff-heading h1 { margin: 8px 0 0; font: 400 clamp(1.9rem, 5vw, 2.7rem)/1.1 var(--font-display); }
 .staff-heading strong span { color: var(--portal-cream); }
@@ -45,3 +46,18 @@
 .staff-stage img, .staff-history img { display: block; max-width: 100%; max-height: 260px; border-radius: 6px; margin-top: 8px; }
 .staff-form + .staff-form { margin-top: 12px; }
 @media (max-width: 600px) { .staff-stage-grid { grid-template-columns: minmax(0, 1fr); } }
+
+
+.staff-page[data-staff-view="account"] .staff-heading { --city-color: #253e61; --city-photo: url("brand/bungkul.webp"); }
+.staff-page[data-staff-view="tasks"] .staff-heading,
+.staff-page[data-staff-view="assignments"] .staff-heading { --city-color: #683a32; --city-photo: url("brand/kembang-jepun.webp"); }
+.staff-section, .staff-form, .staff-form fieldset { min-width: 0; }
+.staff-section { overflow-wrap: anywhere; }
+.staff-form input[type="file"] { max-width: 100%; }
+@media (max-width: 620px) {
+  .staff-page { padding: 12px; }
+  .staff-section { padding: 14px; }
+  .staff-task-filters { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .staff-task-filters .field { width: 100%; }
+  .staff-toolbar .button { min-height: 44px; }
+}

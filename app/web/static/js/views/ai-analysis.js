@@ -185,10 +185,9 @@ export async function mountAiAnalysis(ctx) {
 
   ctx.mount.replaceChildren(el("div", { className: "section-stack" }, [
     pageHeading(
+      "ai",
       "Analisis AI",
-      "Periksa Cara AI Membaca Komentar",
-      "Aktifkan Sahabat-AI, jalankan analisis, lalu bandingkan hasilnya dengan komentar asli. Hasil yang meragukan selalu ditandai agar tidak langsung dianggap benar.",
-      [el("a", { className: "button button-secondary", href: "#monitoring", text: "Kembali ke Monitoring Data" })],
+      "Jalankan Sahabat-AI dan tinjau hasilnya dengan membandingkan analisis dan komentar asli.",
     ),
     controlMount,
     progressMount,

@@ -3,6 +3,7 @@ import {
   badge,
   el,
   errorState,
+  dataTable,
   pageHeading,
   safeHttpUrl,
   surfaceHeader,
@@ -135,13 +136,9 @@ export async function mountMonitoring(ctx) {
 
   const root = el("div", { className: "section-stack" }, [
     pageHeading(
+      "monitoring",
       "Monitoring Data",
-      "Ambil dan Pantau Data",
-      "Kelola akun sumber, ambil post dan komentar terbaru, lalu pantau proses dan penggunaan API.",
-      [
-        el("a", { className: "button button-secondary", href: "#ai-analysis", text: "Buka Analisis AI" }),
-        el("a", { className: "button button-secondary", href: "#analysis", text: "Lihat Masalah Kota" }),
-      ],
+      "Kelola sumber komentar, jalankan pengambilan data, dan pantau pemakaian API.",
     ),
     acquisitionMount,
     acquisitionProgressMount,
@@ -466,10 +463,7 @@ export async function mountMonitoring(ctx) {
     ]));
     historyMount.replaceChildren(
       surfaceHeader("Riwayat Pengambilan Data", "Status, hasil, pemakaian API, biaya, dan durasi setiap sesi."),
-      el("div", { className: "table-wrap" }, [el("table", { className: "data-table" }, [
-        el("thead", {}, [el("tr", {}, ["Waktu & run", "Pemicu", "Status", "Post", "Komentar", "API & biaya", "Durasi"].map(label => el("th", { text: label })))]),
-        body,
-      ])]),
+      dataTable(["Waktu & run", "Pemicu", "Status", "Post", "Komentar", "API & biaya", "Durasi"], body, "Riwayat Pengambilan Data"),
     );
   }
 
@@ -487,9 +481,7 @@ export async function mountMonitoring(ctx) {
     const pages = Math.max(1, Math.ceil(state.postsTotal / 20));
     postsMount.replaceChildren(
       surfaceHeader("Post Ditemukan", `${formatNumber(state.postsTotal)} post tersimpan setelah discovery dan relevance scoring.`),
-      el("div", { className: "table-wrap" }, [el("table", { className: "data-table" }, [
-        el("thead", {}, [el("tr", {}, ["Post & sumber", "Caption", "Relevansi", "Skor", "Komentar", "Ditemukan"].map(label => el("th", { text: label })))]), body,
-      ])]),
+      dataTable(["Post & sumber", "Caption", "Relevansi", "Skor", "Komentar", "Ditemukan"], body, "Post Ditemukan"),
       tablePagination("posts", state.postsPage, pages, state.postsTotal),
     );
   }
@@ -508,9 +500,7 @@ export async function mountMonitoring(ctx) {
     const pages = Math.max(1, Math.ceil(state.commentsTotal / 20));
     commentsMount.replaceChildren(
       surfaceHeader("Komentar Terkumpul", `${formatNumber(state.commentsTotal)} komentar tersimpan setelah deduplikasi.`),
-      el("div", { className: "table-wrap" }, [el("table", { className: "data-table" }, [
-        el("thead", {}, [el("tr", {}, ["Akun & post", "Komentar", "Status AI", "Jenis data", "Waktu komentar", "Diambil"].map(label => el("th", { text: label })))]), body,
-      ])]),
+      dataTable(["Akun & post", "Komentar", "Status AI", "Jenis data", "Waktu komentar", "Diambil"], body, "Komentar Terkumpul"),
       tablePagination("comments", state.commentsPage, pages, state.commentsTotal),
     );
   }

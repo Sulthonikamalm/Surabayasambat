@@ -74,14 +74,35 @@ export function field({
   ]);
 }
 
-export function pageHeading(eyebrow, title, description, actions = []) {
-  return el("header", { className: "page-heading" }, [
-    el("div", {}, [
-      eyebrow ? el("span", { className: "eyebrow", text: eyebrow }) : null,
+export function pageHeading(variant, title, description) {
+  return el("header", { className: `page-heading city-heading city-heading--${variant}` }, [
+    el("div", { className: "city-heading-copy" }, [
       el("h1", { text: title }),
       el("p", { text: description }),
     ]),
-    actions.length ? el("div", { className: "button-row" }, actions) : null,
+  ]);
+}
+
+export function dataTable(headers, body, label) {
+  body.setAttribute("role", "rowgroup");
+  for (const row of body.rows) {
+    row.setAttribute("role", "row");
+    for (const [index, cell] of [...row.cells].entries()) {
+      cell.setAttribute("role", "cell");
+      if (cell.colSpan > 1) continue;
+      const heading = el("span", { className: "table-mobile-label", text: headers[index] });
+      heading.setAttribute("aria-hidden", "true");
+      const content = el("div", { className: "table-cell-content" });
+      content.append(...cell.childNodes);
+      cell.append(heading, content);
+    }
+  }
+  return el("div", { className: "table-wrap" }, [
+    el("table", { className: "data-table", role: "table", ariaLabel: label }, [
+      el("thead", { role: "rowgroup" }, el("tr", { role: "row" },
+        headers.map(header => el("th", { role: "columnheader", scope: "col", text: header })))),
+      body,
+    ]),
   ]);
 }
 

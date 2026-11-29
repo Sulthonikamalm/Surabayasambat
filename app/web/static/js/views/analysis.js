@@ -4,6 +4,7 @@ import { assignmentBadge, openAssignmentForm } from "../assignments.js";
 import {
   badge,
   clear,
+  dataTable,
   detailValue,
   el,
   errorState,
@@ -453,7 +454,7 @@ export async function mountAnalysis(ctx) {
   const filterBar = el("section", { className: "surface filter-bar", ariaLabel: "Filter analisis" }, [
     el("div", { className: "filter-row" }, [
       el("span", { className: "filter-label", text: "Filter waktu" }),
-      presetButtons,
+      el("div", { className: "date-presets" }, presetButtons),
       el("div", { className: "custom-dates" }, [startDate, endDate]),
       applyCustom,
     ]),
@@ -466,14 +467,11 @@ export async function mountAnalysis(ctx) {
   ]);
 
   const content = el("div", { id: "analysis-results", className: "section-stack" });
-  const heading = pageHeading(
-    "",
+  root.append(pageHeading(
+    "analysis",
     "Masalah Kota Surabaya",
     "Telusuri indikasi masalah dari komentar warga menurut kategori, urgensi, dan lokasi.",
-    [el("a", { className: "button button-primary", href: "#monitoring", text: "Buka monitoring data" })],
-  );
-  heading.classList.add("analysis-intro");
-  root.append(heading, filterBar, content);
+  ), filterBar, content);
   ctx.mount.replaceChildren(root);
 
   function updatePresetButtons() {
@@ -811,12 +809,8 @@ export async function mountAnalysis(ctx) {
     });
     return el("section", { id: "all-problems", className: "surface" }, [
       surfaceHeader("Seluruh Indikasi Masalah", "Tinjau bukti komentar dan tugaskan temuan yang perlu diperiksa."),
-      el("div", { className: "table-wrap" }, [
-        el("table", { className: "data-table" }, [
-          el("thead", {}, [el("tr", {}, ["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi", ...(ctx.user?.role === "ADMIN" ? ["Status penugasan"] : []), "Aksi"].map(label => el("th", { text: label })))]),
-          body,
-        ]),
-      ]),
+      dataTable(["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi",
+        ...(ctx.user?.role === "ADMIN" ? ["Status penugasan"] : []), "Aksi"], body, "Seluruh Indikasi Masalah"),
       el("div", { className: "pagination" }, [
         el("span", { text: `Halaman ${formatNumber(page)} dari ${formatNumber(totalPages)} · ${formatNumber(payload.pagination.total)} masalah` }),
         el("div", { className: "button-row" }, [previous, next]),

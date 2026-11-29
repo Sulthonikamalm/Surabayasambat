@@ -14,8 +14,9 @@ from app.database.models import (
     FindingEvent,
     ModelPrediction,
     RawSignal,
+    StaffAccount,
 )
-from app.domain import DeskReviewDecision, FieldTaskStatus, VerificationStatus, WorkflowStatus
+from app.domain import DeskReviewDecision, FieldTaskStatus, UserRole, VerificationStatus, WorkflowStatus
 from app.modules.findings.schemas import DeskReviewRequest, FieldAssignmentRequest
 from app.modules.intelligence.taxonomy import TaxonomyRegistry
 from app.presentation import CATEGORY_LABELS, FINDING_STATUS_LABELS, category_label, indonesia_time, urgency_label, workflow_label
@@ -218,6 +219,10 @@ class FindingService:
         desk = self.db.scalar(select(DeskReview).where(DeskReview.prediction_id == finding_id))
         if not desk or desk.decision != DeskReviewDecision.SENT_FOR_FIELD_CHECK:
             raise ValueError("The finding must first be sent for a field check")
+        if payload.assigned_to and not user.development_context:
+            account = self.db.get(StaffAccount, payload.assigned_to)
+            if not account or not account.active or account.role != UserRole.FIELD_OFFICER:
+                raise ValueError("Penugasan harus menunjuk akun petugas aktif")
         task = self.db.scalar(select(FieldVerification).where(FieldVerification.prediction_id == finding_id))
         values = (payload.assigned_to, payload.assigned_team, payload.assigned_unit, payload.priority, payload.instructions)
         if task:

@@ -30,6 +30,7 @@ class Settings(BaseModel):
     app_env: str = "development"
     app_host: str = "127.0.0.1"
     app_port: int = 8000
+    auth_origin: str = "http://127.0.0.1:8000"
     database_url: str = "sqlite:///data/surabayasambat_unified.db"
     cors_origins: tuple[str, ...] = ("http://127.0.0.1:8000", "http://localhost:8000")
 
@@ -109,6 +110,7 @@ def load_settings() -> Settings:
         app_env=os.getenv("APP_ENV", "development"),
         app_host=os.getenv("APP_HOST", "127.0.0.1"),
         app_port=int(os.getenv("APP_PORT", "8000")),
+        auth_origin=os.getenv("AUTH_ORIGIN", f'http://127.0.0.1:{os.getenv("APP_PORT", "8000")}'),
         database_url=os.getenv("DATABASE_URL", "sqlite:///data/surabayasambat_unified.db"),
         cors_origins=origins,
         llm_provider=os.getenv("LLM_PROVIDER", "sahabat_ai"),

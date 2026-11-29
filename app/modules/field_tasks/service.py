@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth import CurrentUser
@@ -29,7 +29,7 @@ class FieldTaskService:
     def list_tasks(self, user: CurrentUser, status: str | None = None, limit: int = 100) -> list[dict]:
         query = select(FieldVerification).order_by(FieldVerification.created_at.desc()).limit(limit)
         if user.role == UserRole.FIELD_OFFICER:
-            query = query.where(or_(FieldVerification.assigned_to == user.id, FieldVerification.assigned_to.is_(None)))
+            query = query.where(FieldVerification.assigned_to == user.id)
         if status:
             if status.upper() in {item.value for item in FieldTaskStatus}:
                 query = query.where(FieldVerification.status == status.upper())
@@ -142,7 +142,7 @@ class FieldTaskService:
         task = self.db.get(FieldVerification, task_id)
         if not task:
             raise LookupError("Field task not found")
-        if user.role == UserRole.FIELD_OFFICER and task.assigned_to and task.assigned_to != user.id:
+        if user.role == UserRole.FIELD_OFFICER and task.assigned_to != user.id:
             raise PermissionError("This task is assigned to another officer")
         return task
 

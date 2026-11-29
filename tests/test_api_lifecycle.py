@@ -5,7 +5,7 @@ import asyncio
 import httpx
 
 from app.config import Settings
-from app.main import create_app
+from conftest import create_test_app as create_app
 from app.modules.intelligence.circuit_breaker import CircuitBreaker
 from app.modules.intelligence.orchestrator import IntelligenceOrchestrator
 from app.modules.intelligence.providers.rule_based import RuleBasedProvider

@@ -55,6 +55,7 @@ export async function api(path, options = {}) {
     }
   }
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/api/auth/")) window.location.replace("/login");
     const error = new Error(errorMessage(body, response.status));
     error.status = response.status;
     error.body = body;

@@ -4,16 +4,21 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 
 from fastapi import Depends, FastAPI, Query, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
+from app.auth import COOKIE, install_access_boundary, session_user, validate_origin
 from app.config import Settings, get_settings
+from app.domain import UserRole
+from app.staff import LoginLimits, admin as staff_admin_router, router as auth_router
 from app.database import session as db_session
 from app.database.migrate import upgrade_database
 from app.database.models import AcquisitionSource, IngestionRun, ModelPrediction, RawSignal
@@ -41,8 +46,11 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(na
 logger = logging.getLogger(__name__)
 
 
-def create_app(settings_override: Settings | None = None, orchestrator_override=None) -> FastAPI:
+def create_app(settings_override: Settings | None = None, orchestrator_override=None, *, test_identity=None) -> FastAPI:
     settings = settings_override or get_settings()
+    validate_origin(settings.auth_origin)
+    if test_identity is not None and settings_override is None:
+        raise ValueError("Test identity requires explicitly injected settings")
     settings.ensure_directories()
     db_session.configure_database(settings)
     orchestrator = orchestrator_override or build_orchestrator(settings)
@@ -97,13 +105,10 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
     )
     if settings_override is not None:
         application.dependency_overrides[get_settings] = lambda: settings
-    application.add_middleware(
-        CORSMiddleware,
-        allow_origins=list(settings.cors_origins),
-        allow_credentials=False,
-        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Content-Type", "Authorization", "X-User-Id", "X-User-Name", "X-User-Role"],
-    )
+    application.state.login_limits = LoginLimits()
+    install_access_boundary(application, settings.auth_origin, test_identity)
+    application.include_router(auth_router)
+    application.include_router(staff_admin_router)
     application.include_router(acquisition_router)
     application.include_router(signals_router)
     application.include_router(intelligence_router)
@@ -123,8 +128,23 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
     application.mount("/static", StaticFiles(directory=static_dir), name="static")
 
     @application.get("/", include_in_schema=False)
-    def index():
-        return FileResponse(templates_dir / "index.html")
+    def index(request: Request):
+        user = request.state.staff_user
+        if user is None:
+            return RedirectResponse("/login")
+        if user.role != UserRole.ADMIN or user.must_change_password:
+            return RedirectResponse("/account")
+        return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
+
+    @application.get("/login", include_in_schema=False)
+    @application.get("/account", include_in_schema=False)
+    def account_page(request: Request):
+        user = request.state.staff_user
+        if request.url.path == "/account" and user is None:
+            return RedirectResponse("/login")
+        if request.url.path == "/login" and user is not None:
+            return RedirectResponse("/" if user.role == UserRole.ADMIN and not user.must_change_password else "/account")
+        return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})
 
     @application.get("/api/health")
     def health(db: Session = Depends(get_db)):
@@ -132,8 +152,6 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
         return {
             "status": "ok",
             "database": "connected",
-            "scheduler": scheduler.status(),
-            "acquisition": AcquisitionService(db, settings).status_public(acquisition.is_running),
             "paper_scope": "plug-and-play civic issue intelligence",
             "api_contract": "unified-dashboard-v2",
         }
@@ -248,7 +266,22 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
 
     @application.get("/api/events")
     async def events(request: Request):
-        return StreamingResponse(broker.stream(), media_type="text/event-stream")
+        async def stream():
+            async with aclosing(broker.stream()) as messages:
+                async for message in messages:
+                    if not request.state.staff_user.development_context:
+                        user = await run_in_threadpool(session_user, request.cookies.get(COOKIE))
+                        if user is None or user.must_change_password or user.role != UserRole.ADMIN:
+                            break
+                    yield message
+        return StreamingResponse(stream(), media_type="text/event-stream")
+
+    @application.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith(("/api/auth/", "/api/admin/users")):
+            return JSONResponse({"detail": "Periksa kembali format dan kelengkapan isian."}, status_code=422,
+                                headers={"Cache-Control": "no-store"})
+        return await request_validation_exception_handler(request, exc)
 
     @application.exception_handler(Exception)
     async def unhandled_exception(request: Request, exc: Exception):

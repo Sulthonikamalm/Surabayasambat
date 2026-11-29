@@ -81,7 +81,7 @@ Matikan external geocoding bila kebijakan organisasi tidak mengizinkan pengirima
 
 - `.env` dan database runtime di-ignore; endpoint tidak mengembalikan nilai token.
 - Jangan menaruh token pada screenshot, log pengujian, atau commit.
-- Batasi aplikasi ke localhost. Runtime belum dilengkapi autentikasi/otorisasi production, HTTPS, rate limiting, atau kebijakan akses publik.
+- Batasi demo lokal ke loopback. Gunakan reverse proxy HTTPS tepercaya untuk pilot internal.
 - Sebelum deployment jaringan nyata, tetapkan lawful basis, retention, deletion policy, dan kontrol akses untuk komentar serta account publik.
 - Frontend membangun teks pengguna melalui DOM aman; tetap jangan menganggap URL atau konten sumber sebagai tepercaya.
 
@@ -90,3 +90,21 @@ Matikan external geocoding bila kebijakan organisasi tidak mengizinkan pengirima
 Baseline dan `baseline/runtime_copy/` adalah bukti historis dan tidak boleh diedit. Sebelum perubahan database besar, salin file database ke `data/backups/`. Migrasi Alembic dan `scripts/migrate_old_data.py` dirancang idempoten.
 
 Jika database target harus dibangun ulang, gunakan file database target baru, jalankan migrasi, lalu migrator legacy. Periksa `data/migration/rejected_rows.csv` sebelum hasil dianggap lengkap. Jangan mengedit CSV/SQLite baseline untuk membuat hitungan tampak sesuai.
+
+## Login staf
+
+Pasang dependensi terbaru dengan `python -m pip install -e ".[test]"`.
+Buat Superadmin pertama dengan `python -m app.auth_bootstrap admin`. Terminal
+akan meminta kata sandi dua kali tanpa menampilkannya. Jalankan `python run.py`
+dan buka `http://127.0.0.1:8000`. Masuk dengan nama pengguna atau alamat email
+yang dipakai sebagai identitas akun. Dari **Kelola Akun**, buat akun Petugas dan
+sampaikan kata sandi sementara melalui kanal privat. Petugas menggantinya saat
+masuk pertama kali.
+
+Untuk pilot internal, sajikan FastAPI di origin HTTPS yang sesuai dengan
+`AUTH_ORIGIN`, dengan reverse proxy tepercaya dan database persisten. Aplikasi
+lokal memakai origin loopback. Vercel menyajikan demo snapshot secara terpisah.
+
+API staf menggunakan sesi login. Endpoint pemeriksaan hidup `/api/health`
+tetap publik dengan metadata minimum untuk launcher. Dashboard kesehatan
+internal dan endpoint diagnostik lainnya tersedia setelah Superadmin masuk.

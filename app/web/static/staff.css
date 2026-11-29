@@ -1,0 +1,25 @@
+.staff-page { min-height: 100dvh; padding: clamp(16px, 6vw, 72px) 16px; }
+.staff-content { width: min(100%, 880px); margin-inline: auto; }
+.staff-content[data-mode="login"] { max-width: 460px; }
+.staff-heading {
+  margin-bottom: 18px;
+  padding: clamp(18px, 4vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--portal-deep);
+  color: var(--portal-white);
+}
+.staff-heading h1 { margin: 8px 0 0; font: 400 clamp(1.9rem, 5vw, 2.7rem)/1.1 var(--font-display); }
+.staff-heading strong span { color: var(--portal-cream); }
+.staff-heading .theme-toggle { margin-top: 12px; }
+.staff-form { display: grid; gap: 14px; max-width: 420px; }
+.staff-section { margin-block: 16px; padding: 20px; }
+.staff-section h2 { margin-top: 0; font-size: 1.125rem; }
+.staff-toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.staff-list { padding: 0; list-style: none; }
+.staff-list li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--border); }
+.staff-list small { display: block; color: var(--muted); }
+.staff-feedback-error { color: var(--red-dark); }
+.staff-secret { width: 100%; font: inherit; }
+.staff-session-link { color: var(--portal-white); white-space: nowrap; }
+.staff-session-link:hover { color: var(--portal-cream); }
+@media (max-width: 780px) { .staff-session-link { font-size: .8125rem; white-space: normal; } }

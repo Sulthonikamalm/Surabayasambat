@@ -60,6 +60,7 @@ def main() -> int:
         print(f"ERROR: Gunakan Python 3.11 atau 3.12. Versi aktif: {sys.version.split()[0]}")
         return 1
     try:
+        import argon2  # noqa: F401
         import fastapi  # noqa: F401
         import sqlalchemy  # noqa: F401
         import uvicorn  # noqa: F401

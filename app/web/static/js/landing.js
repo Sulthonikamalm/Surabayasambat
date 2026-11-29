@@ -84,62 +84,50 @@ const FEATURES = [
 
 const CATEGORIES = {
   road: {
-    tag: "Taksonomi Resmi v2",
     title: "Jalan & Transportasi",
     desc: "Mencakup laporan jalan rusak, berlubang, trotoar, jembatan, rambu lalu lintas, kemacetan, serta lampu lalu lintas bermasalah di wilayah Kota Surabaya.",
   },
   drainage: {
-    tag: "Taksonomi Resmi v2",
     title: "Drainase & Banjir",
     desc: "Mencakup pengaduan banjir, genangan air hujan, selokan tersumbat, dan saluran drainase meluap untuk percepatan penanganan dinas terkait.",
   },
   waste: {
-    tag: "Taksonomi Resmi v2",
     title: "Sampah & Kebersihan",
     desc: "Mencakup tumpukan sampah liar, kendala pengangkutan sampah, limbah lingkungan, pembakaran sampah, serta kebersihan kawasan permukiman.",
   },
   water: {
-    tag: "Taksonomi Resmi v2",
     title: "Air & Utilitas",
     desc: "Mencakup pipa PDAM bocor, gangguan pasokan air bersih, pemadaman kelistrikan, serta kabel utilitas yang mengganggu kenyamanan warga.",
   },
   facilities: {
-    tag: "Taksonomi Resmi v2",
     title: "Fasilitas Umum",
     desc: "Mencakup pemeliharaan taman kota, halte transportasi, pasar rakyat, toilet umum, fasilitas sekolah, dan sarana kesehatan puskesmas.",
   },
   admin: {
-    tag: "Taksonomi Resmi v2",
     title: "Layanan Administrasi",
     desc: "Mencakup permohonan warga yang belum tertangani, kendala perizinan, dokumen kependudukan, serta pelayanan di kantor kelurahan dan kecamatan.",
   },
   order: {
-    tag: "Taksonomi Resmi v2",
     title: "Ketertiban & Keamanan",
     desc: "Mencakup laporan parkir liar, pungutan liar, bangunan liar, balap liar, dan gangguan ketertiban umum di ruang publik Kota Surabaya.",
   },
   other: {
-    tag: "Taksonomi Resmi v2",
     title: "Isu Kota Lainnya",
     desc: "Menampung aspirasi dan keluhan konkret warga Kota Surabaya yang memerlukan verifikasi lintas unit di luar tujuh kategori utama.",
   },
   ai: {
-    tag: "Kemampuan Platform",
     title: "Analisis Sambat-AI",
     desc: "Menjalankan ekstraksi masalah terstruktur dengan audit kecocokan kutipan bukti, deteksi urgensi tinggi, dan pengamanan model cadangan secara otomatis.",
   },
   geo: {
-    tag: "Kemampuan Platform",
     title: "Peta Sebaran Isu",
     desc: "Mengonversi penyebutan lokasi warga menjadi titik koordinat dan wilayah administratif 31 kecamatan untuk memetakan konsentrasi keluhan.",
   },
   dispatch: {
-    tag: "Kemampuan Platform",
     title: "Penugasan Lapangan",
     desc: "Memantau status tugas mulai dari Ditugaskan, Sedang Dikerjakan, Hambatan Aktif, hingga Verifikasi Foto Bukti dan Persetujuan Akhir dalam satu alur.",
   },
   portal: {
-    tag: "Akses Terkendali",
     title: "Portal Staf Terpadu",
     desc: "Sistem sesi staf berbasis peran untuk Superadmin, Operator, dan Petugas Lapangan dengan perlindungan otentikasi dan pencatatan riwayat lengkap.",
   },
@@ -201,7 +189,6 @@ function selectCategory(catKey, animate = true) {
   document.querySelectorAll(".lp-medallion").forEach(btn => {
     btn.classList.toggle("is-active", btn.dataset.cat === catKey);
   });
-  document.getElementById("lp-cat-detail-tag").textContent = data.tag;
   document.getElementById("lp-cat-detail-title").textContent = data.title;
   document.getElementById("lp-cat-detail-desc").textContent = data.desc;
   if (animate) triggerSwap(document.getElementById("lp-cat-detail"));

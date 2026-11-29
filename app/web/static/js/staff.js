@@ -75,9 +75,9 @@ function showLogin() {
 }
 
 function showAccount(user) {
-  title.textContent = user.role === "ADMIN" ? "Akun Superadmin" : "Akun Petugas";
+  title.textContent = { ADMIN: "Akun Superadmin", OPERATOR: "Akun Operator", FIELD_OFFICER: "Akun Petugas" }[user.role];
   content.append(el("div", { className: "staff-toolbar" }, [
-    user.role === "ADMIN" && !user.must_change_password
+    ["ADMIN", "OPERATOR"].includes(user.role) && !user.must_change_password
       ? el("a", { href: "/", className: "button button-secondary", text: "Kembali ke dashboard" }) : null,
     user.role === "FIELD_OFFICER" && !user.must_change_password
       ? el("a", { href: location.pathname === "/tugas-saya" ? "/account" : "/tugas-saya", className: "button button-secondary",
@@ -107,7 +107,7 @@ function showAccount(user) {
 async function manageAccounts() {
   const list = el("ul", { className: "staff-list" });
   const updateList = async () => {
-    const users = await api("/api/admin/users");
+    const users = await api("/api/admin/users?role=ALL");
     list.replaceChildren(...users.map(account => {
       const path = `/api/admin/users/${encodeURIComponent(account.id)}`;
       const action = (label, requiresConfirmation, handler) => button(label, event => {
@@ -119,7 +119,7 @@ async function manageAccounts() {
       });
       return el("li", {}, [
         el("div", {}, [el("strong", { text: account.name }),
-          el("small", { text: `${account.username} · ${account.active ? "Aktif" : "Nonaktif"}` })]),
+          el("small", { text: `${account.username} · ${account.role === "OPERATOR" ? "Operator" : "Petugas"} · ${account.active ? "Aktif" : "Nonaktif"}` })]),
         el("div", { className: "staff-toolbar" }, [
           action("Reset kata sandi", true, async () => {
             const result = await api(`${path}/reset-password`, { method: "POST" });
@@ -132,10 +132,12 @@ async function manageAccounts() {
         ]),
       ]);
     }));
-    if (!users.length) list.append(el("li", { text: "Belum ada akun petugas." }));
+    if (!users.length) list.append(el("li", { text: "Belum ada akun staf." }));
   };
-  content.append(section("Kelola Akun Petugas", form("Buat akun petugas", [
-    input("name", "Nama petugas", "text", "off"),
+  content.append(section("Kelola Akun Staf", form("Buat akun staf", [
+    input("name", "Nama staf", "text", "off"),
+    field({ id: "role", label: "Peran", options: [{ value: "FIELD_OFFICER", label: "Petugas" },
+      { value: "OPERATOR", label: "Operator" }], value: "FIELD_OFFICER" }),
     input("username", "Nama pengguna atau email", "text", "off"),
   ], async json => {
     const result = await api("/api/admin/users", { method: "POST", json });

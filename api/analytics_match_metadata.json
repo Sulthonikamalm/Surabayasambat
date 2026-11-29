@@ -1,0 +1,753 @@
+{
+  "snapshot:023a7716c014ea6947064b20b79823ec38ffd18b18aba1c961ea5d92faaaab2b": {
+    "comment_created_at": "2026-07-15T09:13:52+00:00"
+  },
+  "snapshot:0267852eaf0b4119addd4f3f311e0853804a146331d8bb5b0f1f8d4faa92b33b": {
+    "comment_created_at": "2026-05-27T11:19:32+00:00",
+    "match_type": "area"
+  },
+  "snapshot:03b7fc3302905761c5769399fc58779ee80decd6b6345263a2e1ff00e4fd6aa4": {
+    "comment_created_at": "2026-06-04T00:55:10+00:00"
+  },
+  "snapshot:0457bea92aac77aa09af760bda99a8440e93bd478b50bdefe35b2a1588869ea8": {
+    "comment_created_at": "2026-06-04T02:37:25+00:00"
+  },
+  "snapshot:051ce3d0c1461952765a250306ed0c3837110f8cd131faae5be6f9dd97aea21f": {
+    "comment_created_at": "2026-06-05T13:17:38+00:00"
+  },
+  "snapshot:05688e35a893d7090bc33212322d9fabef3e4aaf16c69c081da9ba89f206ff68": {
+    "comment_created_at": "2026-05-31T14:49:14+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:06ce32c0a94699cef8d824113a5599070f447223ba913f379dd4c8bfdc79a2c9": {
+    "comment_created_at": "2026-05-10T00:52:08+00:00",
+    "match_type": "street"
+  },
+  "snapshot:08391d18bd2aa637587317aafabed866d496dde7375241c2fc1d03bc23a58a26": {
+    "comment_created_at": "2026-05-22T13:52:25+00:00",
+    "match_type": "street"
+  },
+  "snapshot:08cd4ec98bb39910eb55c7d35efc91392244059b546c7f55f914641d41a0726c": {
+    "comment_created_at": "2026-06-04T02:44:14+00:00",
+    "match_type": "street"
+  },
+  "snapshot:0b5c8add05aacb08c462fbdcdacaf93036cfac0fdf9cc2368ffb4bef481ce5ee": {
+    "comment_created_at": "2026-04-24T02:51:47+00:00",
+    "match_type": "area"
+  },
+  "snapshot:0d7bfbb874bed8080d1f8d095e06c107ddb51ee53b1649ae6653854bff13221b": {
+    "comment_created_at": "2026-05-04T03:25:14+00:00",
+    "match_type": "street"
+  },
+  "snapshot:0e07ecd22a25e86b49d350d5acd506cf63ab074d80d1722803c596915b678d04": {
+    "comment_created_at": "2026-06-05T14:59:31+00:00",
+    "match_type": "street"
+  },
+  "snapshot:0ebe4a932c4c5ccdc78eeabe503c84aec923ce884245ca3226b6747a88ced7fa": {
+    "comment_created_at": "2026-06-29T14:10:45+00:00",
+    "match_type": "area"
+  },
+  "snapshot:0f383f69056cb8f9fa497a9f82c53197e31f680e7ef7cee78f9e9c626ec96f04": {
+    "comment_created_at": "2026-06-02T04:08:24+00:00"
+  },
+  "snapshot:1218abaf462c6fad4b561ca3d44b0f1173ad748df0bc105b21b8af72f4c0be8c": {
+    "comment_created_at": "2026-06-06T00:20:13+00:00",
+    "match_type": "street"
+  },
+  "snapshot:1245f2ba6d3c6f9b429ae4b0a143fb7974669d27b25fe921542b51cda45fbc15": {
+    "comment_created_at": "2026-06-03T05:37:01+00:00"
+  },
+  "snapshot:179513f589e89c889544eddf894eaf7f0c9b836d6502de44350d7016bb872e01": {
+    "comment_created_at": "2026-06-05T11:06:27+00:00",
+    "match_type": "area"
+  },
+  "snapshot:17d6731bbf058a959e82be86ece6a3bf8f4aa553278ad9b41ff4aec1fd403c6a": {
+    "comment_created_at": "2026-04-22T00:13:57+00:00",
+    "match_type": "street"
+  },
+  "snapshot:1b90a16cfde9cfa6da6145eed2557393598e1057858cfb047094a5d6d9aae401": {
+    "comment_created_at": "2026-06-03T07:58:31+00:00"
+  },
+  "snapshot:1d7d8fbdcfc743c713aa1b72838c83eb0aae9ec63fcc42317ec85c4586bcc8ce": {
+    "comment_created_at": "2026-06-04T15:55:08+00:00",
+    "match_type": "street"
+  },
+  "snapshot:1db4c86c9195c3f5461ec4814b34891a51498d8832bb9ba951a32bffe822d8f7": {
+    "comment_created_at": "2026-06-05T09:02:55+00:00",
+    "match_type": "area"
+  },
+  "snapshot:1e8151e07571e17f487c3e5c893032fb80996cc77b4610350180c9757c934317": {
+    "comment_created_at": "2026-06-03T08:53:44+00:00"
+  },
+  "snapshot:1f2cb250b51144279851c6b1a30b787e2f5bc2abf72b651604553206dacbeded": {
+    "comment_created_at": "2026-05-25T06:11:45+00:00",
+    "match_type": "street"
+  },
+  "snapshot:210989ffe8c2fec9b92ec7bf1ebaa2ba7c5909396bcb9bf064ca92dc054073b5": {
+    "comment_created_at": "2026-05-14T07:05:19+00:00",
+    "match_type": "district"
+  },
+  "snapshot:22021b5e765722dfb6dd72ece09f3c7e1167a887a3a032dc0a5b545ca2a8defb": {
+    "comment_created_at": "2026-05-15T03:06:36+00:00",
+    "match_type": "area"
+  },
+  "snapshot:22b8a44e57cba2c54ba46ad787d8206a503ff0b59a73f4238887fa178ef9fc1f": {
+    "comment_created_at": "2026-06-03T02:25:06+00:00",
+    "match_type": "street"
+  },
+  "snapshot:23cfad5254274a8dc6e8dc4b6f213c170215e2f757b2a87a224c6b3be5c014ec": {
+    "comment_created_at": "2026-05-11T03:39:31+00:00",
+    "match_type": "street"
+  },
+  "snapshot:24dc33e3f093df1c847e2f5e0f4da6d5c7ad59557b3b915211c41dbb71a51d8a": {
+    "comment_created_at": "2026-04-30T09:51:39+00:00",
+    "match_type": "area"
+  },
+  "snapshot:274fc20b8bfb6c3dbb60bde72a7e5ee8dc418ccd8e9e8afa5a6674590ced5ff5": {
+    "comment_created_at": "2026-06-01T02:24:41+00:00",
+    "match_type": "area"
+  },
+  "snapshot:2a695ebb8fb443ba75ae5a77e82da93f22dba98b12c69b73f51aa72c1148398d": {
+    "comment_created_at": "2026-06-01T02:26:16+00:00",
+    "match_type": "area"
+  },
+  "snapshot:2aa1c2b0feb0a608cdaa2fca1aa32538d14c82c83d717eb1ce6591527c7cebee": {
+    "comment_created_at": "2026-05-16T03:51:39+00:00",
+    "match_type": "street"
+  },
+  "snapshot:2b4e22cf017845964033cfe337eb538a3be69fe1a5bdb859440246ac30ae336e": {
+    "comment_created_at": "2026-06-05T19:37:24+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:2bbf3ff7f46bbc7b3f1fe94e7daa1b18e0051c5e3a5cc21e9a6e77cdf1597360": {
+    "comment_created_at": "2026-05-30T17:42:33+00:00",
+    "match_type": "area"
+  },
+  "snapshot:2e435fa86c9896ab8ea2267636c348cb01cbcdf965a569f492d17be9c44f70da": {
+    "comment_created_at": "2026-05-18T17:56:27+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:31094925b61db7a75a6e99b35fba06b09430d4a907a43f8a9a6d8e3930ec52f8": {
+    "comment_created_at": "2026-05-17T12:01:14+00:00",
+    "match_type": "street"
+  },
+  "snapshot:31640fecb5985256ff5c17ee51eff696f82197cccf975acc3fb6cf6ab0d2e188": {
+    "comment_created_at": "2026-06-05T02:53:52+00:00"
+  },
+  "snapshot:31a44b921f312ff953a078f40d25c2fe27dc2d602f407fff235bed628989e0ef": {
+    "comment_created_at": "2026-05-26T18:16:03+00:00",
+    "match_type": "area"
+  },
+  "snapshot:341270b70897ef1e6099581b48a038a3cbfc8c6af6717987febf8bbd9c027805": {
+    "comment_created_at": "2026-05-21T13:19:18+00:00",
+    "match_type": "street"
+  },
+  "snapshot:3486800da2f9215899617b74b19e71b7e1265f42789cb77e1ad73c9e7b2ea0d7": {
+    "comment_created_at": "2026-06-03T13:08:20+00:00",
+    "match_type": "street"
+  },
+  "snapshot:3615e6062cc436b5b7688ef811baf6df446a1d765f7985247aaaa658546f44b1": {
+    "comment_created_at": "2026-06-05T15:38:39+00:00"
+  },
+  "snapshot:3706bb3978c4539b5416c385e46ef636a0984f14bbd9d7483e1cb9a99ee0d465": {
+    "comment_created_at": "2026-05-24T16:26:34+00:00",
+    "match_type": "street"
+  },
+  "snapshot:3cebacc91f645f841d5128eb25f1da7d196158777d7c9577f9d80d6f68467c56": {
+    "comment_created_at": "2026-06-06T05:02:48+00:00"
+  },
+  "snapshot:3e88913b3b44afd2d84ad195a32eaf4b91efe9de0ff60a40a77a225a1f38e499": {
+    "comment_created_at": "2026-06-02T17:59:45+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:3ec3b2fa92d7ef1934485befa7f8f18892f62ccc4a063a5010f318d0d39c761e": {
+    "comment_created_at": "2026-06-03T11:23:17+00:00"
+  },
+  "snapshot:3f77af0ea2764a75cd5fbb6d7f8f5b5f2af3c12b4d8546d204f0f04347783b20": {
+    "comment_created_at": "2026-04-29T02:50:35+00:00",
+    "match_type": "street"
+  },
+  "snapshot:3fe18fb7f926867fcb75e8f493f5888f20128c5f0abbe21e7c8e15521da03e13": {
+    "comment_created_at": "2026-05-22T03:10:38+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4036d3beb7953609aa84a54fe47b65a937b8bec997f413f03d09e7fe9d1380b5": {
+    "comment_created_at": "2026-07-12T14:42:53+00:00"
+  },
+  "snapshot:417cf943ae9e90289e0cda08327e9b688762963e82de2278544a31b7e9865c0d": {
+    "comment_created_at": "2026-07-03T11:22:51+00:00",
+    "match_type": "street"
+  },
+  "snapshot:417ee941fb61d69c1f97566c3c6a2251d17e19703ece615942bec51695dbb5a1": {
+    "comment_created_at": "2026-06-02T05:36:56+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:4510777f78ca7c29ab143d26c388436264c498b03c226de5c82026ea0465e935": {
+    "comment_created_at": "2026-05-22T03:05:32+00:00",
+    "match_type": "street"
+  },
+  "snapshot:46412cbe850fe2d46cfe6377ab65b3a12f8adf91e4b6e7cf114eac0c0e083ee2": {
+    "comment_created_at": "2026-05-24T12:04:05+00:00",
+    "match_type": "street"
+  },
+  "snapshot:470662918626549b8c89fdb86d216bbd5313aaf46d4f722e1fe55a3ad8af0c7f": {
+    "comment_created_at": "2026-05-30T15:15:52+00:00",
+    "match_type": "street"
+  },
+  "snapshot:473342ff12f34979d50ad770bd9b42ac757a3fe34eebb8f15936819571e49950": {
+    "comment_created_at": "2026-05-19T14:37:47+00:00",
+    "match_type": "district"
+  },
+  "snapshot:47b0b7eaf62154e231c85b60cacbe5f8f92b109e3bb0f44f33f05f992c702d05": {
+    "comment_created_at": "2026-06-04T05:28:04+00:00"
+  },
+  "snapshot:48259ed6227ec512e4b8933d59718e45bebd1c26b11fe2dddba8f2d4b08bee9f": {
+    "comment_created_at": "2026-05-11T12:36:28+00:00",
+    "match_type": "district"
+  },
+  "snapshot:487e4ae2653075df55ecd7c43f533c62ef9ce4196e947d307794ab6c564014a0": {
+    "comment_created_at": "2026-05-18T07:01:16+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4a016ba9ab5b71515bec7a83c79b4219bb8b74d462a9065df93eb21dc5137246": {
+    "comment_created_at": "2026-05-15T00:11:52+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:4a52eef05999cf85ab83f82fd4725de572a6c21b7659314d63c03d837c1b8fa8": {
+    "comment_created_at": "2026-06-06T03:08:27+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4b147a42d380346934a5e72646c633f6b52911f532474d2f63674be971503567": {
+    "comment_created_at": "2026-05-15T00:32:04+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4b169f07d4efffda2649c73704cd7a58a55d1b9aa3e8d5ccd17137c8c1a229d9": {
+    "comment_created_at": "2026-04-28T06:42:04+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4b8945a4bc1da46f4e9db7bdafb3758dfa1d4758e7c41bfb126b16c1f1094830": {
+    "comment_created_at": "2026-06-03T01:32:32+00:00",
+    "match_type": "street"
+  },
+  "snapshot:4c33f33c240e97f9efa666df174cfb278af129a2934a1028790373e87fb8fcfe": {
+    "comment_created_at": "2026-07-07T00:04:08+00:00"
+  },
+  "snapshot:4f61059339024152f494da39de588b4053f60e6b6a0ff848bf691b04e263793a": {
+    "comment_created_at": "2026-05-21T07:33:16+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:514ec3f67de0d58e877cb8a9c24727c32cca630de83bb471cfda5118a6cae267": {
+    "comment_created_at": "2026-06-05T16:57:46+00:00"
+  },
+  "snapshot:51db469a5f2a3942f2c08cde3d2929e5816bc08223f66fc891d7337020b0e2db": {
+    "comment_created_at": "2026-06-04T12:41:42+00:00"
+  },
+  "snapshot:5250098b57dd518f7028d22cdb37241cf795a3d6cc8bfcf288095a208c4fbe8a": {
+    "comment_created_at": "2026-05-30T00:40:38+00:00",
+    "match_type": "street"
+  },
+  "snapshot:528ce34063c69ed45c05254f38487be8bf7976450d39c88fd516e375799cab53": {
+    "comment_created_at": "2026-05-18T15:34:57+00:00",
+    "match_type": "street"
+  },
+  "snapshot:5338c98458f11ca1b9677784ffe4caf02df7a9b97e3165892dfff3e0f7ac39af": {
+    "comment_created_at": "2026-06-05T09:06:50+00:00"
+  },
+  "snapshot:539f75661c4c8382f514e851d21e639f4273745a2336da8391f3a2281ac6741b": {
+    "comment_created_at": "2026-06-29T15:05:17+00:00"
+  },
+  "snapshot:53a578f03d4711b2478e36a85e5e5ac915e541864afb3510516575bf8ea32294": {
+    "comment_created_at": "2026-06-01T01:12:33+00:00",
+    "match_type": "street"
+  },
+  "snapshot:5423a4716e397e8f46f9bb5fade0054e91836efefabea3de45e25ad0099e65d3": {
+    "comment_created_at": "2026-05-01T14:25:54+00:00",
+    "match_type": "area"
+  },
+  "snapshot:542900c14e115cbe9b41720ee5e751170f7f7667314dc24bb1cd9df2f3c06b9e": {
+    "comment_created_at": "2026-06-05T15:25:49+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:5830d9eb113230a145b22a4e9205ce6104b324f4a6ab3b23f7e5e81b71fce3a5": {
+    "comment_created_at": "2026-05-13T12:14:34+00:00",
+    "match_type": "street"
+  },
+  "snapshot:5be2ba4e555b4e8c6abd70c7af54e6dc2511e4d604332de20e1e845817752577": {
+    "comment_created_at": "2026-05-16T05:06:05+00:00",
+    "match_type": "street"
+  },
+  "snapshot:5c02cf6ab6e46e60b7de054214e53cba55b2aebbdb637eac5916150fa8f564d8": {
+    "comment_created_at": "2026-05-19T15:40:26+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:5d8f93b5886668caeb7cf3fc328fc82b27306e27a3e91b65b17cec5e5c9015aa": {
+    "comment_created_at": "2026-05-22T06:51:46+00:00",
+    "match_type": "village"
+  },
+  "snapshot:5f96230b4cab84fb4172f393519cd0beed74945882b38e081a073749c4504b4d": {
+    "comment_created_at": "2026-06-29T00:32:11+00:00"
+  },
+  "snapshot:6115dc93967135cd6bd6199357ec893a08d11a75266ffcc9306869e429726473": {
+    "comment_created_at": "2026-06-03T00:25:43+00:00"
+  },
+  "snapshot:63e60ce403489f9de2bfde773eecd9ee033bf913908262eda87494fb3227cce3": {
+    "comment_created_at": "2026-06-04T12:49:36+00:00"
+  },
+  "snapshot:645d3d23dd52061115b8daa5fa227dbfc29dcfb2bf1d637b72a78f52615a1a11": {
+    "comment_created_at": "2026-05-19T12:57:18+00:00",
+    "match_type": "street"
+  },
+  "snapshot:64da84312aa70b631c71ef0bbfe9e4185bf2bd2fa5b060e5b8a143900a29fa3d": {
+    "comment_created_at": "2026-06-03T11:22:28+00:00"
+  },
+  "snapshot:6569dd13e3b3d5cdaedd9b8a36c40e364eb68e871777d888152d8b23e09a96c4": {
+    "comment_created_at": "2026-06-06T01:52:20+00:00"
+  },
+  "snapshot:65d06ba2baa7500f0078109e10febe7688aafd899f80e85459545729051fd778": {
+    "comment_created_at": "2026-05-20T12:58:59+00:00",
+    "match_type": "street"
+  },
+  "snapshot:66d448f229f0df2954474d8b939f4cc65d71a0e0674cbe8dffa96e41556f9afa": {
+    "comment_created_at": "2026-04-21T11:29:06+00:00",
+    "match_type": "street"
+  },
+  "snapshot:685b00f80bb899d633f85618094bd9ed9aa7770411ccba639622b186234195bf": {
+    "comment_created_at": "2026-05-15T20:16:31+00:00",
+    "match_type": "street"
+  },
+  "snapshot:68f40ba49dfc24112354bb935c3e4e647a05d17e4dd1800263f8ac8c15e6fc26": {
+    "comment_created_at": "2026-05-13T08:31:48+00:00",
+    "match_type": "district"
+  },
+  "snapshot:692823083cb88661e2327dc7a47761da33bccf573a6fa740a5a884acf6dd271c": {
+    "comment_created_at": "2026-06-03T11:57:41+00:00"
+  },
+  "snapshot:695332b14faa1918d7f0c46daef4e6635d5215a717c008d61e104ac2eb796cdc": {
+    "comment_created_at": "2026-06-06T05:11:55+00:00"
+  },
+  "snapshot:69db5c770e34be9bae9eea875f24fb507ad7bf91a79b7c0508737e1b7636153c": {
+    "comment_created_at": "2026-05-31T14:34:24+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:6ad6754a1e3b934a05801670af7ebe6492b35d6085ace8ed5eca212ee0a54ab1": {
+    "comment_created_at": "2026-06-04T13:52:59+00:00"
+  },
+  "snapshot:6ce1f5d30b14a31ecd89eced507ba259d710b5af73396519c509711e423a471d": {
+    "comment_created_at": "2026-06-04T19:14:13+00:00"
+  },
+  "snapshot:6d2fc04d6f3d010c56aba233a70657e4ef96307afb7aab8e6d373e87eecbb5b4": {
+    "comment_created_at": "2026-05-22T13:49:59+00:00",
+    "match_type": "street"
+  },
+  "snapshot:6d33ac57b5d6fdf916478245d4b0bf306959f94481ad266780ef8572d7a112de": {
+    "comment_created_at": "2026-07-14T17:51:23+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:6f1bdb556be3b58729a05d729c8d30173f504e288b02c7e2cdb5f53a4bd1b0bd": {
+    "comment_created_at": "2026-06-05T13:43:58+00:00",
+    "match_type": "street"
+  },
+  "snapshot:71f416166e1a001b641912718910f25e4d766784b82eb4cfb9b40e1274a345dc": {
+    "comment_created_at": "2026-05-13T03:45:31+00:00",
+    "match_type": "street"
+  },
+  "snapshot:7207a627caeffeda8a523f84b0b9b87b209fd097e78b69baf039f18c83d46318": {
+    "comment_created_at": "2026-05-12T08:45:01+00:00",
+    "match_type": "street"
+  },
+  "snapshot:73ab81c8f0f94383e8f87694c03b094731c00bf9f57af7c2522fde67592ee960": {
+    "comment_created_at": "2026-05-22T23:29:00+00:00",
+    "match_type": "district"
+  },
+  "snapshot:73ef0ee889faf34496a4a8fefebdabb33a23172fcc979ff50f9e008298166573": {
+    "comment_created_at": "2026-05-03T09:48:41+00:00",
+    "match_type": "street"
+  },
+  "snapshot:74bd83aa88b1cf861107ffdf970d02b14cd7ea019c41ddb8e858207acffc8bd8": {
+    "comment_created_at": "2026-06-03T12:09:59+00:00"
+  },
+  "snapshot:768734967268a4af00433bee631711282c3572a8c06415afc60587deb6b87770": {
+    "comment_created_at": "2026-06-28T13:39:11+00:00"
+  },
+  "snapshot:77bedc54d6ee83f357caf8fc770d2bddd623c1ce5fa3d82674d0c1eb7a1aa011": {
+    "comment_created_at": "2026-05-17T10:33:51+00:00",
+    "match_type": "street"
+  },
+  "snapshot:78ba58c34e7ed661ca49cd6bade0207a332e0f496d3c1bde71f0f0860d0214bf": {
+    "comment_created_at": "2026-05-19T12:22:26+00:00",
+    "match_type": "area"
+  },
+  "snapshot:7aeee0277a2426aee0b1952b16e0b228d6dce536cb2ababe9d9236751b6ec57f": {
+    "comment_created_at": "2026-07-05T00:19:16+00:00"
+  },
+  "snapshot:7b17fd299e0c2230f940b8ef59b07e98117f1a3d6081bea6b4d36590f3a4f7fa": {
+    "comment_created_at": "2026-06-05T02:44:55+00:00"
+  },
+  "snapshot:7c0631ab28da3527cf6ebc92eeeb9f740213fa151d2a96a524f4f90048220dca": {
+    "match_type": "poi"
+  },
+  "snapshot:7c362a2d5538520a4e0f089c28896629515f84e386b23646383c44e1f39fe30f": {
+    "comment_created_at": "2026-06-05T10:04:13+00:00"
+  },
+  "snapshot:802be7a9a432a9b6ccc98dc1160ab0506b8ea31540e956a41d9ead1ef72b4ff2": {
+    "comment_created_at": "2026-05-17T10:13:20+00:00",
+    "match_type": "street"
+  },
+  "snapshot:843c2c3e4f982fc5645f79e4d505e1d6c3064e459467a5f5dfbe6d65bdf4f5a8": {
+    "comment_created_at": "2026-06-04T09:44:05+00:00",
+    "match_type": "street"
+  },
+  "snapshot:85673551b641e76b706326cff311d24dc642e5ca1727d1af67607eafd29184b2": {
+    "comment_created_at": "2026-05-15T22:36:43+00:00",
+    "match_type": "district"
+  },
+  "snapshot:85b6ea4a587e9fe323a470b2da296d4f7d323947fe6a4db5333e6bfebf8fb1a3": {
+    "comment_created_at": "2026-05-21T16:18:53+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:85f2ed0337f127d0a64e5ed0a0fa554a004ed27383dd76bceeeef7c439347024": {
+    "comment_created_at": "2026-05-22T08:44:27+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:86f25f8710e128ae2d1f2b1d8728bff96e86d037571aa886c1c136c12877d9af": {
+    "comment_created_at": "2026-06-05T23:34:33+00:00"
+  },
+  "snapshot:8834e3428a7cd2aa69e0b013d9c926f894c7b76eae0a8de42e98f756ac6204ac": {
+    "comment_created_at": "2026-05-17T04:45:33+00:00",
+    "match_type": "area"
+  },
+  "snapshot:887ed9c6bf5b018eaeb4e69b83755357cfeaf1628b8788313d1e24910f82c89f": {
+    "comment_created_at": "2026-05-15T03:16:55+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8887602a553bf1bc91d426eb019f9679adbe5ff12751df9308c2973b36eabf8e": {
+    "comment_created_at": "2026-06-06T05:03:51+00:00"
+  },
+  "snapshot:88f48a5279c163fcd9efbb6051b5830d066a5b9dcd814d68c64807b91fbb8fb7": {
+    "comment_created_at": "2026-06-01T05:34:32+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8a055abfe9ed2bc0b607d364cbbe6868e711df011e9924ec3985be13a179b33f": {
+    "comment_created_at": "2026-06-04T06:37:21+00:00"
+  },
+  "snapshot:8c56eed308278185ff00d8d278f92f2803a2488b2881549196682efe73b9c475": {
+    "comment_created_at": "2026-05-27T00:52:34+00:00",
+    "match_type": "area"
+  },
+  "snapshot:8c93754a2844ebcbc02ef97d9883c75e13bc5372c98ad451fe519d6f0a8d4ab1": {
+    "comment_created_at": "2026-06-06T05:03:08+00:00",
+    "match_type": "area"
+  },
+  "snapshot:8c9f1d12e689f970d028c2de4f1413810f2b416aaf31c0e4de96f79cb718683c": {
+    "comment_created_at": "2026-05-27T03:55:06+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8ee695524def6e804644f629f9059655118bfe3477e96e60ada5e90eaf062d12": {
+    "comment_created_at": "2026-05-14T11:40:11+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8f75622f53234bb3a7b11525bb81448f30a2e57e8ee58aa9d404c6e7ea999015": {
+    "comment_created_at": "2026-05-28T05:01:01+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8f7705b532fbdbcb2927790910b424acb0f07ff1eabb637fa15ea887bf0fe784": {
+    "comment_created_at": "2026-06-02T11:33:48+00:00",
+    "match_type": "street"
+  },
+  "snapshot:8fe24b8d48094d43078b69f0d59ae2cfed64cd029c68102e3aada04994da4ac4": {
+    "comment_created_at": "2026-05-27T00:43:18+00:00",
+    "match_type": "area"
+  },
+  "snapshot:9053faea496373bb29211a2052e5bf310d0f979b7b3445703ea2529a3af1cc32": {
+    "comment_created_at": "2026-06-04T07:44:11+00:00"
+  },
+  "snapshot:917986371cd731ff1df2ea8655d372d95e035f6a03bce0e4936dbf5bfe3c0b36": {
+    "comment_created_at": "2026-05-26T18:48:46+00:00",
+    "match_type": "street"
+  },
+  "snapshot:917a47bdbfce1d93ca7d23468b033d71ac26195050149f1dd40118b6734a779a": {
+    "comment_created_at": "2026-05-06T13:07:16+00:00",
+    "match_type": "street"
+  },
+  "snapshot:9681dfb6f04d6e189cc441da28eff772e7f1c473934919e742d6ccec944bd38a": {
+    "comment_created_at": "2026-06-05T05:30:49+00:00"
+  },
+  "snapshot:96f48249a529252df4e4dcd561625ade40c37b70b8254d652e443e88c5ba7476": {
+    "match_type": "area"
+  },
+  "snapshot:97e920ee26920b0e03d2545ae93696216cf406c9591b08f455298b6703f0922f": {
+    "comment_created_at": "2026-05-30T10:59:19+00:00",
+    "match_type": "street"
+  },
+  "snapshot:97fe02374fb4b169b46c70fffaa62721fe9f5add20f4852c41552ebdd30c34a8": {
+    "comment_created_at": "2026-06-03T05:49:53+00:00"
+  },
+  "snapshot:989da9f3ce549740a8c74493bb59a79e581236de4fe6dbf78ea34e04d53d58e0": {
+    "comment_created_at": "2026-05-05T11:38:47+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:9a58e4cc98084d2b4317f9a96fed9a1a5c7e62765a2aa43feb4c2ae6b0f99271": {
+    "comment_created_at": "2026-06-06T05:07:19+00:00"
+  },
+  "snapshot:9c9212853da527c933b8eb945c34cd8e57b3e2336435352bbf7cd893455bbde6": {
+    "comment_created_at": "2026-06-05T12:26:12+00:00"
+  },
+  "snapshot:9dd81dd4ebf672b1f6fb86a4ec91649f9b7b9ec03549a4b30b3c384593bdfb79": {
+    "comment_created_at": "2026-05-13T00:18:18+00:00",
+    "match_type": "street"
+  },
+  "snapshot:a03b523bfd4163007f1be3dc23b1589aa884fd820255b5e34300262eaeaab03b": {
+    "comment_created_at": "2026-06-04T23:35:09+00:00"
+  },
+  "snapshot:a075a8a8cbf26d712da559da6dc635ffc35c03e22c162a9d744ec25f94cb4539": {
+    "comment_created_at": "2026-07-08T00:44:05+00:00"
+  },
+  "snapshot:a1269d04ef308f9d021e1e398eeb4d62306f81b416fe5f7b7580b4e6dcea040d": {
+    "comment_created_at": "2026-05-24T06:20:19+00:00",
+    "match_type": "district"
+  },
+  "snapshot:a2c53f3e7fe21289606c3d113a49a8b43c2ba26a7760ecb29e1aaa73c344b22a": {
+    "comment_created_at": "2026-05-19T13:44:25+00:00",
+    "match_type": "village"
+  },
+  "snapshot:a4867def5cdda2a00666aa19685c64520a2bd5343cd4f6cafe6c24e0e6c196a4": {
+    "comment_created_at": "2026-06-05T10:52:50+00:00",
+    "match_type": "street"
+  },
+  "snapshot:a6921c1d921542c1022a3e30da706ac1297ac17ca2c58fd64bf4b94cb2954bbf": {
+    "comment_created_at": "2026-06-04T02:18:48+00:00"
+  },
+  "snapshot:a6dc529474006e263b540a9d740081f2501ccff27b384c4add3afc275eae5e81": {
+    "comment_created_at": "2026-05-26T14:42:25+00:00",
+    "match_type": "area"
+  },
+  "snapshot:a7a12e7a4f81ba574c3c469f4d115bf1efa62171c6f26876033be9997c9f3ea7": {
+    "comment_created_at": "2026-05-16T13:21:11+00:00",
+    "match_type": "area"
+  },
+  "snapshot:a85a4c424f90b3539f3e829efc734bf8bf6770b462c0197834ebfd5e48b54598": {
+    "comment_created_at": "2026-06-06T01:08:50+00:00"
+  },
+  "snapshot:a86d6f33015b2b52fe599fe87d59ea1cd17ad9eacc4788ef43a421780afd33ae": {
+    "comment_created_at": "2026-05-11T15:01:57+00:00",
+    "match_type": "street"
+  },
+  "snapshot:ab8cb99fe5c8a03f05c96756a8ca46d3b0243be245c20eb234e68b0eb732c1a6": {
+    "comment_created_at": "2026-06-05T01:46:12+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:aca21a1f8449e0765f9f75f760ffc8f728322dac72efadd26d1e411a26a3eb76": {
+    "comment_created_at": "2026-06-30T22:05:28+00:00"
+  },
+  "snapshot:acaab54c069a5ada1243291a3018638d687acac0f30df6ed13b72c3d93b956fd": {
+    "comment_created_at": "2026-06-03T12:06:01+00:00",
+    "match_type": "street"
+  },
+  "snapshot:add176df224b81e033d0b0ab7f83c7aff554f0bcd0f3995acc885d1ea4bdf71b": {
+    "comment_created_at": "2026-05-27T00:57:02+00:00",
+    "match_type": "area"
+  },
+  "snapshot:ae1ae44004d54bd8cc81b4c4d7f76208145857aa22cda17e9fda987b60832939": {
+    "comment_created_at": "2026-06-05T12:22:35+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:b0be1df29249b058036175c773f78e0b5bdd4265bad0105c0dd4ba7607a56e1e": {
+    "comment_created_at": "2026-05-18T13:23:43+00:00",
+    "match_type": "street"
+  },
+  "snapshot:b108d7d837ed314742a2595bacf3fbfba13d17489ef4ddd2307f5023a6198441": {
+    "comment_created_at": "2026-05-23T08:21:10+00:00",
+    "match_type": "area"
+  },
+  "snapshot:b229796442f3f47594aac3c65e93a707950742a7a62560c2a0cfb42a393705eb": {
+    "comment_created_at": "2026-05-27T00:51:40+00:00",
+    "match_type": "area"
+  },
+  "snapshot:b2cbdbd016c29ed87b4ae8252d90b27110314e46ebe0ebac03090983cc5d52e6": {
+    "comment_created_at": "2026-06-03T15:08:13+00:00"
+  },
+  "snapshot:b3473828bbe47459b3e8cf018b5769270b13d8335546eac67aa0b482f3c85510": {
+    "comment_created_at": "2026-06-04T13:20:26+00:00",
+    "match_type": "street"
+  },
+  "snapshot:b45ec554d36850d9bf18d29ed7e2c994de7fc3726a6a49faa158896a6e536641": {
+    "comment_created_at": "2026-06-04T16:21:42+00:00",
+    "match_type": "street"
+  },
+  "snapshot:b62e3938e2d0a7500820b791c90230228af589805049a376654c2968859ef75a": {
+    "comment_created_at": "2026-05-01T10:36:00+00:00",
+    "match_type": "street"
+  },
+  "snapshot:b77462c0a8a6a634ec8f219d076a794c10a2b5e8c43b0c9026b926238b9faa69": {
+    "comment_created_at": "2026-05-22T15:53:47+00:00",
+    "match_type": "street"
+  },
+  "snapshot:b887b02155826fec65f398ce01c2594589ef81a290a2381b4ebebaa23704c52b": {
+    "comment_created_at": "2026-05-26T17:25:09+00:00",
+    "match_type": "poi"
+  },
+  "snapshot:b897507bf3d5a242df78897ecdab20603a718a5e26251f97e951dd37f8cc8be5": {
+    "comment_created_at": "2026-05-30T00:23:32+00:00",
+    "match_type": "village"
+  },
+  "snapshot:be41d72ae56c308562b4d24f50c3d27248827d90ea459533a31dd4410093ea8b": {
+    "comment_created_at": "2026-06-06T03:43:27+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:be754d14641c1686e992fb2177a4e801c54f991f3cfbe300e9ba3564a5bac2e0": {
+    "comment_created_at": "2026-05-17T12:31:54+00:00",
+    "match_type": "area"
+  },
+  "snapshot:bf55d85fffe8f12c77bf6ee2936467d51c89c47736b6d408fdd1d2c0472e8290": {
+    "comment_created_at": "2026-05-18T12:30:50+00:00",
+    "match_type": "street"
+  },
+  "snapshot:c23374f8b86f020e026bb1a7f42a52c7ecdd029116da53f4d227f7b1c32d0b16": {
+    "comment_created_at": "2026-04-30T13:23:09+00:00",
+    "match_type": "area"
+  },
+  "snapshot:c48f23e7a045933aa5ed0cb3369f3052f20e6d4edbff3fa441b5e01e96415334": {
+    "comment_created_at": "2026-05-26T14:43:03+00:00",
+    "match_type": "street"
+  },
+  "snapshot:c68109225bfb6dc67a320fb5aa6c4f8ae7b318a6513f3de710a378c4e8770c91": {
+    "comment_created_at": "2026-06-03T07:01:07+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:c7243e68079dde76e540e3465718fdae6f3f97e380a212a023ad47bc87eb674a": {
+    "comment_created_at": "2026-05-19T04:37:09+00:00",
+    "match_type": "street"
+  },
+  "snapshot:c8aef6bed1443e71045bb065de7d112ddad27fc6419b2c36c3890b8acdffce3a": {
+    "comment_created_at": "2026-05-18T07:06:16+00:00",
+    "match_type": "street"
+  },
+  "snapshot:c9ea3e5ffaefdd5b27896948e0037161c0124a31f1eb3a7213bec5574d352429": {
+    "comment_created_at": "2026-05-14T21:43:24+00:00",
+    "match_type": "street"
+  },
+  "snapshot:cc958261c035a28311c27bea22d741dae06e4c2f7233856299234ed07a41232c": {
+    "comment_created_at": "2026-06-03T19:43:26+00:00"
+  },
+  "snapshot:cd5c6d8a2dc04f7ec7ad97bf282424aeb7f7cacf38d901f7df1cc13ec60f5866": {
+    "match_type": "area"
+  },
+  "snapshot:cf91055c18d363e3549f71b255c6f3b60f036aee6cedaf9db7c38884183e7473": {
+    "comment_created_at": "2026-06-05T09:48:37+00:00"
+  },
+  "snapshot:d080e9eb97627641e5ced1462ba89e0bed32a5a40b57c0e121580a466dbdf85e": {
+    "comment_created_at": "2026-05-16T10:33:22+00:00",
+    "match_type": "street"
+  },
+  "snapshot:d33153784c5053a499335e56febaae02fb41b438abc8c291c8ac3e9e829a6938": {
+    "comment_created_at": "2026-06-03T12:00:36+00:00"
+  },
+  "snapshot:d3b4e3e7df9479d5dfaac2b645bdcedb3840f83717115bbe022d09288bfaa712": {
+    "comment_created_at": "2026-05-20T15:20:45+00:00",
+    "match_type": "landmark"
+  },
+  "snapshot:d6590a5e1f14385351851cfbf93e6b28e94f963f033f685edc8f04bac5f15473": {
+    "comment_created_at": "2026-06-05T07:34:37+00:00",
+    "match_type": "street"
+  },
+  "snapshot:d798a71df5ac30d81bcad3781b02205e52ff676f5b1494e8ac45e3cee353b4a5": {
+    "comment_created_at": "2026-07-05T06:33:05+00:00",
+    "match_type": "street"
+  },
+  "snapshot:d8df4d6a76798e372ff33401c6246eba5dfbcbc039ecd309ccbe035771a02426": {
+    "comment_created_at": "2026-04-21T08:06:19+00:00",
+    "match_type": "street"
+  },
+  "snapshot:daf92482ebba33af5d6c0e34532e65032ff05af2e9ee1798e9ec81b913ec8f84": {
+    "comment_created_at": "2026-06-06T03:55:38+00:00",
+    "match_type": "street"
+  },
+  "snapshot:ddd117ed2b6781c960a3aba7367455f947a3a4399db44f18646c6c24cb0e8cf5": {
+    "comment_created_at": "2026-04-27T16:15:17+00:00",
+    "match_type": "street"
+  },
+  "snapshot:e1910775a638185b0b7187ce17748ee07b5e60f556b49c910640a124a7599d98": {
+    "match_type": "area"
+  },
+  "snapshot:e37df58e133a12da3915e6ecf65cdda56b3aada4e8a4f05ed7473051eacd79a1": {
+    "comment_created_at": "2026-05-11T10:06:29+00:00",
+    "match_type": "street"
+  },
+  "snapshot:e48e9b9d6a3999b2f8e66185701095177bad375db10cc87bbe86218476ab7f2f": {
+    "comment_created_at": "2026-05-15T12:52:15+00:00",
+    "match_type": "street"
+  },
+  "snapshot:e69d8ff2b11124880bf57dc0a4ab58be2b194576ddc940af085952d08e83ae64": {
+    "comment_created_at": "2026-05-29T12:49:06+00:00",
+    "match_type": "village"
+  },
+  "snapshot:e869bf64451f1e3611f03bde282a26733320e09bcab3dbb6471a45cb77876222": {
+    "comment_created_at": "2026-04-21T08:08:10+00:00",
+    "match_type": "street"
+  },
+  "snapshot:eae89e9eeba2e3b4e9a442b9740185be65a7f12828cd0fe55c3d496fd359acf3": {
+    "comment_created_at": "2026-05-19T00:14:58+00:00",
+    "match_type": "street"
+  },
+  "snapshot:eb938c21f59aaf4f00742d47b6e4cdc60750b6fbf4511a5d4a733f7f3fa264bf": {
+    "comment_created_at": "2026-06-06T03:04:16+00:00",
+    "match_type": "street"
+  },
+  "snapshot:ec468026d01b4b3d5df88edb9404a07debfc99d5b8e4a8fde0a7fb61f22e9af6": {
+    "comment_created_at": "2026-05-18T22:54:34+00:00",
+    "match_type": "district"
+  },
+  "snapshot:ed86e2fa2e171d984e91b639fa94a911cbbce790319a6de89162a6b8ddc2a72f": {
+    "comment_created_at": "2026-06-04T14:05:47+00:00"
+  },
+  "snapshot:ef8b73495884038bfdd894ebbac27899e26ad6fa54035db92d9a85a26ea41850": {
+    "comment_created_at": "2026-05-22T03:41:02+00:00",
+    "match_type": "street"
+  },
+  "snapshot:efa55ce37c1bf257faad7daddc7964db138534b03938bed7e1c7d3fc63cfb6bc": {
+    "comment_created_at": "2026-04-30T10:17:07+00:00",
+    "match_type": "area"
+  },
+  "snapshot:f0b3ac7ff6f3ed614d6e19bbcb1b598ff78e26c5a4f1b6bcc3b1e7a3f0690a1a": {
+    "comment_created_at": "2026-05-31T10:20:27+00:00",
+    "match_type": "street"
+  },
+  "snapshot:f0f07916e458a43af1ad849f3544e9f62bb7c5e6427570e2880b8cd93f3d5082": {
+    "comment_created_at": "2026-06-03T12:12:35+00:00"
+  },
+  "snapshot:f32b1c3f5bb6eb72b4bbbbeac45c8a73ffe279e18609937168922fa74d575e9b": {
+    "comment_created_at": "2026-06-03T22:56:04+00:00"
+  },
+  "snapshot:f6c0519c11714c0fe3af332e6375f4610ab98b45863905795f7f8240e7be5880": {
+    "comment_created_at": "2026-06-03T08:12:31+00:00"
+  },
+  "snapshot:f74b4a7e27abcf67e90fe6f420cac370c56b3097fc54870da63dec3d6c97df1b": {
+    "comment_created_at": "2026-05-26T21:27:50+00:00",
+    "match_type": "street"
+  },
+  "snapshot:f7be559987e1e30e83cf6257bad6280031eca5676af453291c6ebc5446b4db15": {
+    "comment_created_at": "2026-05-21T00:01:46+00:00",
+    "match_type": "street"
+  },
+  "snapshot:f9e3fe8c02e73ef141a1be2356d177ee83790674ffb97ee572a07a7895df76e0": {
+    "comment_created_at": "2026-05-27T09:59:10+00:00",
+    "match_type": "street"
+  },
+  "snapshot:fbbbfe74e114bced000be1e38e28bbabf72708e57ac931280a9bf178dfd12d1e": {
+    "comment_created_at": "2026-06-06T04:31:09+00:00",
+    "match_type": "area"
+  },
+  "snapshot:fdbac4078240f42d889ef73aefe528d832c4b77b7d558fbc7dd38985752ff699": {
+    "comment_created_at": "2026-07-08T16:07:07+00:00"
+  },
+  "snapshot:fdec283195eba72a7c9111ca861dfde93bc6ef07f39ba966237bce445d9c7797": {
+    "comment_created_at": "2026-06-03T12:04:11+00:00"
+  },
+  "snapshot:ff0d5e760ba877a2b0aec5b095433177aa46710d4ad505ea24088f0071ec563e": {
+    "comment_created_at": "2026-06-06T03:52:55+00:00"
+  },
+  "snapshot:ff98684ce382dd1dcc6bb0c838fe78aff379094e0bfec1ec02e7598d17f76388": {
+    "comment_created_at": "2026-05-30T00:38:17+00:00",
+    "match_type": "street"
+  }
+}

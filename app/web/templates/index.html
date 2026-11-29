@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3">
   <script src="/static/js/theme.js?v=20261130-02"></script>
-  <link rel="stylesheet" href="/static/staff.css?v=20261130-07">
-  <link rel="stylesheet" href="/static/styles.css?v=20261130-03">
+  <link rel="stylesheet" href="/static/staff.css?v=20261130-08">
+  <link rel="stylesheet" href="/static/styles.css?v=20261130-08">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -33,11 +33,11 @@
       </a>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
-        <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
-        <a href="#ai-analysis" data-view="ai-analysis">Analisis AI</a>
+        <a href="#monitoring" data-view="monitoring" data-admin-only>Monitoring Data</a>
+        <a href="#ai-analysis" data-view="ai-analysis" data-admin-only>Analisis AI</a>
       </nav>
       <div class="header-tools">
-        <a class="staff-session-link" href="/penugasan">Semua Penugasan</a>
+        <a class="staff-session-link" href="/penugasan" data-admin-only>Semua Penugasan</a>
         <a class="staff-session-link" href="/account">Kelola Akun</a>
         <span id="header-status" class="header-status" role="status" hidden></span>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
@@ -61,6 +61,6 @@
   <script defer src="/static/vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3"></script>
   <script defer src="/static/vendor/leaflet-heat/leaflet-heat.js?v=0.2.0"></script>
   <script defer src="/static/vendor/chartjs/chart.umd.min.js?v=4.4.9"></script>
-  <script type="module" src="/static/js/app.js?v=20261130-07"></script>
+  <script type="module" src="/static/js/app.js?v=20261130-08"></script>
 </body>
 </html>

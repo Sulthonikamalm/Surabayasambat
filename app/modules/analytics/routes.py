@@ -5,11 +5,13 @@ from datetime import date
 import io
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.assignments import enrich_dashboard
+from app.case_matching import flag_recurrences
+from app.domain import UserRole
 
 from app.database.session import get_db
 from app.config import Settings, get_settings
@@ -52,11 +54,15 @@ def _service(db: Session, settings: Settings) -> AnalyticsService:
 
 @router.get("/api/analytics/dashboard")
 def dashboard(
+    request: Request,
     filters: DashboardFilters = Depends(_filters),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
     data = _service(db, settings).dashboard(filters)
+    flag_recurrences(db, data["table"]["items"])
+    if getattr(getattr(request.state, "staff_user", None), "role", None) == UserRole.OPERATOR:
+        return data
     return enrich_dashboard(db, data)
 
 

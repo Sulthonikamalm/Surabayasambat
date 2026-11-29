@@ -127,6 +127,9 @@ def context(item):
         "source_url": item.get("post_url"),
         "source_text": (item.get("raw_text") or "")[:4000],
         "source_at": item.get("timestamp"),
+        "comment_created_at": item.get("comment_created_at"),
+        "category_key": item.get("category"),
+        "match_location": item.get("location"),
     }
 
 
@@ -219,6 +222,30 @@ def live_item(db, ref):
     return item
 
 
+def create_assignment_record(db, item, payload, user):
+    if payload.due_at <= utcnow():
+        raise HTTPException(422, "Tenggat harus setelah waktu saat ini.")
+    location = item.get("location") or {}
+    mapped = (location.get("status") == "RESOLVED" and location.get("latitude") is not None
+              and location.get("longitude") is not None)
+    hint = payload.location_hint or (location.get("display_name") or location.get("raw_text") if mapped else None)
+    if payload.kind == "FIELD_CHECK" and not hint:
+        raise HTTPException(422, "Isi lokasi rujukan untuk cek lapangan.")
+    active = db.execute(update(StaffAccount).where(
+        StaffAccount.id == payload.assignee_id, StaffAccount.role == UserRole.FIELD_OFFICER,
+        StaffAccount.active.is_(True)
+    ).values(active=True))
+    if active.rowcount != 1:
+        raise HTTPException(422, "Pilih akun Petugas aktif.")
+    officer = db.get(StaffAccount, payload.assignee_id)
+    task = FindingAssignment(id=str(uuid4()), finding_ref=payload.finding_ref, kind=payload.kind,
+                             assignee_id=officer.id, created_by=user.id, instructions=payload.instructions,
+                             due_at=payload.due_at.astimezone(timezone.utc), location_hint=hint,
+                             context_json=json.dumps(context(item), ensure_ascii=False))
+    db.add(task)
+    return task, officer
+
+
 def assignment_router(snapshot_lookup=None):
     router = APIRouter(prefix="/api/assignments")
     hosted = snapshot_lookup is not None
@@ -229,26 +256,7 @@ def assignment_router(snapshot_lookup=None):
         item = (snapshot_lookup(payload.finding_ref) if hosted else live_item(db, payload.finding_ref)) if correct_scope else None
         if item is None:
             raise HTTPException(404, "Temuan tidak tersedia.")
-        if payload.due_at <= utcnow():
-            raise HTTPException(422, "Tenggat harus setelah waktu saat ini.")
-        location = item.get("location") or {}
-        mapped = (location.get("status") == "RESOLVED" and location.get("latitude") is not None
-                  and location.get("longitude") is not None)
-        hint = payload.location_hint or (location.get("display_name") or location.get("raw_text") if mapped else None)
-        if payload.kind == "FIELD_CHECK" and not hint:
-            raise HTTPException(422, "Isi lokasi rujukan untuk cek lapangan.")
-        active = db.execute(update(StaffAccount).where(
-            StaffAccount.id == payload.assignee_id, StaffAccount.role == UserRole.FIELD_OFFICER,
-            StaffAccount.active.is_(True)
-        ).values(active=True))
-        if active.rowcount != 1:
-            raise HTTPException(422, "Pilih akun Petugas aktif.")
-        officer = db.get(StaffAccount, payload.assignee_id)
-        task = FindingAssignment(id=str(uuid4()), finding_ref=payload.finding_ref, kind=payload.kind,
-                                 assignee_id=officer.id, created_by=user.id, instructions=payload.instructions,
-                                 due_at=payload.due_at.astimezone(timezone.utc), location_hint=hint,
-                                 context_json=json.dumps(context(item), ensure_ascii=False))
-        db.add(task)
+        task, officer = create_assignment_record(db, item, payload, user)
         try:
             db.commit()
         except IntegrityError as exc:

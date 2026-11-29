@@ -1276,3 +1276,11 @@ main:focus { outline: none; }
   .page-container { width: 100%; padding: 0; }
   .surface, .summary-card, .category-card, .audit-card { box-shadow: none; border-color: #ccc; }
 }
+
+.case-match-list, .case-match-card { display: grid; gap: 10px; }
+.case-match-card { padding: 14px; border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.case-match-card h4, .case-match-card ul, .case-match-card p { margin: 0; }
+.case-match-form { margin-top: 8px; display: grid; gap: 6px; justify-items: start; }
+.case-match-form .field { width: 100%; }
+.case-match-form textarea { min-height: 72px; }
+.case-match-message:empty { display: none; }

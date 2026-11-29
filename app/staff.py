@@ -5,7 +5,7 @@ from pathlib import Path
 from secrets import token_urlsafe
 from threading import Lock
 from time import monotonic
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from argon2 import PasswordHasher
@@ -55,6 +55,7 @@ class PasswordChange(BaseModel):
 class AccountCreate(BaseModel):
     username: Username
     name: Name
+    role: Literal["FIELD_OFFICER", "OPERATOR"] = "FIELD_OFFICER"
 
 
 class AccountStatus(BaseModel):
@@ -179,23 +180,24 @@ def change_password(payload: PasswordChange, response: Response, user: CurrentUs
     return account_public(account)
 
 
-def field_account(db: Session, account_id: str) -> StaffAccount:
+def managed_account(db: Session, account_id: str) -> StaffAccount:
     account = db.get(StaffAccount, account_id)
-    if not account or account.role != UserRole.FIELD_OFFICER:
+    if not account or account.role not in {UserRole.FIELD_OFFICER, UserRole.OPERATOR}:
         raise HTTPException(404, "Akun petugas tidak ditemukan.")
     return account
 
 
 @admin.get("", dependencies=[admin_user])
-def list_accounts(db: Session = Depends(get_db)):
+def list_accounts(role: Literal["FIELD_OFFICER", "OPERATOR", "ALL"] = "FIELD_OFFICER", db: Session = Depends(get_db)):
+    roles = (UserRole.FIELD_OFFICER, UserRole.OPERATOR) if role == "ALL" else (UserRole(role),)
     return [account_public(row) for row in db.scalars(select(StaffAccount)
-            .where(StaffAccount.role == UserRole.FIELD_OFFICER).order_by(StaffAccount.username))]
+            .where(StaffAccount.role.in_(roles)).order_by(StaffAccount.username))]
 
 
 @admin.post("", status_code=201, dependencies=[admin_user])
 def create_account(payload: AccountCreate, db: Session = Depends(get_db)):
     temporary = token_urlsafe(24)
-    account = new_account(payload, temporary, UserRole.FIELD_OFFICER, temporary=True)
+    account = new_account(payload, temporary, UserRole(payload.role), temporary=True)
     db.add(account)
     try:
         db.commit()
@@ -207,7 +209,7 @@ def create_account(payload: AccountCreate, db: Session = Depends(get_db)):
 
 @admin.patch("/{account_id}", dependencies=[admin_user])
 def set_active(account_id: str, payload: AccountStatus, db: Session = Depends(get_db)):
-    account = field_account(db, account_id)
+    account = managed_account(db, account_id)
     account.active = payload.active
     db.flush()
     if not payload.active:
@@ -218,7 +220,7 @@ def set_active(account_id: str, payload: AccountStatus, db: Session = Depends(ge
 
 @admin.post("/{account_id}/reset-password", dependencies=[admin_user])
 def reset_password(account_id: str, db: Session = Depends(get_db)):
-    account = field_account(db, account_id)
+    account = managed_account(db, account_id)
     temporary = token_urlsafe(24)
     account.password_hash = passwords.hash(temporary)
     account.must_change_password = True
@@ -238,7 +240,7 @@ def install_staff_pages(application, templates_dir: Path) -> None:
             return RedirectResponse("/account")
         if user.role == UserRole.FIELD_OFFICER:
             return RedirectResponse("/tugas-saya")
-        if user.role != UserRole.ADMIN:
+        if user.role not in {UserRole.ADMIN, UserRole.OPERATOR}:
             return RedirectResponse("/account")
         return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
 

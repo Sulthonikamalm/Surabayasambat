@@ -131,3 +131,14 @@ Simpan token sebagai secret `ASSIGNMENT_EVIDENCE_TOKEN` di Vercel dan isi
 ganti penanda `__EVIDENCE_TOKEN_DIGEST__` dengan SHA-256 heksadesimal dari token.
 Fungsi memeriksa token sendiri dan memakai kredensial bawaan Supabase di server.
 Periksa koneksi database dan bucket dengan `/api/health?evidence=true`.
+
+Dari **Kelola Akun Staf**, Superadmin dapat membuat akun Operator. Operator
+membuka **Kasus terkait** di detail Analisis Masalah untuk menautkan komentar
+dan mencatat nomor tiket. Superadmin meninjau tanda **Diduga muncul kembali**
+dan dapat menugaskan cek ulang dari komentar baru.
+
+Ekspor Analisis Masalah kini menyertakan waktu terbit komentar dan tipe lokasi.
+Untuk snapshot produksi lama, `api/analytics_match_metadata.json` melengkapi
+metadata yang dapat diverifikasi tanpa mengganti referensi temuan. Saat
+menerbitkan snapshot baru, gunakan data ekspor tersebut dan pertahankan
+referensi temuan yang sudah memiliki penugasan atau hubungan kasus.

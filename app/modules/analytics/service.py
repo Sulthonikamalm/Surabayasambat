@@ -421,6 +421,7 @@ class AnalyticsService:
             "longitude": location.longitude if location and location.status == "RESOLVED" else None,
             "confidence": location.confidence if location else None,
             "provider": location.provider if location else None,
+            "match_type": location.match_type if location else None,
             "administrative_boundary": location.administrative_boundary if location else None,
         }
         return {
@@ -429,6 +430,7 @@ class AnalyticsService:
             "signal_id": signal.id,
             "assignment_ref": "live:" + signal.signal_hash,
             "timestamp": timestamp.isoformat() if timestamp else None,
+            "comment_created_at": signal.comment_created_at.isoformat() if signal.comment_created_at else None,
             "source_account": signal.source_account,
             "post_url": signal.post_url,
             "raw_text": signal.raw_text,

@@ -1,5 +1,6 @@
+import { api } from "./api.js";
 import { el, loading } from "./dom.js";
-import { mountAnalysis } from "./views/analysis.js?v=20261130-07";
+import { mountAnalysis } from "./views/analysis.js?v=20261130-08";
 import { mountMonitoring } from "./views/monitoring.js?v=20260718-03";
 import { mountAiAnalysis } from "./views/ai-analysis.js?v=20260718-06";
 
@@ -36,14 +37,14 @@ const context = {
 
 function activeView() {
   const raw = window.location.hash.replace(/^#/, "").split("?")[0];
-  return VIEW_META[raw] ? raw : "analysis";
+  return VIEW_META[raw] && (context.user?.role !== "OPERATOR" || raw === "analysis") ? raw : "analysis";
 }
 
 async function renderView() {
   const sequence = ++renderSequence;
   const view = activeView();
   const meta = VIEW_META[view];
-  if (!window.location.hash || !VIEW_META[window.location.hash.replace(/^#/, "").split("?")[0]]) {
+  if (window.location.hash.replace(/^#/, "").split("?")[0] !== view) {
     window.history.replaceState(null, "", `#${view}`);
   }
 
@@ -156,4 +157,14 @@ document.addEventListener("keydown", event => {
 });
 
 updateConnection();
-renderView();
+try {
+  context.user = await api("/api/auth/me");
+  if (context.user.role === "OPERATOR") {
+    document.querySelectorAll("[data-admin-only]").forEach(node => node.remove());
+    document.querySelector(".staff-session-link[href='/account']").textContent = "Akun Saya";
+  }
+  renderView();
+} catch (error) {
+  if (error.status === 401) location.replace("/login");
+  else mount.replaceChildren(el("p", { role: "alert", text: error.message }));
+}

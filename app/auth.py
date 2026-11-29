@@ -103,7 +103,15 @@ def install_access_boundary(application, origin: str, test_identity=None):
             staff_assignment = (request.method == "GET" and path.startswith("/api/assignments/")
                                 or request.method == "POST" and len(assignment_path) == 5
                                 and assignment_path[1:3] == ["api", "assignments"] and assignment_path[-1] in {"updates", "reports"})
-            if user.role != UserRole.ADMIN and not (user.role == UserRole.FIELD_OFFICER and (field_path or staff_assignment)):
+            operator_path = path.startswith("/api/case-matching/") or (
+                request.method == "GET" and (
+                    path == "/api/analytics/dashboard" or path.startswith("/api/analytics/problems/")
+                )
+            )
+            allowed = (user.role == UserRole.ADMIN or
+                       (user.role == UserRole.FIELD_OFFICER and (field_path or staff_assignment)) or
+                       (user.role == UserRole.OPERATOR and operator_path))
+            if not allowed:
                 return JSONResponse({"detail": "Akses tidak diizinkan."}, status_code=403)
 
         response = await call_next(request)

@@ -16,10 +16,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.assignment_evidence import EvidenceStorage
 from app.assignments import assignment_router, enrich_dashboard, snapshot_ref
+from app.case_matching import flag_recurrences, matching_router
 from app.auth import install_access_boundary, token_digest, validate_origin
 from app.config import PROJECT_ROOT, get_settings
 from app.database import session
 from app.database.models import utcnow
+from app.domain import UserRole
 from app.staff import admin, install_staff_pages, router
 
 ROOT = Path(PROJECT_ROOT)
@@ -69,9 +71,31 @@ def dashboard_pages():
 
 
 @lru_cache
+def snapshot_match_metadata():
+    return json.loads((ROOT / "api" / "analytics_match_metadata.json").read_text())
+
+
+def snapshot_findings(data):
+    for item in [*data["table"]["items"], *data.get("urgent_items", []), *data.get("map_points", [])]:
+        if not item.get("signal_id"):
+            continue
+        ref = snapshot_ref(item)
+        item["assignment_ref"] = ref
+        stored = snapshot_match_metadata().get(ref, {})
+        item.setdefault("comment_created_at", stored.get("comment_created_at"))
+        item.setdefault("location", {}).setdefault("match_type", stored.get("match_type"))
+        yield item
+
+
+@lru_cache
 def snapshot_catalog():
-    return {snapshot_ref(item): item for path in dashboard_pages()
-            for item in json.loads(path.read_text())["table"]["items"] if item.get("signal_id")}
+    return {item["assignment_ref"]: item for path in dashboard_pages()
+            for item in snapshot_findings(json.loads(path.read_text()))}
+
+
+@lru_cache
+def snapshot_table_count():
+    return sum(len(json.loads(path.read_text())["table"]["items"]) for path in dashboard_pages())
 
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -80,6 +104,7 @@ install_access_boundary(app, validate_origin(settings.auth_origin))
 app.include_router(router)
 app.include_router(admin)
 app.include_router(assignment_router(lambda ref: snapshot_catalog().get(ref)))
+app.include_router(matching_router(lambda ref: snapshot_catalog().get(ref)))
 install_staff_pages(app, ROOT / "app/web/templates")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
@@ -96,6 +121,8 @@ def health(evidence: bool = False):
             db.execute(text("SELECT 1 FROM staff_accounts LIMIT 1"))
             db.execute(text("SELECT 1 FROM finding_assignments LIMIT 1"))
             db.execute(text("SELECT evidence_key FROM finding_assignment_updates LIMIT 1"))
+            db.execute(text("SELECT 1 FROM case_match_links LIMIT 1"))
+            db.execute(text("SELECT 1 FROM case_official_tickets LIMIT 1"))
     except SQLAlchemyError as exc:
         cause = str(getattr(exc, "orig", "")).lower()
         signatures = ("tenant or user not found", "password authentication failed", "timeout",
@@ -113,7 +140,7 @@ def health(evidence: bool = False):
 
 
 @app.get("/api/{endpoint:path}")
-def snapshot(endpoint: str, page: int = 1):
+def snapshot(endpoint: str, request: Request, page: int = 1):
     name = SNAPSHOTS.get(endpoint)
     if name is None:
         raise HTTPException(404, "Data tidak tersedia pada deployment ini.")
@@ -123,8 +150,13 @@ def snapshot(endpoint: str, page: int = 1):
             raise HTTPException(404, "Halaman snapshot tidak tersedia.")
         data = json.loads(paths[page - 1].read_text())
         data["table"]["pages"] = len(paths)
-        data["table"]["total"] = len(snapshot_catalog())
+        data["table"]["total"] = snapshot_table_count()
+        for _ in snapshot_findings(data):
+            pass
         with session.SessionLocal() as db:
+            flag_recurrences(db, data["table"]["items"], snapshot_catalog().get)
+            if request.state.staff_user.role == UserRole.OPERATOR:
+                return data
             return enrich_dashboard(db, data, hosted=True)
     return FileResponse(ROOT / "api" / name, media_type="application/json")
 

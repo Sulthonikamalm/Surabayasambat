@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
 from app.assignments import assignment_router
+from app.case_matching import matching_router
 from app.auth import COOKIE, install_access_boundary, session_user, validate_origin
 from app.config import Settings, get_settings
 from app.domain import UserRole
@@ -111,6 +112,7 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
     application.include_router(auth_router)
     application.include_router(staff_admin_router)
     application.include_router(assignment_router())
+    application.include_router(matching_router())
     application.include_router(acquisition_router)
     application.include_router(signals_router)
     application.include_router(intelligence_router)

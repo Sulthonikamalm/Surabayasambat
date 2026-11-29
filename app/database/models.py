@@ -449,3 +449,30 @@ class FindingAssignmentUpdate(Base):
     action_assignee_name: Mapped[str | None] = mapped_column(String(128))
     action_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     action_instructions: Mapped[str | None] = mapped_column(Text)
+
+
+class CaseMatchLink(Base):
+    __tablename__ = "case_match_links"
+    __table_args__ = (UniqueConstraint("finding_ref", "case_ref", "kind"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    finding_ref: Mapped[str] = mapped_column(String(80))
+    case_ref: Mapped[str] = mapped_column(String(80), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    decision: Mapped[str] = mapped_column(String(16))
+    assignment_ref: Mapped[str | None] = mapped_column(String(80), unique=True)
+    note: Mapped[str | None] = mapped_column(Text)
+    comment_json: Mapped[str] = mapped_column(Text)
+    actor_name: Mapped[str] = mapped_column(String(128))
+    actor_id: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CaseOfficialTicket(Base):
+    __tablename__ = "case_official_tickets"
+
+    case_ref: Mapped[str] = mapped_column(String(80), primary_key=True)
+    number: Mapped[str] = mapped_column(String(128))
+    actor_id: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id"))
+    actor_name: Mapped[str] = mapped_column(String(128))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

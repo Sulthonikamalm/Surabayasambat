@@ -1,3 +1,4 @@
+import { caseMatching } from "../case-matching.js";
 import { api, withQuery } from "../api.js";
 import { assignmentBadge, openAssignmentForm } from "../assignments.js";
 import {
@@ -753,6 +754,7 @@ export async function mountAnalysis(ctx) {
   }
 
   function assignmentAction(issue) {
+    if (ctx.user?.role !== "ADMIN") return null;
     if (issue.assignment_unavailable) {
       return el("button", { type: "button", className: "button button-quiet", text: "Coba lagi", onClick: () => loadDashboard() });
     }
@@ -771,7 +773,7 @@ export async function mountAnalysis(ctx) {
 
   function renderTable(payload) {
     const body = el("tbody");
-    if (!payload.items.length) body.append(tableEmpty(7, "Tidak ada masalah yang cocok dengan filter."));
+    if (!payload.items.length) body.append(tableEmpty(ctx.user?.role === "ADMIN" ? 7 : 6, "Tidak ada masalah yang cocok dengan filter."));
     else for (const issue of payload.items) {
       body.append(el("tr", {}, [
         el("td", {}, [el("strong", { className: "table-primary", text: formatDate(issue.timestamp) }), el("span", { className: "table-secondary", text: issue.sourceAccount })]),
@@ -779,13 +781,14 @@ export async function mountAnalysis(ctx) {
           el("strong", { className: "table-primary", text: issue.category }),
           urgencyBadge(issue.urgency),
         ]),
-        el("td", {}, [el("strong", { className: "table-primary", text: shortText(issue.summary, 170) }), el("span", { className: "table-secondary", text: shortText(issue.evidence, 120) })]),
+        el("td", {}, [el("strong", { className: "table-primary", text: shortText(issue.summary, 170) }), el("span", { className: "table-secondary", text: shortText(issue.evidence, 120) }),
+          issue.suspected_recurrence ? badge("Diduga muncul kembali", "review") : null]),
         el("td", {}, [el("strong", { className: "table-primary", text: issue.location }), el("span", { className: "table-secondary", text: issue.region })]),
         el("td", {}, [validCoordinate(issue) ? badge("Terpetakan", "done") : badge("Belum ditemukan")]),
-        el("td", {}, issue.assignment ? [
+        ctx.user?.role === "ADMIN" ? el("td", {}, issue.assignment ? [
           assignmentBadge(issue.assignment),
           el("span", { className: "table-secondary", text: issue.assignment.assignee_name || "" }),
-        ] : [badge(issue.assignment_unavailable || !issue.assignment_ref ? "Status belum tersedia" : "Belum ditugaskan")]),
+        ] : [badge(issue.assignment_unavailable || !issue.assignment_ref ? "Status belum tersedia" : "Belum ditugaskan")]) : null,
         el("td", { className: "table-actions" }, [el("button", { className: "button button-quiet", type: "button", text: "Lihat detail", onClick: () => openIssue(issue) }),
           assignmentAction(issue)]),
       ]));
@@ -810,7 +813,7 @@ export async function mountAnalysis(ctx) {
       surfaceHeader("Seluruh Indikasi Masalah", "Tinjau bukti komentar dan tugaskan temuan yang perlu diperiksa."),
       el("div", { className: "table-wrap" }, [
         el("table", { className: "data-table" }, [
-          el("thead", {}, [el("tr", {}, ["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi", "Status penugasan", "Aksi"].map(label => el("th", { text: label })))]),
+          el("thead", {}, [el("tr", {}, ["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi", ...(ctx.user?.role === "ADMIN" ? ["Status penugasan"] : []), "Aksi"].map(label => el("th", { text: label })))]),
           body,
         ]),
       ]),
@@ -1065,6 +1068,9 @@ export async function mountAnalysis(ctx) {
         el("blockquote", { className: "evidence-quote", text: issue.rawText }),
       ]),
     ];
+    if (issue.assignment_ref && ctx.user) {
+      body.push(caseMatching(ctx, issue, () => loadDashboard({ quiet: true })));
+    }
     const actions = [];
     if (link) actions.push(el("a", { className: "button button-primary safe-link", href: link, target: "_blank", rel: "noopener noreferrer", text: "Buka postingan asli" }));
     ctx.openDialog({

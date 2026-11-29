@@ -37,7 +37,7 @@ export function assignmentDetail(task) {
   ];
 }
 
-export async function openAssignmentForm(ctx, issue, onSaved) {
+export async function openAssignmentForm(ctx, issue, onSaved, caseRef = null) {
   const active = (await api("/api/admin/users")).filter(account => account.active);
   if (!active.length) {
     ctx.openDialog({ title: "Tugaskan temuan", body: [
@@ -46,8 +46,9 @@ export async function openAssignmentForm(ctx, issue, onSaved) {
     ] });
     return;
   }
-  const kind = field({ id: "assignment-kind", name: "kind", label: "Jenis tugas", value: "CLARIFICATION",
-    options: [{ value: "CLARIFICATION", label: "Tugaskan klarifikasi" }, { value: "FIELD_CHECK", label: "Tugaskan cek lapangan" }] });
+  const kind = field({ id: "assignment-kind", name: "kind", label: "Jenis tugas", value: caseRef ? "FIELD_CHECK" : "CLARIFICATION",
+    options: [...(caseRef ? [] : [{ value: "CLARIFICATION", label: "Tugaskan klarifikasi" }]),
+      { value: "FIELD_CHECK", label: "Tugaskan cek lapangan" }] });
   const officer = field({ id: "assignment-officer", name: "assignee_id", label: "Petugas", required: true,
     options: [{ value: "", label: "Pilih petugas" }, ...active.map(a => ({ value: a.id, label: `${a.name} · ${a.username}` }))] });
   const location = field({ id: "assignment-location", name: "location_hint", label: "Lokasi rujukan",
@@ -71,7 +72,13 @@ export async function openAssignmentForm(ctx, issue, onSaved) {
       try {
         data.due_at += ":00+07:00";
         data.finding_ref = issue.assignment_ref;
-        await api("/api/assignments", { method: "POST", json: data });
+        if (caseRef) {
+          await api(`/api/case-matching/${encodeURIComponent(data.finding_ref)}/recurrence`, {
+            method: "POST", json: { case_ref: caseRef, decision: "RECHECK", assignment: data },
+          });
+        } else {
+          await api("/api/assignments", { method: "POST", json: data });
+        }
         ctx.closeDialog();
         ctx.toast("Penugasan tersimpan.");
         await onSaved();
@@ -81,5 +88,5 @@ export async function openAssignmentForm(ctx, issue, onSaved) {
       }
     });
   });
-  ctx.openDialog({ title: "Tugaskan temuan", description: issue.summary, body: [form] });
+  ctx.openDialog({ title: caseRef ? "Tugaskan cek ulang" : "Tugaskan temuan", description: issue.summary, body: [form] });
 }

@@ -2,6 +2,7 @@
 
 import json
 import logging
+import mimetypes
 import os
 from datetime import timedelta
 from functools import lru_cache
@@ -106,6 +107,8 @@ app.include_router(admin)
 app.include_router(assignment_router(lambda ref: snapshot_catalog().get(ref)))
 app.include_router(matching_router(lambda ref: snapshot_catalog().get(ref)))
 install_staff_pages(app, ROOT / "app/web/templates")
+# The Vercel runtime can lack the OS MIME registry for WebP.
+mimetypes.add_type("image/webp", ".webp")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
 

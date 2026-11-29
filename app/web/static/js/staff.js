@@ -135,10 +135,10 @@ function showLogin() {
     el("div", { className: "login-hero-content" }, [
       el("img", {
         className: "login-hero-art",
-        src: "/static/brand/login-hero.svg?v=20261130-13",
+        src: "/static/brand/login-sura-baya.webp?v=20261130-20",
         alt: "",
-        width: "360",
-        height: "328",
+        width: "466",
+        height: "640",
       }),
       el("p", { className: "login-hero-welcome", text: "Selamat Datang di" }),
       el("p", { className: "login-hero-title", text: "SurabayaSambat" }),
@@ -283,15 +283,26 @@ function showLogin() {
     poweredLockup("mobile"),
   ]);
 
+  const ns = "http://www.w3.org/2000/svg";
+  const curveSvg = document.createElementNS(ns, "svg");
+  curveSvg.setAttribute("class", "login-panel-curve");
+  curveSvg.setAttribute("viewBox", "0 0 180 900");
+  curveSvg.setAttribute("preserveAspectRatio", "none");
+  curveSvg.setAttribute("aria-hidden", "true");
+  const curvePath = document.createElementNS(ns, "path");
+  curvePath.setAttribute("d", "M 84 0 C 204 220, 200 600, 0 900 L 180 900 L 180 0 Z");
+  curveSvg.append(curvePath);
+
   const panel = el("section", { className: "login-panel", ariaLabel: "Formulir masuk staf" }, [
+    curveSvg,
     panelTools,
     el("div", { className: "login-form-wrap" }, [
       el("img", {
         className: "login-mobile-art",
-        src: "/static/brand/login-hero.svg?v=20261130-13",
+        src: "/static/brand/login-sura-baya.webp?v=20261130-20",
         alt: "",
-        width: "360",
-        height: "328",
+        width: "466",
+        height: "640",
       }),
       title,
       el("p", { className: "login-form-subtitle", text: "Portal Masuk Akun Staf Terpadu" }),

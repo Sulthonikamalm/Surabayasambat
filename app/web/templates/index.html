@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a3d3a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <title>Analisis Masalah — SurabayaSambat</title>
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3">
-  <script src="/static/js/theme.js"></script>
-  <link rel="stylesheet" href="/static/styles.css?v=20261130">
+  <script src="/static/js/theme.js?v=20261130-02"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261130-02">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -28,16 +28,18 @@
           <small>Monitoring dan analisis masalah kota</small>
         </span>
       </a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
-        <span class="theme-icon" aria-hidden="true"></span>
-        Mode gelap
-      </button>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
         <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
         <a href="#ai-analysis" data-view="ai-analysis">Analisis AI</a>
       </nav>
-      <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+      <div class="header-tools">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          Mode gelap
+        </button>
+        <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+      </div>
     </div>
   </header>
 
@@ -54,6 +56,6 @@
   <script defer src="/static/vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3"></script>
   <script defer src="/static/vendor/leaflet-heat/leaflet-heat.js?v=0.2.0"></script>
   <script defer src="/static/vendor/chartjs/chart.umd.min.js?v=4.4.9"></script>
-  <script type="module" src="/static/js/app.js?v=20261130"></script>
+  <script type="module" src="/static/js/app.js?v=20261130-02"></script>
 </body>
 </html>

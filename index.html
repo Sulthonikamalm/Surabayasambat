@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a3d3a">
   <meta name="description" content="SurabayaSambat — Platform monitoring dan analisis masalah kota Surabaya berbasis AI. Dashboard interaktif untuk mendeteksi keluhan warga dari komentar media sosial.">
   <title>Analisis Masalah — SurabayaSambat</title>
   <!-- Vendor CSS from CDN -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
-  <script src="/static/js/theme.js"></script>
-  <link rel="stylesheet" href="/static/styles.css?v=20261130">
+  <script src="/static/js/theme.js?v=20261130-02"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261130-02">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -29,16 +29,18 @@
           <small>Monitoring dan analisis masalah kota</small>
         </span>
       </a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
-        <span class="theme-icon" aria-hidden="true"></span>
-        Mode gelap
-      </button>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
         <a href="#monitoring" data-view="monitoring">Monitoring Data</a>
         <a href="#ai-analysis" data-view="ai-analysis">Analisis AI</a>
       </nav>
-      <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+      <div class="header-tools">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          Mode gelap
+        </button>
+        <span id="header-status" class="header-status" role="status">Menyiapkan aplikasi…</span>
+      </div>
     </div>
   </header>
 

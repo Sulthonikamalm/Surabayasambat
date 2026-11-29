@@ -15,7 +15,7 @@
   function applyTheme() {
     const theme = preference ?? (systemTheme.matches ? "dark" : "light");
     root.dataset.theme = theme;
-    themeColor.content = theme === "dark" ? "#211c19" : "#ffffff";
+    themeColor.content = root.dataset.theme === "dark" ? "#0e1918" : "#0a3d3a";
     document.getElementById("theme-toggle")?.setAttribute("aria-pressed", String(theme === "dark"));
     window.dispatchEvent(new Event("surabayasambat:theme-changed"));
   }

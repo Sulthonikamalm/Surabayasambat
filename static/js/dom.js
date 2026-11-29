@@ -77,7 +77,7 @@ export function field({
 export function pageHeading(eyebrow, title, description, actions = []) {
   return el("header", { className: "page-heading" }, [
     el("div", {}, [
-      el("span", { className: "eyebrow", text: eyebrow }),
+      eyebrow ? el("span", { className: "eyebrow", text: eyebrow }) : null,
       el("h1", { text: title }),
       el("p", { text: description }),
     ]),

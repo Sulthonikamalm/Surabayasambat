@@ -102,7 +102,7 @@ def install_access_boundary(application, origin: str, test_identity=None):
             assignment_path = path.split("/")
             staff_assignment = (request.method == "GET" and path.startswith("/api/assignments/")
                                 or request.method == "POST" and len(assignment_path) == 5
-                                and assignment_path[1:3] == ["api", "assignments"] and assignment_path[-1] == "updates")
+                                and assignment_path[1:3] == ["api", "assignments"] and assignment_path[-1] in {"updates", "reports"})
             if user.role != UserRole.ADMIN and not (user.role == UserRole.FIELD_OFFICER and (field_path or staff_assignment)):
                 return JSONResponse({"detail": "Akses tidak diizinkan."}, status_code=403)
 

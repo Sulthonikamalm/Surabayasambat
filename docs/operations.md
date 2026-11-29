@@ -119,3 +119,15 @@ internal dan endpoint diagnostik lainnya tersedia setelah Superadmin masuk.
 Petugas mencatat progres, hambatan, dan hasil melalui **Tugas Saya**.
 Superadmin membuka **Semua Penugasan** untuk membaca pembaruan dan menyaring
 tugas menurut petugas, status, hambatan aktif, atau keterlambatan.
+
+Superadmin meninjau bukti pengecekan sebelum menugaskan tindakan, lalu
+menyetujui atau mengembalikan hasil tindakan. Foto lokal disimpan di
+`data/private-assignments/`. Produksi memakai bucket privat Supabase melalui
+Edge Function di `infra/supabase/assignment-evidence/`.
+
+Saat menyiapkan ulang produksi, buat token acak 32 byte dalam format heksadesimal.
+Simpan token sebagai secret `ASSIGNMENT_EVIDENCE_TOKEN` di Vercel dan isi
+`ASSIGNMENT_EVIDENCE_URL` dengan URL fungsi Supabase. Saat mendeploy fungsi,
+ganti penanda `__EVIDENCE_TOKEN_DIGEST__` dengan SHA-256 heksadesimal dari token.
+Fungsi memeriksa token sendiri dan memakai kredensial bawaan Supabase di server.
+Periksa koneksi database dan bucket dengan `/api/health?evidence=true`.

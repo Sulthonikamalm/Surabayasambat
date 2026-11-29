@@ -1,5 +1,5 @@
 import { el, loading } from "./dom.js";
-import { mountAnalysis } from "./views/analysis.js?v=20261130-06";
+import { mountAnalysis } from "./views/analysis.js?v=20261130-07";
 import { mountMonitoring } from "./views/monitoring.js?v=20260718-03";
 import { mountAiAnalysis } from "./views/ai-analysis.js?v=20260718-06";
 

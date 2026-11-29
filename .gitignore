@@ -18,3 +18,5 @@ baseline/runtime_logs/
 *.log
 surabayasambat_unified.db
 
+
+/data/private-assignments/

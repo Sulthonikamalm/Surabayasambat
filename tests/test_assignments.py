@@ -1,9 +1,13 @@
 import asyncio
+import io
+from types import SimpleNamespace
 from datetime import datetime, timedelta, timezone
 
 from uuid import uuid4
 
 import httpx
+from fastapi import HTTPException
+from PIL import Image
 
 from app.config import Settings
 from app.database import session
@@ -13,7 +17,8 @@ from app.staff import AccountCreate, new_account
 from test_partner_workflow import _finding
 
 
-def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(project_root, tmp_path):
+def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(project_root, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.assignment_evidence.get_settings", lambda: SimpleNamespace(data_dir=tmp_path))
     async def scenario():
         origin = "https://staff.test"
         password = "example-test-passphrase"
@@ -101,17 +106,76 @@ def test_dashboard_assignment_is_persistent_and_visible_only_to_its_officer(proj
             lifted = await owner.post(updates, json=entry(3, "UNBLOCK", "Akses sudah dibuka."))
             assert lifted.json()["blocker"] is None
             assert (await admin.get(board, params={"blocked": True})).json()["items"] == []
-            report = entry(4, "REPORT_RESULT", "Lubang ditemukan.", result="CONFIRMED")
-            assert (await owner.post(updates, json={**report, "result": "NOT_CONFIRMED"})).status_code == 422
-            assert (await owner.post(updates, json=report)).json()["status"] == "REPORTED"
-            assert (await owner.post(updates, json=entry(5, "PROGRESS", "Kiriman setelah laporan"))).status_code == 409
+            def photo(color):
+                stream = io.BytesIO()
+                exif = Image.Exif()
+                exif[270] = "Photo metadata that must be removed"
+                Image.new("RGB", (16, 16), color).save(stream, "JPEG", exif=exif)
+                return {"photo": ("proof.jpg", stream.getvalue(), "image/jpeg")}
+
+            def fields(revision, **values):
+                return {"revision": revision, "request_id": str(uuid4()), **values}
+
+            reports, reviews, dispatch = (detail + f"/{path}" for path in ("reports", "reviews", "dispatch"))
+            report = fields(4, phase="CHECK", note="Lubang ditemukan.", result="CONFIRMED")
+            assert (await owner.post(updates, json=entry(4, "REPORT_RESULT", "Lewati bukti", result="CONFIRMED"))).status_code == 422
+            assert (await owner.post(reports, data=report)).status_code == 422
+            assert (await owner.post(reports, data=report, files={"photo": ("wrong.jpg", b"invalid")})).status_code == 422
+            def unavailable(*args):
+                raise HTTPException(503, "Penyimpanan foto sedang tidak tersedia.")
+
+            with monkeypatch.context() as context:
+                context.setattr("app.assignment_evidence.EvidenceStorage.put", unavailable)
+                assert (await owner.post(reports, data=report, files=photo("red"))).status_code == 503
+            assert (await owner.get(detail)).json()["revision"] == 4
+            copies = await asyncio.gather(*(owner.post(reports, data=report, files=photo("red")) for _ in range(2)))
+            assert [response.status_code for response in copies] == [200, 200], [response.text for response in copies]
+            assert copies[0].json() == copies[1].json()
+            assert copies[0].json()["status"] == "REPORTED"
+            assert len(list((tmp_path / "private-assignments").iterdir())) == 1
+            check_photo = f"{detail}/evidence/5"
+            assert (await other.get(check_photo)).status_code == 404
+            proof = await admin.get(check_photo)
+            assert proof.status_code == 200 and proof.headers["cache-control"] == "no-store"
+            assert not Image.open(io.BytesIO(proof.content)).getexif()
+            assert (await admin.get(board, params={"review": True})).json()["items"][0]["id"] == assignment["id"]
+            assert (await admin.post(reviews, json=fields(4, decision="APPROVE"))).status_code == 409
+            assert (await owner.post(reviews, json=fields(5, decision="APPROVE"))).status_code == 403
+            assert (await admin.post(reviews, json=fields(5, decision="RETURN"))).status_code == 422
+            assert (await admin.post(reviews, json=fields(5, decision="RETURN", note="Foto lebih dekat."))).json()["status"] == "IN_PROGRESS"
+            assert (await owner.post(reports, data={**fields(6), "phase": "CHECK", "note": "Foto dari dekat.", "result": "CONFIRMED"},
+                                     files=photo("green"))).json()["status"] == "REPORTED"
+            assert (await admin.post(reviews, json=fields(7, decision="APPROVE"))).json()["status"] == "AWAITING_DISPATCH"
+            action_due = due + timedelta(days=2)
+            dispatch_payload = fields(8, assignee_id=accounts["other"], due_at=action_due.isoformat(), instructions="Tambal lubang.")
+            handoff = await admin.post(dispatch, json=dispatch_payload)
+            assert handoff.status_code == 200, handoff.text
+            assert (await admin.post(dispatch, json=dispatch_payload)).json() == handoff.json()
+            assert (await other.get(check_photo)).status_code == 200
+            assert (await other.get(f"{endpoint}/mine")).json()["items"][0]["phase"] == "ACTION"
+            assert (await owner.post(updates, json=entry(9, "PROGRESS", "Petugas lama"))).status_code == 403
+            action = fields(9, phase="ACTION", note="Lubang sudah ditambal.")
+            assert (await other.post(reports, data=action)).status_code == 422
+            assert (await other.post(reports, data=action, files=photo("blue"))).json()["status"] == "ACTION_REVIEW"
+            assert (await admin.post(reviews, json=fields(10, decision="RETURN", note="Rapikan tepi."))).json()["status"] == "IN_PROGRESS"
+            assert (await other.post(reports, data=fields(11, phase="ACTION", note="Tepi dirapikan."),
+                                     files=photo("yellow"))).json()["status"] == "ACTION_REVIEW"
+            assert (await admin.post(reviews, json=fields(12, decision="APPROVE"))).json()["status"] == "APPROVED"
             latest = (await admin.get(detail)).json()
-            assert [(item["revision"], item["actor_name"]) for item in latest["history"]] == [
-                (5, "Owner"), (4, "Owner"), (3, "Owner"), (2, "Owner"), (1, "Owner"), (0, "Admin")
-            ]
-            assert latest["result"] == "CONFIRMED"
-            assert latest["history"][0]["created_at"]
-            assert (await admin.get(board, params={"status": "REPORTED"})).json()["items"][0]["id"] == assignment["id"]
-            assert (await admin.get(dashboard)).json()["table"]["items"][0]["assignment"]["status"] == "REPORTED"
+            assert datetime.fromisoformat(latest["check_due_at"]) == due
+            assert datetime.fromisoformat(latest["action_due_at"]) == action_due
+            assert len(latest["history"]) == 14
+            assert latest["history"][0]["actor_name"] == "Admin"
+            assert (await admin.get(dashboard)).json()["table"]["items"][0]["assignment"]["status"] == "APPROVED"
+
+            await _finding(admin, "Mohon periksa banjir di kawasan ini.")
+            rows = (await admin.get(dashboard)).json()["table"]["items"]
+            another = next(row for row in rows if row["assignment"] is None)
+            closed = (await admin.post(endpoint, json={**payload, "finding_ref": another["assignment_ref"]})).json()
+            closed_path = f"{endpoint}/{closed['id']}"
+            assert (await owner.post(closed_path + "/reports", data=fields(
+                0, phase="CHECK", note="Alamat tidak sesuai.", result="WRONG_LOCATION"))).json()["status"] == "REPORTED"
+            assert (await admin.post(closed_path + "/reviews", json=fields(
+                1, decision="CLOSE", note="Laporan merujuk kota lain."))).json()["status"] == "CLOSED_NO_ACTION"
 
     asyncio.run(scenario())

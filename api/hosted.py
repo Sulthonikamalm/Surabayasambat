@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.assignment_evidence import EvidenceStorage
 from app.assignments import assignment_router, enrich_dashboard, snapshot_ref
 from app.auth import install_access_boundary, token_digest, validate_origin
 from app.config import PROJECT_ROOT, get_settings
@@ -83,13 +84,18 @@ install_staff_pages(app, ROOT / "app/web/templates")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
 
+@lru_cache(maxsize=1)
+def verify_evidence_storage():
+    EvidenceStorage(hosted=True).exchange("POST", "")
+
+
 @app.get("/api/health")
-def health():
+def health(evidence: bool = False):
     try:
         with session.SessionLocal() as db:
             db.execute(text("SELECT 1 FROM staff_accounts LIMIT 1"))
             db.execute(text("SELECT 1 FROM finding_assignments LIMIT 1"))
-            db.execute(text("SELECT 1 FROM finding_assignment_updates LIMIT 1"))
+            db.execute(text("SELECT evidence_key FROM finding_assignment_updates LIMIT 1"))
     except SQLAlchemyError as exc:
         cause = str(getattr(exc, "orig", "")).lower()
         signatures = ("tenant or user not found", "password authentication failed", "timeout",
@@ -97,6 +103,12 @@ def health():
         reason = next((signature for signature in signatures if signature in cause), type(exc).__name__)
         logging.getLogger(__name__).warning("Hosted staff database unavailable: %s", reason)
         return JSONResponse({"status": "unavailable"}, status_code=503)
+    if evidence:
+        try:
+            verify_evidence_storage()
+        except HTTPException:
+            return JSONResponse({"status": "unavailable", "evidence": "unavailable"}, status_code=503)
+        return {"status": "ok", "mode": "snapshot", "evidence": "ready"}
     return {"status": "ok", "mode": "snapshot"}
 
 

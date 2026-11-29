@@ -38,3 +38,10 @@
 .staff-update-fields { padding: 0; margin: 0; border: 0; min-width: 0; }
 .staff-history { display: grid; gap: 12px; padding-inline-start: 24px; }
 .staff-history small { display: block; }
+
+.staff-stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 18px; }
+.staff-stage { padding: 14px; border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.staff-stage h3 { margin-top: 0; }
+.staff-stage img, .staff-history img { display: block; max-width: 100%; max-height: 260px; border-radius: 6px; margin-top: 8px; }
+.staff-form + .staff-form { margin-top: 12px; }
+@media (max-width: 600px) { .staff-stage-grid { grid-template-columns: minmax(0, 1fr); } }

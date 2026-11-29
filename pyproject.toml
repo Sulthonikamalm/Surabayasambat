@@ -18,6 +18,7 @@ dependencies = [
   "psycopg[binary]>=3.2,<4",
   "python-dotenv>=1,<2",
   "python-multipart>=0.0.9,<1",
+  "Pillow>=11.3,<14",
   "pyyaml>=6,<7",
   "sqlalchemy>=2,<3",
   "uvicorn>=0.27,<1",

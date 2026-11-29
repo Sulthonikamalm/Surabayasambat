@@ -6,7 +6,11 @@ export function assignmentBadge(task) {
   const labels = {
     ASSIGNED: ["Ditugaskan", "running"],
     IN_PROGRESS: ["Sedang dikerjakan", "running"],
-    REPORTED: ["Hasil dilaporkan", "done"],
+    REPORTED: ["Pengecekan perlu ditinjau", "review"],
+    ACTION_REVIEW: ["Tindakan perlu ditinjau", "review"],
+    AWAITING_DISPATCH: ["Menunggu penugasan tindakan", "review"],
+    APPROVED: ["Selesai disetujui", "done"],
+    CLOSED_NO_ACTION: ["Ditutup tanpa tindakan", "done"],
     COMPLETED: ["Pengecekan selesai", "done"],
     CANCELLED: ["Dibatalkan", "review"],
   };

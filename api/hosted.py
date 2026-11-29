@@ -1,4 +1,4 @@
-"""Vercel runtime for staff login, snapshots, and dashboard assignments."""
+"""Vercel runtime for staff login, interactive demo simulation, and dashboard assignments."""
 
 import json
 import logging
@@ -7,8 +7,9 @@ import os
 from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Body, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -17,12 +18,38 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.assignment_evidence import EvidenceStorage
 from app.assignments import assignment_router, enrich_dashboard, snapshot_ref
+from app.auth import install_access_boundary, require_roles, token_digest, validate_origin
 from app.case_matching import flag_recurrences, matching_router
-from app.auth import install_access_boundary, token_digest, validate_origin
 from app.config import PROJECT_ROOT, get_settings
 from app.database import session
 from app.database.models import utcnow
 from app.domain import UserRole
+from app.hosted_demo import (
+    acquisition_comments_payload,
+    acquisition_posts_payload,
+    acquisition_runs_payload,
+    acquisition_status_payload,
+    acquisition_usage_payload,
+    add_demo_source,
+    ai_status_payload,
+    analysis_audit_payload,
+    analysis_progress_payload,
+    build_dynamic_dashboard,
+    delete_demo_source,
+    effective_sources,
+    ensure_demo_assignments,
+    load_demo_state,
+    monitoring_settings_payload,
+    save_demo_feedback,
+    set_ai_enabled,
+    should_seed_demo_assignments,
+    start_acquisition,
+    start_ai_analysis,
+    stop_acquisition,
+    update_monitoring_settings,
+    write_state_cookie,
+)
+from app.hosted_demo_corpus import prebuilt_demo_catalog
 from app.staff import admin, install_staff_pages, router
 
 ROOT = Path(PROJECT_ROOT)
@@ -90,8 +117,10 @@ def snapshot_findings(data):
 
 @lru_cache
 def snapshot_catalog():
-    return {item["assignment_ref"]: item for path in dashboard_pages()
-            for item in snapshot_findings(json.loads(path.read_text()))}
+    catalog = {item["assignment_ref"]: item for path in dashboard_pages()
+               for item in snapshot_findings(json.loads(path.read_text()))}
+    catalog.update(prebuilt_demo_catalog())
+    return catalog
 
 
 @lru_cache
@@ -99,8 +128,36 @@ def snapshot_table_count():
     return sum(len(json.loads(path.read_text())["table"]["items"]) for path in dashboard_pages())
 
 
+def _demo_json(payload: Any, state: dict[str, Any], *, dirty: bool = False, status_code: int = 200) -> JSONResponse:
+    response = JSONResponse(payload, status_code=status_code)
+    if dirty:
+        write_state_cookie(response, state, settings)
+    return response
+
+
+def _maybe_seed_assignments() -> None:
+    if not should_seed_demo_assignments():
+        return
+    with session.SessionLocal() as db:
+        ensure_demo_assignments(db)
+
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.state.login_limits = HostedLoginLimits()
+
+
+@app.middleware("http")
+async def seed_demo_assignments_once(request: Request, call_next):
+    path = request.url.path
+    if should_seed_demo_assignments() and (
+        path.startswith("/api/assignments")
+        or path.startswith("/api/admin/users")
+        or path == "/api/analytics/dashboard"
+    ):
+        _maybe_seed_assignments()
+    return await call_next(request)
+
+
 install_access_boundary(app, validate_origin(settings.auth_origin))
 app.include_router(router)
 app.include_router(admin)
@@ -111,6 +168,8 @@ install_staff_pages(app, ROOT / "app/web/templates")
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/svg+xml", ".svg")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
+
+admin_only = [Depends(require_roles(UserRole.ADMIN))]
 
 
 @lru_cache(maxsize=1)
@@ -127,6 +186,8 @@ def health(evidence: bool = False):
             db.execute(text("SELECT evidence_key FROM finding_assignment_updates LIMIT 1"))
             db.execute(text("SELECT 1 FROM case_match_links LIMIT 1"))
             db.execute(text("SELECT 1 FROM case_official_tickets LIMIT 1"))
+            if should_seed_demo_assignments():
+                ensure_demo_assignments(db)
     except SQLAlchemyError as exc:
         cause = str(getattr(exc, "orig", "")).lower()
         signatures = ("tenant or user not found", "password authentication failed", "timeout",
@@ -143,25 +204,204 @@ def health(evidence: bool = False):
     return {"status": "ok", "mode": "snapshot"}
 
 
+# ---------------------------------------------------------------------------
+# Vercel Interactive Demo: Acquisition (Monitoring Data)
+# ---------------------------------------------------------------------------
+
+@app.post("/api/acquisition/fetch-latest", status_code=202, dependencies=admin_only)
+def demo_fetch_latest(request: Request):
+    state, _ = load_demo_state(request)
+    payload = start_acquisition(state)
+    return _demo_json(payload, state, dirty=True, status_code=202)
+
+
+@app.post("/api/acquisition/stop", dependencies=admin_only)
+def demo_stop_fetch(request: Request):
+    state, _ = load_demo_state(request)
+    payload = stop_acquisition(state)
+    return _demo_json(payload, state, dirty=True)
+
+
+@app.get("/api/acquisition/status", dependencies=admin_only)
+def demo_acquisition_status(request: Request):
+    state, dirty = load_demo_state(request)
+    return _demo_json(acquisition_status_payload(state), state, dirty=dirty)
+
+
+@app.get("/api/acquisition/runs", dependencies=admin_only)
+@app.get("/api/acquisition/history", include_in_schema=False, dependencies=admin_only)
+def demo_acquisition_runs(
+    request: Request,
+    page: int = Query(1, ge=1),
+    per_page: int = Query(15, ge=1, le=200),
+):
+    state, dirty = load_demo_state(request)
+    return _demo_json(acquisition_runs_payload(state, page=page, per_page=per_page), state, dirty=dirty)
+
+
+@app.get("/api/acquisition/posts", dependencies=admin_only)
+def demo_acquisition_posts(
+    request: Request,
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=200),
+):
+    state, dirty = load_demo_state(request)
+    return _demo_json(acquisition_posts_payload(state, page=page, per_page=per_page), state, dirty=dirty)
+
+
+@app.get("/api/acquisition/comments", dependencies=admin_only)
+def demo_acquisition_comments(
+    request: Request,
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=200),
+):
+    state, dirty = load_demo_state(request)
+    return _demo_json(acquisition_comments_payload(state, page=page, per_page=per_page), state, dirty=dirty)
+
+
+@app.get("/api/acquisition/usage", dependencies=admin_only)
+def demo_acquisition_usage(request: Request):
+    state, dirty = load_demo_state(request)
+    return _demo_json(acquisition_usage_payload(state), state, dirty=dirty)
+
+
+@app.get("/api/acquisition/sources", dependencies=admin_only)
+def demo_acquisition_sources(request: Request):
+    state, dirty = load_demo_state(request)
+    sources = effective_sources(state)
+    return _demo_json({"sources": sources, "active_count": len(sources), "total": len(sources)}, state, dirty=dirty)
+
+
+@app.post("/api/acquisition/sources", status_code=201, dependencies=admin_only)
+def demo_add_source(request: Request, payload: dict[str, Any] = Body(...)):
+    state, _ = load_demo_state(request)
+    result = add_demo_source(state, str(payload.get("profile_url") or ""), int(payload.get("priority_level") or 3))
+    return _demo_json(result, state, dirty=True, status_code=201)
+
+
+@app.delete("/api/acquisition/sources/{source_key}", dependencies=admin_only)
+def demo_delete_source(source_key: str, request: Request):
+    state, _ = load_demo_state(request)
+    result = delete_demo_source(state, source_key)
+    return _demo_json(result, state, dirty=True)
+
+
+@app.get("/api/acquisition/monitoring-settings", dependencies=admin_only)
+def demo_get_monitoring_settings(request: Request):
+    state, dirty = load_demo_state(request)
+    return _demo_json(monitoring_settings_payload(state), state, dirty=dirty)
+
+
+@app.put("/api/acquisition/monitoring-settings", dependencies=admin_only)
+def demo_put_monitoring_settings(request: Request, payload: dict[str, Any] = Body(...)):
+    state, _ = load_demo_state(request)
+    result = update_monitoring_settings(state, payload)
+    return _demo_json(result, state, dirty=True)
+
+
+# ---------------------------------------------------------------------------
+# Vercel Interactive Demo: System / AI Analysis (Analisis AI)
+# ---------------------------------------------------------------------------
+
+@app.get("/api/system/ai-status", dependencies=admin_only)
+def demo_ai_status(request: Request):
+    state, dirty = load_demo_state(request)
+    return _demo_json(ai_status_payload(state), state, dirty=dirty)
+
+
+@app.put("/api/system/ai-status", dependencies=admin_only)
+def demo_update_ai_status(request: Request, payload: dict[str, Any] = Body(...)):
+    state, _ = load_demo_state(request)
+    result = set_ai_enabled(state, bool(payload.get("enabled", True)))
+    return _demo_json(result, state, dirty=True)
+
+
+@app.post("/api/system/analyze-pending", status_code=202, dependencies=admin_only)
+def demo_analyze_pending(request: Request, payload: dict[str, Any] = Body(default_factory=dict)):
+    state, _ = load_demo_state(request)
+    result = start_ai_analysis(
+        state,
+        limit=int(payload.get("limit", 10)),
+        scope=str(payload.get("scope", "recent")),
+        include_baseline=bool(payload.get("include_baseline", False)),
+    )
+    return _demo_json(result, state, dirty=True, status_code=202)
+
+
+@app.get("/api/system/analysis-progress", dependencies=admin_only)
+def demo_analysis_progress(request: Request):
+    state, dirty = load_demo_state(request)
+    return _demo_json(analysis_progress_payload(state), state, dirty=dirty)
+
+
+@app.get("/api/system/analysis-audit", dependencies=admin_only)
+def demo_analysis_audit(
+    request: Request,
+    page: int = Query(1, ge=1),
+    per_page: int = Query(10, ge=1, le=100),
+    status: str = Query(""),
+    verdict: str = Query(""),
+    search: str = Query("", max_length=200),
+):
+    state, dirty = load_demo_state(request)
+    payload = analysis_audit_payload(
+        state,
+        page=page,
+        per_page=per_page,
+        status=status,
+        verdict=verdict,
+        search=search,
+    )
+    return _demo_json(payload, state, dirty=dirty)
+
+
+@app.put("/api/system/analysis-audit/{prediction_id}/feedback", dependencies=admin_only)
+def demo_analysis_feedback(prediction_id: int, request: Request, payload: dict[str, Any] = Body(...)):
+    state, _ = load_demo_state(request)
+    result = save_demo_feedback(state, prediction_id, str(payload.get("verdict") or ""))
+    return _demo_json(result, state, dirty=True)
+
+
+# ---------------------------------------------------------------------------
+# Vercel Interactive Demo: Dynamic Dashboard + Fallback Snapshots
+# ---------------------------------------------------------------------------
+
+@app.get("/api/analytics/dashboard")
+def hosted_dashboard(
+    request: Request,
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=100),
+    category: str | None = None,
+    urgency: str | None = None,
+    search: str | None = None,
+    quality: str = "all",
+    start_date: str | None = None,
+    end_date: str | None = None,
+):
+    state, dirty = load_demo_state(request)
+    data = build_dynamic_dashboard(
+        state,
+        page=page,
+        per_page=per_page,
+        category=category,
+        urgency=urgency,
+        search=search,
+        quality=quality,
+        start_date=start_date,
+        end_date=end_date,
+    )
+    with session.SessionLocal() as db:
+        flag_recurrences(db, data["table"]["items"], snapshot_catalog().get)
+        if request.state.staff_user.role != UserRole.OPERATOR:
+            data = enrich_dashboard(db, data, hosted=True)
+    return _demo_json(data, state, dirty=dirty)
+
+
 @app.get("/api/{endpoint:path}")
 def snapshot(endpoint: str, request: Request, page: int = 1):
     name = SNAPSHOTS.get(endpoint)
     if name is None:
         raise HTTPException(404, "Data tidak tersedia pada deployment ini.")
-    if endpoint == "analytics/dashboard":
-        paths = dashboard_pages()
-        if not 1 <= page <= len(paths):
-            raise HTTPException(404, "Halaman snapshot tidak tersedia.")
-        data = json.loads(paths[page - 1].read_text())
-        data["table"]["pages"] = len(paths)
-        data["table"]["total"] = snapshot_table_count()
-        for _ in snapshot_findings(data):
-            pass
-        with session.SessionLocal() as db:
-            flag_recurrences(db, data["table"]["items"], snapshot_catalog().get)
-            if request.state.staff_user.role == UserRole.OPERATOR:
-                return data
-            return enrich_dashboard(db, data, hosted=True)
     return FileResponse(ROOT / "api" / name, media_type="application/json")
 
 

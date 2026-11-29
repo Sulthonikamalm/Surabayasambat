@@ -1,8 +1,8 @@
 import { api } from "./api.js";
 import { el, loading } from "./dom.js";
-import { mountAnalysis } from "./views/analysis.js?v=20261130-09";
-import { mountMonitoring } from "./views/monitoring.js?v=20261130-09";
-import { mountAiAnalysis } from "./views/ai-analysis.js?v=20261130-09";
+import { mountAnalysis } from "./views/analysis.js?v=20261130-11";
+import { mountMonitoring } from "./views/monitoring.js?v=20261130-11";
+import { mountAiAnalysis } from "./views/ai-analysis.js?v=20261130-11";
 
 const mount = document.getElementById("app-content");
 const main = document.getElementById("main-content");

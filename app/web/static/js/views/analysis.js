@@ -455,10 +455,12 @@ export async function mountAnalysis(ctx) {
     el("div", { className: "filter-row" }, [
       el("span", { className: "filter-label", text: "Filter waktu" }),
       el("div", { className: "date-presets" }, presetButtons),
-      el("div", { className: "custom-dates" }, [startDate, endDate]),
-      applyCustom,
+      el("details", { className: "custom-period" }, [
+        el("summary", { text: "Tanggal khusus" }),
+        el("div", { className: "custom-dates" }, [startDate, endDate, applyCustom]),
+      ]),
     ]),
-    el("div", { className: "filter-row" }, [
+    el("div", { className: "filter-row analysis-fields" }, [
       el("div", { className: "field field-grow" }, [el("label", { htmlFor: "analysis-search", text: "Cari" }), searchInput]),
       el("div", { className: "field compact-field" }, [el("label", { htmlFor: "analysis-category", text: "Kategori" }), categorySelect]),
       el("div", { className: "field compact-field" }, [el("label", { htmlFor: "analysis-urgency", text: "Urgensi" }), urgencySelect]),
@@ -466,12 +468,13 @@ export async function mountAnalysis(ctx) {
     ]),
   ]);
 
+  const summaryMount = el("div", { className: "analysis-metrics" });
   const content = el("div", { id: "analysis-results", className: "section-stack" });
   root.append(pageHeading(
     "analysis",
     "Masalah Kota Surabaya",
     "Telusuri indikasi masalah dari komentar warga menurut kategori, urgensi, dan lokasi.",
-  ), filterBar, content);
+  ), summaryMount, filterBar, content);
   ctx.mount.replaceChildren(root);
 
   function updatePresetButtons() {
@@ -560,10 +563,12 @@ export async function mountAnalysis(ctx) {
     const datasetNotice = renderDatasetRangeNotice(payload);
     const activeCategory = renderActiveCategoryFilter(payload);
     const categoryOverview = renderCategoryOverview(payload);
+    const overview = renderOverview(payload);
     const mapSection = renderMapSection(payload);
     const chartsSection = renderChartsSection();
     const tableSection = renderTable(payload);
-    clear(content, summary, datasetNotice, activeCategory, categoryOverview, mapSection, chartsSection, tableSection);
+    summaryMount.replaceChildren(summary);
+    clear(content, datasetNotice, overview, activeCategory, categoryOverview, mapSection, tableSection, chartsSection);
     window.requestAnimationFrame(() => {
       initializeMap(payload);
       renderCharts(payload);
@@ -599,7 +604,7 @@ export async function mountAnalysis(ctx) {
     const emptyFilterHint = payload.summary.total === 0 && state.period !== "all"
       ? " Filter waktu yang dipilih tidak berisi data; coba Semua Data."
       : "";
-    return el("section", { className: "dataset-range-notice", role: "note" }, [
+    return el("section", { className: `dataset-range-notice${emptyFilterHint ? " dataset-empty" : ""}`, role: "note" }, [
       el("strong", { text: "Rentang data tersimpan" }),
       el("span", { text: `${start} sampai ${end}.${emptyFilterHint}` }),
     ]);
@@ -703,11 +708,18 @@ export async function mountAnalysis(ctx) {
         legend("unverified", "Perlu pemeriksaan"),
       ]),
     ]);
+    return mapSurface;
+  }
+
+  function renderOverview(payload) {
     const urgentSurface = el("aside", { className: "surface urgent-panel", ariaLabel: "Daftar masalah mendesak" }, [
       surfaceHeader("Indikasi Mendesak", "Urgensi kritis dan tinggi pada filter aktif."),
       renderUrgentList(payload.urgentItems),
     ]);
-    return el("section", { className: "map-grid" }, [mapSurface, urgentSurface]);
+    return el("section", { className: "analysis-overview", ariaLabel: "Tren dan indikasi mendesak" }, [
+      chartCard("Tren Indikasi Harian", "Jumlah indikasi per hari pada periode yang dipilih.", "daily-trend-chart", "chart-wide"),
+      urgentSurface,
+    ]);
   }
 
   function legend(tone, label) {
@@ -733,7 +745,6 @@ export async function mountAnalysis(ctx) {
 
   function renderChartsSection() {
     return el("section", { className: "section-stack", ariaLabel: "Grafik analisis" }, [
-      chartCard("Tren Indikasi Harian", "Perubahan jumlah indikasi masalah pada rentang waktu aktif.", "daily-trend-chart", "chart-wide"),
       el("div", { className: "chart-grid" }, [
         chartCard("Distribusi Kategori", "Kategori masalah yang paling banyak muncul.", "category-chart"),
         chartCard("Distribusi Urgensi", "Perbandingan tingkat urgensi masalah.", "urgency-chart"),

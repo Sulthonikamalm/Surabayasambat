@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <link rel="stylesheet" href="/static/vendor/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3">
-  <script src="/static/js/theme.js?v=20261130-02"></script>
-  <link rel="stylesheet" href="/static/staff.css?v=20261130-09">
-  <link rel="stylesheet" href="/static/styles.css?v=20261130-09">
+  <script src="/static/js/theme.js?v=20261130-11"></script>
+  <link rel="stylesheet" href="/static/staff.css?v=20261130-11">
+  <link rel="stylesheet" href="/static/styles.css?v=20261130-11">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -28,19 +28,16 @@
         </span>
         <span class="brand-copy">
           <strong>Surabaya<span>Sambat</span></strong>
-          <small>Monitoring dan analisis masalah kota</small>
         </span>
       </a>
       <nav class="view-tabs" aria-label="Tampilan utama">
         <a href="#analysis" data-view="analysis">Analisis Masalah</a>
         <a href="#monitoring" data-view="monitoring" data-admin-only>Monitoring Data</a>
         <a href="#ai-analysis" data-view="ai-analysis" data-admin-only>Analisis AI</a>
+        <a href="/penugasan" data-admin-only>Penugasan</a>
       </nav>
       <div class="header-tools">
-        <div class="staff-nav">
-          <a class="staff-session-link" href="/penugasan" data-admin-only>Semua Penugasan</a>
-          <a class="staff-session-link" href="/account">Kelola Akun</a>
-        </div>
+        <a class="staff-session-link nav-account" href="/account">Akun</a>
         <span id="header-status" class="header-status" role="status" hidden></span>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
           <span class="theme-icon" aria-hidden="true"></span>
@@ -63,6 +60,6 @@
   <script defer src="/static/vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3"></script>
   <script defer src="/static/vendor/leaflet-heat/leaflet-heat.js?v=0.2.0"></script>
   <script defer src="/static/vendor/chartjs/chart.umd.min.js?v=4.4.9"></script>
-  <script type="module" src="/static/js/app.js?v=20261130-09"></script>
+  <script type="module" src="/static/js/app.js?v=20261130-11"></script>
 </body>
 </html>

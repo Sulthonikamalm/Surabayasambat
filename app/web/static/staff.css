@@ -23,3 +23,7 @@
 .staff-session-link { color: var(--portal-white); white-space: nowrap; }
 .staff-session-link:hover { color: var(--portal-cream); }
 @media (max-width: 780px) { .staff-session-link { font-size: .8125rem; white-space: normal; } }
+
+.staff-task { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.staff-task summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; }
+.staff-task-detail { display: grid; gap: 10px; margin-block: 14px; overflow-wrap: anywhere; }

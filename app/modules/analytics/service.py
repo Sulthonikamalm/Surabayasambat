@@ -427,6 +427,7 @@ class AnalyticsService:
             "id": prediction.id,
             "prediction_id": prediction.id,
             "signal_id": signal.id,
+            "assignment_ref": "live:" + signal.signal_hash,
             "timestamp": timestamp.isoformat() if timestamp else None,
             "source_account": signal.source_account,
             "post_url": signal.post_url,

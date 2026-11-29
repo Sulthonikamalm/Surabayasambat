@@ -9,6 +9,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
+from app.assignments import enrich_dashboard
+
 from app.database.session import get_db
 from app.config import Settings, get_settings
 from app.modules.analytics.service import AnalyticsService, DashboardFilters
@@ -54,7 +56,8 @@ def dashboard(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
-    return _service(db, settings).dashboard(filters)
+    data = _service(db, settings).dashboard(filters)
+    return enrich_dashboard(db, data)
 
 
 @router.get("/api/analytics/problems/{prediction_id}")

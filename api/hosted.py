@@ -1,9 +1,10 @@
-"""Vercel runtime for staff login and the existing read-only dashboard."""
+"""Vercel runtime for staff login, snapshots, and dashboard assignments."""
 
 import json
 import logging
 import os
 from datetime import timedelta
+from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -13,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.assignments import assignment_router, enrich_dashboard, snapshot_ref
 from app.auth import install_access_boundary, token_digest, validate_origin
 from app.config import PROJECT_ROOT, get_settings
 from app.database import session
@@ -53,11 +55,30 @@ class HostedLoginLimits:
                        {"key": f"account:{token_digest(username)}"})
 
 
+@lru_cache
+def dashboard_pages():
+    directory = ROOT / "api"
+    pages = [directory / SNAPSHOTS["analytics/dashboard"]]
+    for page in range(2, 6):
+        path = directory / f"analytics_dashboard_page_{page}.json"
+        if not path.is_file():
+            break
+        pages.append(path)
+    return pages
+
+
+@lru_cache
+def snapshot_catalog():
+    return {snapshot_ref(item): item for path in dashboard_pages()
+            for item in json.loads(path.read_text())["table"]["items"] if item.get("signal_id")}
+
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.state.login_limits = HostedLoginLimits()
 install_access_boundary(app, validate_origin(settings.auth_origin))
 app.include_router(router)
 app.include_router(admin)
+app.include_router(assignment_router(lambda ref: snapshot_catalog().get(ref)))
 install_staff_pages(app, ROOT / "app/web/templates")
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
@@ -67,6 +88,7 @@ def health():
     try:
         with session.SessionLocal() as db:
             db.execute(text("SELECT 1 FROM staff_accounts LIMIT 1"))
+            db.execute(text("SELECT 1 FROM finding_assignments LIMIT 1"))
     except SQLAlchemyError as exc:
         cause = str(getattr(exc, "orig", "")).lower()
         signatures = ("tenant or user not found", "password authentication failed", "timeout",
@@ -82,8 +104,15 @@ def snapshot(endpoint: str, page: int = 1):
     name = SNAPSHOTS.get(endpoint)
     if name is None:
         raise HTTPException(404, "Data tidak tersedia pada deployment ini.")
-    if endpoint == "analytics/dashboard" and 2 <= page <= 5:
-        name = f"analytics_dashboard_page_{page}.json"
+    if endpoint == "analytics/dashboard":
+        paths = dashboard_pages()
+        if not 1 <= page <= len(paths):
+            raise HTTPException(404, "Halaman snapshot tidak tersedia.")
+        data = json.loads(paths[page - 1].read_text())
+        data["table"]["pages"] = len(paths)
+        data["table"]["total"] = len(snapshot_catalog())
+        with session.SessionLocal() as db:
+            return enrich_dashboard(db, data, hosted=True)
     return FileResponse(ROOT / "api" / name, media_type="application/json")
 
 

@@ -1,4 +1,6 @@
 import { api, submitOnce } from "./api.js";
+import { assignmentDetail, assignmentKind } from "./assignments.js";
+import { formatDate } from "./format.js";
 import { el, field } from "./dom.js";
 
 const content = document.getElementById("staff-content");
@@ -69,7 +71,7 @@ function showLogin() {
     input("password", "Kata sandi", "password", "current-password"),
   ], async json => {
     const user = await api("/api/auth/login", { method: "POST", json });
-    location.replace(user.role === "ADMIN" && !user.must_change_password ? "/" : "/account");
+    location.replace(user.must_change_password ? "/account" : "/");
   })));
 }
 
@@ -78,6 +80,9 @@ function showAccount(user) {
   content.append(el("div", { className: "staff-toolbar" }, [
     user.role === "ADMIN" && !user.must_change_password
       ? el("a", { href: "/", className: "button button-secondary", text: "Kembali ke dashboard" }) : null,
+    user.role === "FIELD_OFFICER" && !user.must_change_password
+      ? el("a", { href: location.pathname === "/tugas-saya" ? "/account" : "/tugas-saya", className: "button button-secondary",
+        text: location.pathname === "/tugas-saya" ? "Pengaturan akun" : "Tugas Saya" }) : null,
     button("Keluar", async () => {
       try {
         await api("/api/auth/logout", { method: "POST" });
@@ -88,13 +93,14 @@ function showAccount(user) {
       }
     }),
   ]));
+  if (location.pathname === "/tugas-saya") return;
   if (user.must_change_password) report("Ganti kata sandi sementara untuk melanjutkan.");
   content.append(section(user.name, form("Simpan kata sandi", [
     input("current_password", "Kata sandi saat ini", "password", "current-password"),
     input("new_password", "Kata sandi baru (minimal 12 karakter)", "password", "new-password"),
   ], async json => {
     await api("/api/auth/change-password", { method: "POST", json });
-    if (user.must_change_password) location.replace(user.role === "ADMIN" ? "/" : "/account");
+    if (user.must_change_password) location.replace("/");
     else report("Kata sandi diperbarui.");
   })));
 }
@@ -140,11 +146,40 @@ async function manageAccounts() {
   await updateList();
 }
 
+async function showTasks(user) {
+  showAccount(user);
+  title.textContent = "Tugas Saya";
+  const list = el("div");
+  const paging = el("div", { className: "staff-toolbar" });
+  content.append(section("", list, paging));
+
+  const load = async page => {
+    report("");
+    try {
+      const result = await api(`/api/assignments/mine?page=${page}`);
+      list.replaceChildren(...result.items.map(task => {
+        const heading = el("summary", { text: `${task.summary} · ${assignmentKind(task.kind)} · ${task.due_at ? formatDate(task.due_at) + " WIB" : "Tenggat belum ditentukan"}` });
+        return el("details", { className: "staff-task" }, [heading, el("div", { className: "staff-task-detail" }, assignmentDetail(task))]);
+      }));
+      if (!result.items.length) list.append(el("p", { text: "Belum ada tugas pada halaman ini." }));
+      paging.replaceChildren(
+        ...(page > 1 ? [button("Sebelumnya", () => load(page - 1))] : []),
+        ...(result.has_next ? [button("Selanjutnya", () => load(page + 1))] : []),
+      );
+    } catch (error) {
+      report(error.message, true);
+      paging.replaceChildren(button("Coba lagi", () => load(page)));
+    }
+  };
+  await load(1);
+}
+
 try {
   if (loginPage) showLogin();
   else {
     const user = await api("/api/auth/me");
-    showAccount(user);
+    if (location.pathname === "/tugas-saya") await showTasks(user);
+    else showAccount(user);
     if (user.role === "ADMIN" && !user.must_change_password) await manageAccounts();
   }
 } catch (error) {

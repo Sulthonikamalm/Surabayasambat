@@ -406,3 +406,18 @@ class StaffSession(Base):
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     account_id: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id", ondelete="CASCADE"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class FindingAssignment(Base):
+    __tablename__ = "finding_assignments"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    finding_ref: Mapped[str] = mapped_column(String(80), unique=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    assignee_id: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id"), index=True)
+    created_by: Mapped[str] = mapped_column(ForeignKey("staff_accounts.id"))
+    instructions: Mapped[str] = mapped_column(Text)
+    location_hint: Mapped[str | None] = mapped_column(String(512))
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    context_json: Mapped[str] = mapped_column(Text)

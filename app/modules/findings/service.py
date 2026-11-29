@@ -6,12 +6,14 @@ from datetime import datetime, timezone
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from app.assignments import live_ref, lock_signal
 from app.auth import CurrentUser
 from app.database.models import (
     ComplaintCase,
     DeskReview,
     FieldVerification,
     FindingEvent,
+    FindingAssignment,
     ModelPrediction,
     RawSignal,
     StaffAccount,
@@ -223,6 +225,11 @@ class FindingService:
             account = self.db.get(StaffAccount, payload.assigned_to)
             if not account or not account.active or account.role != UserRole.FIELD_OFFICER:
                 raise ValueError("Penugasan harus menunjuk akun petugas aktif")
+        signal = self.db.scalar(select(RawSignal).join(ModelPrediction, ModelPrediction.signal_id == RawSignal.id)
+                                .where(ModelPrediction.id == finding_id))
+        lock_signal(self.db, signal.id)
+        if self.db.scalar(select(FindingAssignment.id).where(FindingAssignment.finding_ref == live_ref(signal.signal_hash))):
+            raise ValueError("Temuan ini sudah ditugaskan dari dashboard")
         task = self.db.scalar(select(FieldVerification).where(FieldVerification.prediction_id == finding_id))
         values = (payload.assigned_to, payload.assigned_team, payload.assigned_unit, payload.priority, payload.instructions)
         if task:

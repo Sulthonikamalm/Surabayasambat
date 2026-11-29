@@ -60,7 +60,7 @@ def test_staff_login_and_permissions(project_root, tmp_path):
                     "current_password": budi["temporary_password"], "new_password": FIELD_PASSWORD})
                 assert response.status_code == 200, response.text
                 assert response.json()["must_change_password"] is False
-                assert (await field.get("/")).headers["location"] == "/account"
+                assert (await field.get("/")).headers["location"] == "/tugas-saya"
                 assert (await field.get("/api/admin/users", headers=forged)).status_code == 403
                 assert (await field.get("/api/cases")).status_code == 403
 
@@ -123,8 +123,9 @@ def test_auth_migration_upgrades_existing_database(project_root, tmp_path):
     engine = session.build_engine(Settings(database_url=url))
     with engine.begin() as database:
         # The bootstrap migration uses current metadata for an empty database.
+        database.execute(text("DROP TABLE finding_assignments"))
         database.execute(text("DROP TABLE staff_sessions"))
         database.execute(text("DROP TABLE staff_accounts"))
     command.upgrade(config, "head")
-    assert {"staff_accounts", "staff_sessions", "raw_signals"} <= set(inspect(engine).get_table_names())
+    assert {"staff_accounts", "staff_sessions", "raw_signals", "finding_assignments"} <= set(inspect(engine).get_table_names())
     engine.dispose()

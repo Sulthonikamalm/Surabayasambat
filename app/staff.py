@@ -234,16 +234,26 @@ def install_staff_pages(application, templates_dir: Path) -> None:
         user = request.state.staff_user
         if user is None:
             return RedirectResponse("/login")
-        if user.role != UserRole.ADMIN or user.must_change_password:
+        if user.must_change_password:
+            return RedirectResponse("/account")
+        if user.role == UserRole.FIELD_OFFICER:
+            return RedirectResponse("/tugas-saya")
+        if user.role != UserRole.ADMIN:
             return RedirectResponse("/account")
         return FileResponse(templates_dir / "index.html", headers={"Cache-Control": "no-store"})
 
     @application.get("/login", include_in_schema=False)
     @application.get("/account", include_in_schema=False)
+    @application.get("/tugas-saya", include_in_schema=False)
     def account_page(request: Request):
         user = request.state.staff_user
-        if request.url.path == "/account" and user is None:
+        if request.url.path != "/login" and user is None:
             return RedirectResponse("/login")
         if request.url.path == "/login" and user is not None:
-            return RedirectResponse("/" if user.role == UserRole.ADMIN and not user.must_change_password else "/account")
+            return RedirectResponse("/account" if user.must_change_password else "/")
+        if request.url.path == "/tugas-saya":
+            if user.must_change_password:
+                return RedirectResponse("/account")
+            if user.role != UserRole.FIELD_OFFICER:
+                return RedirectResponse("/")
         return FileResponse(templates_dir / "staff.html", headers={"Cache-Control": "no-store"})

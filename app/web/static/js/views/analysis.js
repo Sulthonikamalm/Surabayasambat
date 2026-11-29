@@ -1,4 +1,5 @@
 import { api, withQuery } from "../api.js";
+import { assignmentBadge, assignmentDetail, openAssignmentForm } from "../assignments.js";
 import {
   badge,
   clear,
@@ -751,9 +752,26 @@ export async function mountAnalysis(ctx) {
     ]);
   }
 
+  function assignmentAction(issue) {
+    if (issue.assignment_unavailable) {
+      return el("button", { type: "button", className: "button button-quiet", text: "Coba lagi", onClick: () => loadDashboard() });
+    }
+    if (issue.assignment) {
+      return el("button", { type: "button", className: "button button-quiet", text: "Lihat penugasan",
+        onClick: () => ctx.openDialog({ title: "Detail penugasan", body: assignmentDetail(issue.assignment) }) });
+    }
+    if (issue.assignment_ref) {
+      return el("button", { type: "button", className: "button button-quiet", text: "Tugaskan", onClick: async () => {
+        try { await openAssignmentForm(ctx, issue, () => loadDashboard({ quiet: true })); }
+        catch (error) { ctx.toast(error.message, true); }
+      } });
+    }
+    return null;
+  }
+
   function renderTable(payload) {
     const body = el("tbody");
-    if (!payload.items.length) body.append(tableEmpty(6, "Tidak ada masalah yang cocok dengan filter."));
+    if (!payload.items.length) body.append(tableEmpty(7, "Tidak ada masalah yang cocok dengan filter."));
     else for (const issue of payload.items) {
       body.append(el("tr", {}, [
         el("td", {}, [el("strong", { className: "table-primary", text: formatDate(issue.timestamp) }), el("span", { className: "table-secondary", text: issue.sourceAccount })]),
@@ -764,7 +782,12 @@ export async function mountAnalysis(ctx) {
         el("td", {}, [el("strong", { className: "table-primary", text: shortText(issue.summary, 170) }), el("span", { className: "table-secondary", text: shortText(issue.evidence, 120) })]),
         el("td", {}, [el("strong", { className: "table-primary", text: issue.location }), el("span", { className: "table-secondary", text: issue.region })]),
         el("td", {}, [validCoordinate(issue) ? badge("Terpetakan", "done") : badge("Belum ditemukan")]),
-        el("td", { className: "table-actions" }, [el("button", { className: "button button-quiet", type: "button", text: "Lihat detail", onClick: () => openIssue(issue) })]),
+        el("td", {}, issue.assignment ? [
+          assignmentBadge(issue.assignment),
+          el("span", { className: "table-secondary", text: issue.assignment.assignee_name || "" }),
+        ] : [badge(issue.assignment_unavailable || !issue.assignment_ref ? "Status belum tersedia" : "Belum ditugaskan")]),
+        el("td", { className: "table-actions" }, [el("button", { className: "button button-quiet", type: "button", text: "Lihat detail", onClick: () => openIssue(issue) }),
+          assignmentAction(issue)]),
       ]));
     }
     const page = payload.pagination.page;
@@ -784,10 +807,10 @@ export async function mountAnalysis(ctx) {
       onClick: () => { state.page = Math.min(totalPages, page + 1); loadDashboard(); scrollTable(); },
     });
     return el("section", { id: "all-problems", className: "surface" }, [
-      surfaceHeader("Seluruh Indikasi Masalah", "Cari, saring, dan buka bukti komentar tanpa alur penugasan tambahan."),
+      surfaceHeader("Seluruh Indikasi Masalah", "Tinjau bukti komentar dan tugaskan temuan yang perlu diperiksa."),
       el("div", { className: "table-wrap" }, [
         el("table", { className: "data-table" }, [
-          el("thead", {}, [el("tr", {}, ["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi", "Aksi"].map(label => el("th", { text: label })))]),
+          el("thead", {}, [el("tr", {}, ["Waktu & sumber", "Kategori & urgensi", "Ringkasan & bukti", "Lokasi", "Status lokasi", "Status penugasan", "Aksi"].map(label => el("th", { text: label })))]),
           body,
         ]),
       ]),

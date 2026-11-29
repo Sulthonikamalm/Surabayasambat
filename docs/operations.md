@@ -104,8 +104,13 @@ masuk pertama kali.
 Untuk pilot internal, sajikan FastAPI di origin HTTPS yang sesuai dengan
 `AUTH_ORIGIN`, dengan reverse proxy tepercaya dan database persisten. Aplikasi
 lokal memakai origin loopback. Vercel memakai origin produksi HTTPS dan database PostgreSQL terpisah untuk
-akun serta sesi. Dashboard Vercel membaca snapshot melalui API yang dilindungi.
+akun, sesi, dan penugasan. Dashboard Vercel membaca snapshot melalui API yang dilindungi.
 Penyegaran data dan pekerjaan latar tetap dijalankan melalui FastAPI internal.
+
+Superadmin dapat membuat penugasan klarifikasi atau cek lapangan dari tabel
+**Analisis Masalah**. Petugas membuka **Tugas Saya** untuk membaca instruksi,
+lokasi rujukan, sumber, dan tenggat dalam WIB. Penugasan lokal dan Vercel
+tersimpan pada database masing-masing.
 
 API staf menggunakan sesi login. Endpoint pemeriksaan hidup `/api/health`
 tetap publik dengan metadata minimum untuk launcher. Dashboard kesehatan

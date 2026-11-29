@@ -46,7 +46,7 @@ async def _ai_status_payload(request: Request, state, settings: Settings) -> dic
     if not state.ai_enabled:
         message = "AI tidak aktif — data tetap dikumpulkan tanpa analisis."
     elif not available:
-        message = "Sahabat-AI tidak tersambung — periksa Ollama."
+        message = "Sambat-AI tidak tersambung — periksa Ollama."
     else:
         message = "AI aktif — komentar baru akan dianalisis."
     return {

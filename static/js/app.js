@@ -1,7 +1,7 @@
 import { el, loading } from "./dom.js";
 import { mountAnalysis } from "./views/analysis.js";
 import { mountMonitoring } from "./views/monitoring.js";
-import { mountAiAnalysis } from "./views/ai-analysis.js";
+import { mountAiAnalysis } from "./views/ai-analysis.js?v=20261130-12";
 
 const mount = document.getElementById("app-content");
 const main = document.getElementById("main-content");

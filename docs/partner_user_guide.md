@@ -6,7 +6,7 @@ Klik dua kali `run_surabayasambat.bat`. Tunggu pemeriksaan selesai; browser akan
 
 Pesan awal yang mungkin muncul:
 
-- **Sahabat-AI siap** — Ollama dan model ditemukan.
+- **Sambat-AI siap** — Ollama dan model ditemukan.
 - **Ollama tidak tersambung** — dashboard tetap dapat dibuka dan data tetap dapat dikumpulkan, tetapi analisis primer belum tersedia.
 - **APIFY_TOKEN belum diisi** — data yang sudah ada tetap dapat dibaca, tetapi pengambilan data baru belum dapat dimulai.
 
@@ -46,7 +46,7 @@ Aktifkan **Monitoring Otomatis**, lalu tentukan interval, batas post per sumber,
 
 Hindari interval terlalu pendek karena setiap pemanggilan provider dapat memakai kuota dan menambah biaya.
 
-## Menggunakan Sahabat-AI
+## Menggunakan Sambat-AI
 
 Buka tab **Analisis AI**. Kontrol AI dan progress sengaja dipisahkan dari Monitoring Data agar pengambilan komentar tidak bercampur dengan pemeriksaan hasil model.
 
@@ -102,7 +102,7 @@ Hanya lokasi presisi berstatus `RESOLVED` dengan koordinat valid yang digambar. 
 Gunakan pagination untuk menjelajah seluruh masalah. Detail menampilkan:
 
 - komentar asli dan account sumber;
-- ringkasan Sahabat-AI;
+- ringkasan Sambat-AI;
 - kategori dan urgensi;
 - potongan komentar yang menjadi evidence;
 - lokasi yang disebutkan dan hasil geocoding;
@@ -113,7 +113,7 @@ Hasil AI adalah analisis indikatif dari komentar publik, bukan bukti bahwa keada
 ## Bila terjadi masalah
 
 - **Data belum dapat dimuat / Not Found** — pastikan hanya satu server yang aktif pada port yang dibuka, lalu refresh. Periksa `/api/health`.
-- **Sahabat-AI tidak tersambung** — jalankan Ollama dan pastikan model tersedia melalui `ollama list`.
+- **Sambat-AI tidak tersambung** — jalankan Ollama dan pastikan model tersedia melalui `ollama list`.
 - **Pengambilan data gagal** — periksa token Apify, kuota, koneksi internet, dan detail run terakhir.
 - **Marker lebih sedikit daripada masalah** — normal bila komentar tidak menyebut lokasi, kandidat di luar Surabaya, atau confidence belum cukup.
 - **Grafik/peta belum berubah** — tunggu proses selesai; UI melakukan refresh setelah scraping atau analisis selesai.

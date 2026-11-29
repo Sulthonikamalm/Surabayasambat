@@ -18,7 +18,7 @@
 |---|---|
 | Aktif dan provider siap | **AI aktif — komentar baru akan dianalisis.** |
 | Tidak aktif | **AI tidak aktif — data tetap dikumpulkan tanpa analisis.** |
-| Provider tidak tersedia | **Sahabat-AI tidak tersambung — periksa Ollama.** |
+| Provider tidak tersedia | **Sambat-AI tidak tersambung — periksa Ollama.** |
 | Batch belum berjalan | **Tekan Analisis Data Sekarang untuk memproses data lama secara eksplisit.** |
 | Batch selesai | **Analisis selesai. Grafik, peta, dan daftar masalah diperbarui.** |
 | Batch gagal | **Batch analisis selesai dengan kegagalan. Data pengambilan tetap aman.** |
@@ -67,7 +67,7 @@ Jangan memakai “lokasi terverifikasi” untuk hasil geocoder. Gunakan “lokas
 - **Sukses analisis:** “Analisis selesai. Grafik, peta, dan daftar masalah diperbarui.”
 - **Error umum:** “Data belum dapat dimuat. Coba lagi.”
 - **Apify belum siap:** “Token Apify belum dikonfigurasi. Data lama tetap dapat dibaca.”
-- **Ollama belum siap:** “Sahabat-AI tidak tersambung — periksa Ollama.”
+- **Ollama belum siap:** “Sambat-AI tidak tersambung — periksa Ollama.”
 
 Pesan harus menjelaskan apakah data tetap aman. Jangan menampilkan stack trace, token, atau raw response model pada ruang mitra.
 

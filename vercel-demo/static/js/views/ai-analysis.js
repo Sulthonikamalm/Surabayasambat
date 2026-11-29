@@ -80,7 +80,7 @@ function readableIssue(value) {
     PROVIDER_ATTEMPT_FAILED: "Model sempat gagal membaca komentar ini.",
   })[key];
   if (translated) return translated;
-  const source = String(value || "").trim();
+  const source = String(value || "").replace(/Sahabat-AI/gi, "Sambat-AI").trim();
   return /[\s.]/.test(source) ? source : humanize(source, "Hasil ini perlu diperiksa.");
 }
 
@@ -94,7 +94,7 @@ function groundingState(item, prediction) {
       : [];
 
   if (isLegacyPrediction(item, prediction)) {
-    return { key: "review", label: "Perlu dicek", explanation: "Hasil berasal dari sistem lama dan belum dinilai dengan pemeriksaan Sahabat-AI saat ini.", issues };
+    return { key: "review", label: "Perlu dicek", explanation: "Hasil berasal dari sistem lama dan belum dinilai dengan pemeriksaan Sambat-AI saat ini.", issues };
   }
   if (item?.quality_state === "AI_OUTDATED") {
     return { key: "review", label: "Versi AI lama", explanation: "Hasil ini dibuat dengan aturan AI sebelumnya. Jalankan pemeriksaan ulang agar memakai versi saat ini.", issues };
@@ -153,7 +153,7 @@ function resultColumnLabel(item, prediction) {
   if (isLegacyPrediction(item, prediction)) return "Hasil lama";
   if (item?.quality_state === "AI_OUTDATED") return "Hasil AI versi sebelumnya";
   if (prediction.fallback_used) return "Petunjuk model cadangan";
-  return "Hasil Sahabat-AI";
+  return "Hasil Sambat-AI";
 }
 
 function estimatedDuration(batch, averageLatencyMs) {
@@ -187,7 +187,7 @@ export async function mountAiAnalysis(ctx) {
     pageHeading(
       "Analisis AI",
       "Periksa Cara AI Membaca Komentar",
-      "Aktifkan Sahabat-AI, jalankan analisis, lalu bandingkan hasilnya dengan komentar asli. Hasil yang meragukan selalu ditandai agar tidak langsung dianggap benar.",
+      "Aktifkan Sambat-AI, jalankan analisis, lalu bandingkan hasilnya dengan komentar asli. Hasil yang meragukan selalu ditandai agar tidak langsung dianggap benar.",
       [el("a", { className: "button button-secondary", href: "#monitoring", text: "Kembali ke Monitoring Data" })],
     ),
     controlMount,
@@ -211,7 +211,7 @@ export async function mountAiAnalysis(ctx) {
   window.addEventListener("hashchange", stopWhenLeavingView);
 
   function renderLoading() {
-    controlMount.replaceChildren(surfaceHeader("Sahabat-AI"), el("div", { className: "loading-state" }, [el("p", { text: "Memeriksa sambungan AI…" })]));
+    controlMount.replaceChildren(surfaceHeader("Sambat-AI"), el("div", { className: "loading-state" }, [el("p", { text: "Memeriksa sambungan AI…" })]));
     progressMount.replaceChildren(surfaceHeader("Progress Analisis"), el("div", { className: "loading-state" }, [el("p", { text: "Memuat proses terakhir…" })]));
     summaryMount.replaceChildren(el("div", { className: "summary-grid ai-summary-grid" }, [0, 1, 2, 3].map(() => el("div", { className: "summary-card" }))));
     auditMount.replaceChildren(surfaceHeader("Komentar dan Hasil AI"), el("div", { className: "loading-state" }, [el("p", { text: "Memuat komentar…" })]));
@@ -339,11 +339,11 @@ export async function mountAiAnalysis(ctx) {
     });
 
     const availability = ai.available
-      ? el("span", { className: "ai-availability ready", text: "Sahabat-AI tersambung" })
-      : el("span", { className: "ai-availability unavailable", text: "Sahabat-AI belum tersambung" });
+      ? el("span", { className: "ai-availability ready", text: "Sambat-AI tersambung" })
+      : el("span", { className: "ai-availability unavailable", text: "Sambat-AI belum tersambung" });
 
     controlMount.replaceChildren(
-      surfaceHeader("Sahabat-AI", "Satu sakelar untuk menentukan apakah komentar baru boleh dianalisis."),
+      surfaceHeader("Sambat-AI", "Satu sakelar untuk menentukan apakah komentar baru boleh dianalisis."),
       el("div", { className: "ai-control-layout" }, [
         el("div", { className: "ai-switch-panel" }, [
           el("div", { className: "ai-control" }, [
@@ -357,7 +357,7 @@ export async function mountAiAnalysis(ctx) {
           ]),
           availability,
           el("p", { className: "ai-provider-note", text: ai.available
-            ? `Mesin utama: ${ai.provider || "Ollama"} · ${ai.model_id || "Sahabat-AI"}`
+            ? `Mesin utama: ${ai.provider || "Ollama"} · ${ai.model_id || "Sambat-AI"}`
             : "Buka Ollama terlebih dahulu. Pengambilan data tetap dapat digunakan." }),
         ]),
         el("div", { className: "ai-run-panel" }, [
@@ -380,11 +380,11 @@ export async function mountAiAnalysis(ctx) {
           state.scope === "all" && waitingArchive > 0
             ? el("div", { className: "notice ai-scope-notice", text: `Pilihan ini juga mengambil komentar arsip. Hanya ${formatNumber(batch)} komentar diproses per putaran agar komputer tetap lancar.` })
             : state.scope === "legacy" && waiting > 0
-              ? el("div", { className: "notice ai-scope-notice", text: "Hasil lama tidak langsung dipercaya. Hasil tersebut hanya diganti bila Sahabat-AI baru lolos pemeriksaan bukti." })
+              ? el("div", { className: "notice ai-scope-notice", text: "Hasil lama tidak langsung dipercaya. Hasil tersebut hanya diganti bila Sambat-AI baru lolos pemeriksaan bukti." })
               : state.scope === "outdated" && waiting > 0
                 ? el("div", { className: "notice ai-scope-notice", text: "Hasil ini dibuat dengan prompt lama. Pemeriksaan ulang memakai aturan negasi, dialek, dan anti-halusinasi terbaru." })
               : state.scope === "fallback" && waiting > 0
-                ? el("div", { className: "notice ai-scope-notice", text: "Model cadangan hanyalah petunjuk. Jalankan ulang saat Sahabat-AI tersambung untuk memperoleh hasil yang dapat diperiksa." })
+                ? el("div", { className: "notice ai-scope-notice", text: "Model cadangan hanyalah petunjuk. Jalankan ulang saat Sambat-AI tersambung untuk memperoleh hasil yang dapat diperiksa." })
                 : null,
         ]),
       ]),
@@ -441,7 +441,7 @@ export async function mountAiAnalysis(ctx) {
       || (count(progress.requested_count) ? Math.round(count(progress.processed_count) / count(progress.requested_count) * 100) : 0)));
     const active = isActive(progress.status);
     const message = progress.error_message || (active
-      ? "Sahabat-AI sedang membaca komentar satu per satu. Kegagalan satu komentar tidak menghentikan yang lain."
+      ? "Sambat-AI sedang membaca komentar satu per satu. Kegagalan satu komentar tidak menghentikan yang lain."
       : progress.finished_at
         ? `Proses terakhir selesai ${formatDate(progress.finished_at)}.`
         : "Belum ada proses analisis yang berjalan.");
@@ -624,7 +624,7 @@ export async function mountAiAnalysis(ctx) {
       : code === "REVIEW_REQUIRED"
         ? "Model cadangan memberi petunjuk awal. Bandingkan lagi dengan komentar asli sebelum menganggapnya benar."
       : ["PENDING", "QUEUED", "RUNNING"].includes(code)
-        ? "Komentar sedang menunggu atau dibaca oleh Sahabat-AI."
+        ? "Komentar sedang menunggu atau dibaca oleh Sambat-AI."
         : "Komentar ini belum dianalisis. Aktifkan AI lalu tekan tombol analisis di bagian atas.";
     return el("div", { className: `audit-pending audit-pending-${code.toLowerCase()}` }, [el("p", { text })]);
   }
@@ -676,10 +676,10 @@ export async function mountAiAnalysis(ctx) {
     return el("details", { className: "provider-details" }, [
       el("summary", { text: legacy ? "Hasil dari sistem lama" : fallback ? "Model cadangan digunakan" : "Model utama digunakan" }),
       el("p", { text: legacy
-        ? "Hasil ini berasal dari data dashboard lama. Gunakan sebagai referensi; ini bukan keluaran Sahabat-AI saat ini."
+        ? "Hasil ini berasal dari data dashboard lama. Gunakan sebagai referensi; ini bukan keluaran Sambat-AI saat ini."
         : fallback
           ? "Model utama sempat tidak siap, sehingga sistem memakai model cadangan. Hasil ini otomatis ditandai untuk dicek."
-          : `Hasil dibuat oleh ${prediction.model_provider || "Ollama"} menggunakan ${prediction.model_id || "Sahabat-AI"}.` }),
+          : `Hasil dibuat oleh ${prediction.model_provider || "Ollama"} menggunakan ${prediction.model_id || "Sambat-AI"}.` }),
       failedAttempt
         ? el("p", { text: `Catatan percobaan: ${attemptFailureLabel(failedAttempt.error_type)} Hasil mentah tidak dipromosikan sebagai kesimpulan.` })
         : null,
@@ -789,8 +789,8 @@ export async function mountAiAnalysis(ctx) {
   }
 
   function updateHeader() {
-    if (isActive(state.progress?.status)) ctx.setHeaderStatus("Sahabat-AI sedang membaca komentar");
-    else if (!state.ai?.available) ctx.setHeaderStatus("Sahabat-AI belum tersambung");
+    if (isActive(state.progress?.status)) ctx.setHeaderStatus("Sambat-AI sedang membaca komentar");
+    else if (!state.ai?.available) ctx.setHeaderStatus("Sambat-AI belum tersambung");
     else ctx.setHeaderStatus(`AI ${state.ai?.ai_enabled ? "aktif" : "tidak aktif"} · ${formatNumber(auditCounts(state.audit).analyzed)} komentar dianalisis`);
   }
 

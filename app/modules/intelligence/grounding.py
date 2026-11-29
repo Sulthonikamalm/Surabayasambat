@@ -437,7 +437,7 @@ def assess_fields(
         score = 70 if schema_valid else 50
         if fallback_used:
             score -= 20
-            issues.append("Hasil berasal dari fallback aturan, bukan Sahabat-AI utama.")
+            issues.append("Hasil berasal dari fallback aturan, bukan Sambat-AI utama.")
         if (provider or "").startswith("legacy"):
             score -= 15
             issues.append("Hasil lama belum memakai pemeriksaan bukti terbaru.")
@@ -496,7 +496,7 @@ def assess_fields(
         issues.append("Hasil belum memakai schema analisis terbaru.")
     if fallback_used:
         score -= 20
-        issues.append("Hasil berasal dari fallback aturan, bukan Sahabat-AI utama.")
+        issues.append("Hasil berasal dari fallback aturan, bukan Sambat-AI utama.")
     if (provider or "").startswith("legacy"):
         score -= 10
         issues.append("Hasil lama belum memakai pemeriksaan bukti terbaru.")

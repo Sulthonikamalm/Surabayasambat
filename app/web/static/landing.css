@@ -1739,6 +1739,12 @@ html.lp-anim-ready [data-reveal].is-visible {
   }
 }
 
+/* ── Anchor Scroll Offset (prevents floating header from overlapping section titles) */
+.lp-hero[id],
+.lp-band[id] {
+  scroll-margin-top: 90px;
+}
+
 /* ── Responsive Breakpoints ───────────────────────────────────────────── */
 @media (max-width: 1040px) {
   .lp-nav-links {
@@ -1769,84 +1775,585 @@ html.lp-anim-ready [data-reveal].is-visible {
 }
 
 @media (max-width: 760px) {
+  .lp-hero[id],
+  .lp-band[id] {
+    scroll-margin-top: 76px;
+  }
+
   .lp-body {
-    padding-bottom: 68px;
+    padding-bottom: 84px;
   }
 
+  /* Hide decorative side batik strips and hero watermark on mobile for clean, airy canvas */
   body.lp-body::before,
-  body.lp-body::after {
-    width: 54px;
-    opacity: 0.14;
+  body.lp-body::after,
+  .lp-hero-bg-mark {
+    display: none;
   }
 
+  .lp-container {
+    width: calc(100% - 32px);
+  }
+
+  /* Sleek Floating Mobile Header */
   .lp-header {
     top: 10px;
-    padding-inline: 12px;
+    padding-inline: 14px;
   }
 
   .lp-nav-pill {
-    min-height: 54px;
-    padding: 6px 10px 6px 12px;
+    min-height: 52px;
+    padding: 5px 8px 5px 12px;
     grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .lp-brand {
+    gap: 8px;
+  }
+
+  .lp-brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .lp-brand-word {
+    font-size: 0.98rem;
   }
 
   .lp-nav-actions .access-label {
     display: none;
   }
 
-  .lp-cta-pill {
-    min-height: 36px;
-    padding: 6px 14px;
-    font-size: 0.78rem;
+  .lp-nav-actions .access-trigger {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
   }
 
+  /* Section 1: Airy Mobile Hero */
   .lp-hero {
-    padding: 96px 0 38px;
+    padding: 84px 0 36px;
+  }
+
+  .lp-hero-grid {
+    gap: 28px;
+  }
+
+  .lp-eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lp-hero-title {
+    font-size: clamp(1.92rem, 7.6vw, 2.4rem);
+    line-height: 1.12;
+  }
+
+  .lp-hero-lead {
+    margin-top: 14px;
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .lp-search-wrap {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .lp-search-pill {
+    height: 48px;
+    padding: 0 15px;
+    gap: 10px;
+  }
+
+  .lp-search-input {
+    font-size: 0.88rem;
+  }
+
+  .lp-hero-actions {
+    margin-top: 16px;
+  }
+
+  .lp-hero-actions .lp-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+
+  /* Clean Symmetrical 2x2 Photo Collage + Static Full-Width Badge Below */
+  .lp-collage {
+    gap: 10px;
+  }
+
+  .lp-collage-col {
+    gap: 10px;
   }
 
   .lp-collage-col--b {
-    margin-top: 14px;
+    margin-top: 0;
+  }
+
+  .lp-photo-card {
+    border-radius: 16px;
+    border-width: 2px;
+    box-shadow: 0 10px 22px rgba(0, 48, 44, 0.12);
+  }
+
+  .lp-photo-card--tall,
+  .lp-photo-card--short {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lp-photo-card figcaption {
+    padding: 18px 10px 8px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .lp-collage-badge {
+    position: static;
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    animation: none;
+    box-shadow: 0 10px 24px rgba(0, 46, 42, 0.16);
+  }
+
+  .lp-collage-badge strong {
+    font-size: 0.82rem;
+  }
+
+  .lp-collage-badge small {
+    font-size: 0.72rem;
+  }
+
+  /* Shared Section Rhythm on Mobile */
+  .lp-band {
+    padding: 28px 0;
+  }
+
+  .lp-band--gallery {
+    padding-bottom: 44px;
+  }
+
+  .lp-kicker {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+
+  .lp-section-head {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .lp-section-head--on-green {
+    margin-bottom: 18px;
+  }
+
+  .lp-section-title {
+    gap: 9px;
+    font-size: 1.04rem;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .lp-star {
+    width: 17px;
+    height: 17px;
+    flex-basis: 17px;
+  }
+
+  .lp-link-pill {
+    padding: 8px 15px;
+    font-size: 0.78rem;
+  }
+
+  /* Section 2: Sculptural Deep-Green Tentang Card (Balanced & Scannable) */
+  .lp-green-card {
+    border-radius: 22px;
+    padding: 22px 18px;
+  }
+
+  .lp-about-top {
+    gap: 20px;
   }
 
   .lp-about-editorial {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Hide redundant side ribbon on mobile — kicker already introduces the section cleanly */
+  .lp-vertical-ribbon {
+    display: none;
+  }
+
+  .lp-about-text h2 {
+    font-size: 1.44rem;
+    line-height: 1.24;
+    margin-bottom: 10px;
+  }
+
+  .lp-about-text p {
+    font-size: 0.89rem;
+    line-height: 1.62;
+  }
+
+  .lp-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .lp-pipe-step {
+    flex-direction: row;
+    align-items: center;
+    padding: 11px 13px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .lp-pipe-num {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .lp-pipe-step strong {
+    font-size: 0.84rem;
+  }
+
+  .lp-pipe-step small {
+    font-size: 0.73rem;
+  }
+
+  .lp-about-feature-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+
+  .lp-about-feature-photo figcaption {
+    padding: 22px 14px 12px;
+  }
+
+  .lp-about-feature-photo figcaption strong {
+    font-size: 0.88rem;
+  }
+
+  /* Clean 2x2 Stats Grid on Mobile (instead of 4 tall stacked boxes) */
+  .lp-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+
+  .lp-stat-box {
+    padding: 13px 13px;
+    border-radius: 14px;
+  }
+
+  .lp-stat-label {
+    font-size: 0.69rem;
+  }
+
+  .lp-stat-num {
+    margin: 4px 0 3px;
+    font-size: 1.42rem;
+  }
+
+  .lp-stat-box small {
+    font-size: 0.71rem;
+    line-height: 1.32;
+  }
+
+  /* Section 3: Interactive 5-Wilayah Map Studio (Single-Row Scrollable Pills) */
+  .lp-map-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px;
+    padding-bottom: 2px;
+  }
+
+  .lp-map-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-zone-btn {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .lp-map-studio {
     gap: 14px;
   }
 
-  .lp-vertical-ribbon {
-    writing-mode: horizontal-tb;
+  .lp-map-canvas {
+    padding: 14px 14px 12px;
+    border-radius: 20px;
+    gap: 8px;
+  }
+
+  .lp-map-hint {
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .lp-map-panel {
+    padding: 18px 16px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .lp-map-panel-pill {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+
+  .lp-map-metric {
+    padding: 11px 13px;
+    border-radius: 12px;
+  }
+
+  .lp-map-metric strong {
+    font-size: 1.04rem;
+  }
+
+  .lp-map-metric-list {
+    font-size: 0.78rem;
+  }
+
+  .lp-map-panel-cta {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Section 4: Feature Explorer (Compact Horizontal Swipe Tabs + Photo Stage Together in View) */
+  .lp-feature-grid {
+    gap: 14px;
+  }
+
+  .lp-feature-list {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 9px;
+    padding-bottom: 2px;
+  }
+
+  .lp-feature-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-feature-item {
+    flex: 0 0 218px;
+    scroll-snap-align: start;
+    padding: 11px 12px;
+    border-radius: 14px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .lp-feature-item:hover {
     transform: none;
-    justify-content: flex-start;
-    padding: 8px 14px;
   }
 
-  .lp-pipeline,
-  .lp-stats-row {
-    grid-template-columns: minmax(0, 1fr);
+  .lp-feature-item-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 0.76rem;
   }
 
+  .lp-feature-item small {
+    font-size: 0.67rem;
+  }
+
+  .lp-feature-item strong {
+    font-size: 0.79rem;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lp-feature-stage {
+    min-height: 310px;
+    border-radius: 20px;
+  }
+
+  .lp-feature-overlay {
+    padding: 16px;
+  }
+
+  .lp-circle-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .lp-feature-tag {
+    font-size: 0.68rem;
+    padding: 3px 10px;
+  }
+
+  .lp-feature-copy h3 {
+    margin: 8px 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .lp-feature-copy p {
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  /* Section 5: Compact 3-Column Medallion Grid (4 clean rows instead of 6 tall rows) */
   .lp-medallion-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .lp-medallion {
+    padding: 12px 6px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .lp-medallion-circle {
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 6px 14px rgba(0, 22, 20, 0.24);
+  }
+
+  .lp-medallion-circle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .lp-medallion strong {
+    font-size: 0.72rem;
+    line-height: 1.24;
+  }
+
+  .lp-cat-detail {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 15px;
     gap: 12px;
   }
 
+  .lp-cat-detail h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+
+  .lp-cat-detail p {
+    font-size: 0.83rem;
+    line-height: 1.52;
+  }
+
+  .lp-detail-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+
+  /* Section 6: Clean Role Cards */
+  .lp-roles-grid {
+    gap: 14px;
+  }
+
+  .lp-role-card {
+    border-radius: 18px;
+  }
+
+  .lp-role-banner {
+    min-height: 118px;
+    padding: 14px 16px;
+  }
+
+  .lp-role-banner h3 {
+    font-size: 1.12rem;
+  }
+
+  .lp-role-body {
+    padding: 15px 16px 18px;
+    gap: 11px;
+  }
+
+  .lp-role-body p {
+    font-size: 0.85rem;
+    line-height: 1.56;
+  }
+
+  /* Section 7: Editorial 2-Column Gallery Mosaic on Mobile */
   .lp-gallery-mosaic {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lp-gal-item {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
   }
 
   .lp-gal-item--wide {
-    grid-column: span 1;
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
   }
 
+  .lp-gal-item figcaption {
+    padding: 18px 12px 10px;
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  /* Footer on Mobile */
+  .lp-footer {
+    padding: 36px 0 40px;
+  }
+
+  .lp-footer-grid {
+    gap: 24px;
+  }
+
+  .lp-footer-btn {
+    width: 100%;
+  }
+
+  /* Mobile Bottom Navigation Dock */
   .lp-mobile-dock {
     position: fixed;
     inset: auto 0 0 0;
     z-index: 60;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    background: var(--lp-green);
+    background: rgba(0, 82, 76, 0.96);
+    backdrop-filter: blur(14px);
     border-top: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 20px rgba(0, 32, 30, 0.18);
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom, 0px));
   }
 
   .lp-mobile-dock a {
@@ -1856,7 +2363,7 @@ html.lp-anim-ready [data-reveal].is-visible {
     gap: 3px;
     padding: 4px 2px;
     color: rgba(255, 255, 255, 0.9);
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;

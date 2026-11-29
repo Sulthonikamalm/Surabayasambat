@@ -116,9 +116,13 @@ def snapshot_findings(data):
 
 
 @lru_cache
+def _base_snapshot_catalog():
+    return {item["assignment_ref"]: item for path in dashboard_pages()
+            for item in snapshot_findings(json.loads(path.read_text()))}
+
+
 def snapshot_catalog():
-    catalog = {item["assignment_ref"]: item for path in dashboard_pages()
-               for item in snapshot_findings(json.loads(path.read_text()))}
+    catalog = dict(_base_snapshot_catalog())
     catalog.update(prebuilt_demo_catalog())
     return catalog
 

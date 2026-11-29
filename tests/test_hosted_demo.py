@@ -36,7 +36,7 @@ def test_hosted_demo_10_batches_ai_and_seeded_assignments(project_root, tmp_path
         monkeypatch.setattr(hosted_demo, "_SEED_CHECKED", False)
 
         # Control virtual clock so 10 full runs + AI runs execute deterministically and fast.
-        clock = [1732900000.0]
+        clock = [hosted_demo.time.time()]
         monkeypatch.setattr(hosted_demo.time, "time", lambda: clock[0])
 
         with session.SessionLocal() as db:
@@ -157,13 +157,32 @@ def test_hosted_demo_10_batches_ai_and_seeded_assignments(project_root, tmp_path
             )
             assert fb_resp.status_code == 200, fb_resp.text
 
-            # Verify Dashboard now reflects the newly analyzed Suroboyoan complaints + filters + assignment!
+            # Verify Dashboard now reflects the newly analyzed Suroboyoan complaints in metrics, map_points, charts, & filters!
             after_dash = (await admin.get("/api/analytics/dashboard")).json()
             assert after_dash["metrics"]["total_problems"] > base_problems
+            added_problems = after_dash["metrics"]["total_problems"] - base_problems
+            assert len(after_dash["map_points"]) == len(before_dash["map_points"]) + added_problems
             newest_problem = after_dash["table"]["items"][0]
             assert newest_problem["is_baseline"] is False
             assert newest_problem["location"]["status"] == "RESOLVED"
+            assert newest_problem["location"]["latitude"] is not None
             assert newest_problem["assignment_ref"].startswith("snapshot:")
+            assert any(p["signal_id"] == newest_problem["signal_id"] for p in after_dash["map_points"])
+
+            # Verify 7-day date filter shows today's newly analyzed Suroboyoan complaints on map + table + timeline!
+            today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            week_start = (datetime.now(timezone.utc) - timedelta(days=6)).strftime("%Y-%m-%d")
+            recent_dash = (await admin.get(f"/api/analytics/dashboard?start_date={week_start}&end_date={today_str}")).json()
+            assert recent_dash["metrics"]["total_problems"] == added_problems
+            assert len(recent_dash["map_points"]) == added_problems
+            assert len(recent_dash["timeline"]) >= 1
+
+            # Verify category filter preserves located points on map + cross-category strip counts!
+            cat_key = newest_problem["category"]
+            cat_dash = (await admin.get(f"/api/analytics/dashboard?category={cat_key}")).json()
+            assert all(item["category"] == cat_key for item in cat_dash["table"]["items"])
+            assert any(p["signal_id"] == newest_problem["signal_id"] for p in cat_dash["map_points"])
+            assert sum(1 for row in cat_dash["category_distribution"] if row["count"] > 0) > 1
 
             # Assign a newly analyzed synthetic complaint directly into the database!
             officers = (await admin.get("/api/admin/users")).json()

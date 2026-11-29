@@ -487,8 +487,14 @@ POST_CAPTIONS: tuple[tuple[str, str], ...] = (
     ),
 )
 
-# Reference anchor timestamp so deterministic IDs/hashes stay stable across serverless instances.
-_EPOCH_ANCHOR = datetime(2026, 7, 18, 12, 0, 0, tzinfo=timezone.utc)
+def _anchor_for_day(day_iso: str) -> datetime:
+    """Deterministic daytime UTC anchor for a given YYYY-MM-DD so refs stay stable all day."""
+    year, month, day = (int(part) for part in day_iso.split("-"))
+    return datetime(year, month, day, 2, 0, 0, tzinfo=timezone.utc)
+
+
+def today_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def _shortcode(batch_index: int, post_offset: int) -> str:
@@ -498,9 +504,9 @@ def _shortcode(batch_index: int, post_offset: int) -> str:
     return "Db" + "".join(chars[:9])
 
 
-def build_batch_posts(batch_index: int, discovered_at: datetime | None = None) -> list[dict[str, Any]]:
+def build_batch_posts(batch_index: int, discovered_at: datetime | None = None, day_iso: str | None = None) -> list[dict[str, Any]]:
     """Build 5 realistic discovered Instagram posts for a given batch."""
-    stamp = discovered_at or (_EPOCH_ANCHOR + timedelta(hours=batch_index * 3))
+    stamp = discovered_at or (_anchor_for_day(day_iso or today_iso()) + timedelta(minutes=batch_index * 18))
     posts: list[dict[str, Any]] = []
     for idx, (source_key, base_caption) in enumerate(POST_CAPTIONS):
         spot = SURABAYA_SPOTS[(batch_index * 7 + idx * 3) % len(SURABAYA_SPOTS)]
@@ -533,6 +539,7 @@ def _build_entry(
     batch_index: int,
     pos_in_batch: int,
     batch_posts: list[dict[str, Any]],
+    day_iso: str,
     scraped_at: datetime | None = None,
 ) -> dict[str, Any]:
     """Deterministically build one authentic Suroboyoan comment + AI analysis ground truth."""
@@ -545,8 +552,8 @@ def _build_entry(
     # Deterministic ~83% complaints (29 of 35 per batch) and ~17% non-complaints (6 of 35).
     is_complaint = (pos_in_batch % 6) != 5
 
-    # Anchor timestamp used for stable snapshot_ref; live display can override display time if needed.
-    anchor_comment_time = _EPOCH_ANCHOR + timedelta(minutes=global_index * 4 + 15)
+    # Daytime timestamp anchored to current day so live dashboard, map popups, and 7d/30d filters feel real.
+    anchor_comment_time = _anchor_for_day(day_iso) + timedelta(minutes=(global_index * 2 + 5) % 480)
     display_scraped = scraped_at or anchor_comment_time
     display_comment = display_scraped - timedelta(minutes=4 + (pos_in_batch % 23))
 
@@ -572,9 +579,9 @@ def _build_entry(
         summary = summary_tpl.format(**values)
         category_label = CATEGORIES[category]
         urgency_label = URGENCY_LABELS[urgency]
-        # Slight jitter (< 20m) so multiple reports on the same road do not overlap identically on the map.
-        jitter_lat = (((global_index % 7) - 3) * 0.00012)
-        jitter_lng = ((((global_index // 7) % 7) - 3) * 0.00012)
+        # Slight jitter (< 25m) so multiple reports on the same road do not overlap identically on the map.
+        jitter_lat = (((global_index % 7) - 3) * 0.00014)
+        jitter_lng = ((((global_index // 7) % 7) - 3) * 0.00014)
         location = {
             "status": "RESOLVED",
             "raw_text": location_mention_text,
@@ -646,7 +653,7 @@ def _build_entry(
 
     signal_hash = sha256(f"demo-signal:{signal_id}:{raw_text}".encode()).hexdigest()
 
-    # Keep stable timestamp for snapshot_ref so assignment links always resolve across refreshes.
+    # Keep deterministic daily timestamp for snapshot_ref so assignment links resolve cleanly across instances.
     stable_ts = anchor_comment_time.isoformat()
     dashboard_item: dict[str, Any] | None = None
     if is_complaint:
@@ -718,36 +725,48 @@ def batch_range(batch_index: int) -> tuple[int, int]:
     return (INITIAL_PENDING_COUNT + (batch_index - 1) * BATCH_SIZE, BATCH_SIZE)
 
 
-@lru_cache(maxsize=32)
-def get_batch_entries(batch_index: int) -> tuple[dict[str, Any], ...]:
-    """Return immutable deterministic entries for a given batch index (0, 1, 2, ...)."""
+@lru_cache(maxsize=64)
+def get_batch_entries(batch_index: int, day_iso: str | None = None) -> tuple[dict[str, Any], ...]:
+    """Return immutable deterministic entries for a given batch index (0, 1, 2, ...) and UTC date."""
+    resolved_day = day_iso or today_iso()
     start, count = batch_range(batch_index)
-    posts = build_batch_posts(batch_index)
+    posts = build_batch_posts(batch_index, day_iso=resolved_day)
     return tuple(
         _build_entry(
             global_index=start + offset,
             batch_index=batch_index,
             pos_in_batch=offset,
             batch_posts=posts,
+            day_iso=resolved_day,
         )
         for offset in range(count)
     )
 
 
-def get_entries_up_to_batch(max_batch: int) -> list[dict[str, Any]]:
+def get_entries_up_to_batch(max_batch: int, day_iso: str | None = None) -> list[dict[str, Any]]:
     """Return all synthetic entries from batch 0 through max_batch (inclusive), oldest-to-newest."""
+    resolved_day = day_iso or today_iso()
     entries: list[dict[str, Any]] = []
     for batch_idx in range(0, max_batch + 1):
-        entries.extend(get_batch_entries(batch_idx))
+        entries.extend(get_batch_entries(batch_idx, day_iso=resolved_day))
     return entries
 
 
-@lru_cache(maxsize=1)
-def prebuilt_demo_catalog() -> dict[str, dict[str, Any]]:
-    """Prebuilt snapshot_ref -> dashboard_item lookup for batches 0..MAX_CURATED_BATCHES."""
+@lru_cache(maxsize=4)
+def _day_catalog(day_iso: str) -> dict[str, dict[str, Any]]:
     catalog: dict[str, dict[str, Any]] = {}
-    for entry in get_entries_up_to_batch(MAX_CURATED_BATCHES):
+    for entry in get_entries_up_to_batch(MAX_CURATED_BATCHES, day_iso=day_iso):
         item = entry["dashboard_item"]
         if item is not None:
             catalog[item["assignment_ref"]] = item
     return catalog
+
+
+def prebuilt_demo_catalog() -> dict[str, dict[str, Any]]:
+    """Lookup table of snapshot_ref -> dashboard_item for today and yesterday (handles UTC midnight safely)."""
+    now = datetime.now(timezone.utc)
+    yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    today = now.strftime("%Y-%m-%d")
+    merged = dict(_day_catalog(yesterday))
+    merged.update(_day_catalog(today))
+    return merged

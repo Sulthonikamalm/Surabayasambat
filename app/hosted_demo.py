@@ -336,30 +336,36 @@ def _base_audit_items() -> list[dict[str, Any]]:
 
 @lru_cache(maxsize=1)
 def _base_dashboard_bundle() -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    """Load base analytics_dashboard.json + all table items across pages 1..5."""
+    """Load base analytics_dashboard.json + all table, map, and urgent items across pages 1..5."""
     directory = ROOT / "api"
     first = json.loads((directory / "analytics_dashboard.json").read_text())
     metadata = json.loads((directory / "analytics_match_metadata.json").read_text())
     items: list[dict[str, Any]] = []
     seen: set[str] = set()
+
+    def _add(item: dict[str, Any]) -> None:
+        if not item.get("signal_id"):
+            return
+        ref = snapshot_ref(item)
+        if ref in seen:
+            return
+        seen.add(ref)
+        item["assignment_ref"] = ref
+        stored = metadata.get(ref, {})
+        item.setdefault("comment_created_at", stored.get("comment_created_at"))
+        if isinstance(item.get("location"), dict):
+            item["location"].setdefault("match_type", stored.get("match_type"))
+        items.append(item)
+
     for page in range(1, 6):
         path = directory / ("analytics_dashboard.json" if page == 1 else f"analytics_dashboard_page_{page}.json")
         if not path.is_file():
             break
         data = json.loads(path.read_text())
         for item in data["table"]["items"]:
-            if not item.get("signal_id"):
-                continue
-            ref = snapshot_ref(item)
-            if ref in seen:
-                continue
-            seen.add(ref)
-            item["assignment_ref"] = ref
-            stored = metadata.get(ref, {})
-            item.setdefault("comment_created_at", stored.get("comment_created_at"))
-            if isinstance(item.get("location"), dict):
-                item["location"].setdefault("match_type", stored.get("match_type"))
-            items.append(item)
+            _add(item)
+    for item in [*first.get("urgent_items", []), *first.get("map_points", [])]:
+        _add(item)
     return first, items, metadata
 
 
@@ -1260,12 +1266,18 @@ def build_dynamic_dashboard(
         m["strongly_grounded_ai_problems"] = int(m["strongly_grounded_ai_problems"]) + extra_total
         m["current_ai_problems"] = int(m["current_ai_problems"]) + extra_total
         m["located"] = int(m["located"]) + extra_total
-        syn_loc_names = {
-            (i.get("location") or {}).get("raw_text")
-            for i in analyzed_synthetic_complaints
-            if (i.get("location") or {}).get("raw_text")
+        # Prepend urgent synthetic items and map points first so unique_locations reflects exact map points
+        new_urgent = [i for i in analyzed_synthetic_complaints if i["urgency"] in {"critical", "high"}]
+        result["urgent_items"] = [*new_urgent[:12], *result["urgent_items"]][:12]
+        result["map_points"] = [*analyzed_synthetic_complaints, *result["map_points"]]
+        all_map_loc_names = {
+            (i.get("location") or {}).get("normalized_text")
+            or (i.get("location") or {}).get("raw_text")
+            or (i.get("location") or {}).get("display_name")
+            for i in result["map_points"]
+            if isinstance(i.get("location"), dict) and i["location"].get("latitude") is not None
         }
-        m["unique_locations"] = int(m["unique_locations"]) + len(syn_loc_names)
+        m["unique_locations"] = max(int(m["unique_locations"]), len(all_map_loc_names))
         m["unique_posts"] = int(m["unique_posts"]) + len({i.get("post_url") for i in analyzed_synthetic_complaints})
         m["location_coverage_percent"] = round(m["located"] / max(1, m["total_problems"]) * 100, 1)
 
@@ -1296,11 +1308,6 @@ def build_dynamic_dashboard(
                 region_counts[loc_name] += 1
         result["regions"] = [{"name": name, "count": cnt} for name, cnt in region_counts.most_common(10)]
 
-        # Prepend urgent synthetic items and map points
-        new_urgent = [i for i in analyzed_synthetic_complaints if i["urgency"] in {"critical", "high"}]
-        result["urgent_items"] = [*new_urgent[:12], *result["urgent_items"]][:12]
-        result["map_points"] = [*analyzed_synthetic_complaints, *result["map_points"]]
-
         # Update timeline & activity charts if demo runs occurred
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         if analyzed_synthetic_complaints:
@@ -1328,7 +1335,10 @@ def build_dynamic_dashboard(
                 "api_calls": demo_calls,
             })
     else:
-        # Recompute metrics from filtered_items so filters behave accurately
+        # Recompute metrics, map, and charts accurately from filtered_items
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if analyzed_synthetic_complaints:
+            result["dataset_range"]["end_date"] = today_str
         crit = sum(1 for i in filtered_items if i.get("urgency") == "critical")
         high = sum(1 for i in filtered_items if i.get("urgency") == "high")
         med = sum(1 for i in filtered_items if i.get("urgency") == "medium")
@@ -1340,7 +1350,7 @@ def build_dynamic_dashboard(
         cur_ai = sum(1 for i in filtered_items if _quality_bucket(i) == "current")
         leg = sum(1 for i in filtered_items if _quality_bucket(i) == "legacy")
         fb = sum(1 for i in filtered_items if _quality_bucket(i) == "fallback")
-        uniq_loc = len({(i["location"].get("raw_text") or i["location"].get("display_name")) for i in located_items})
+        uniq_loc = len({(i["location"].get("normalized_text") or i["location"].get("raw_text") or i["location"].get("display_name")) for i in located_items})
         result["metrics"] = {
             "total_problems": len(filtered_items),
             "urgent": crit + high,
@@ -1361,16 +1371,43 @@ def build_dynamic_dashboard(
             "unique_posts": len({i.get("post_url") for i in filtered_items if i.get("post_url")}),
             "location_coverage_percent": round(len(located_items) / max(1, len(filtered_items)) * 100, 1),
         }
-        cat_counts = Counter(i.get("category") for i in filtered_items)
+        # Keep category strip comparing all categories under the same non-category filters
+        if category:
+            def matches_without_category(item: dict[str, Any]) -> bool:
+                if urgency and str(item.get("urgency") or "").lower() != urgency.lower():
+                    return False
+                if quality and quality != "all" and _quality_bucket(item) != quality:
+                    return False
+                if search and search.strip():
+                    needle = search.strip().casefold()
+                    loc = item.get("location") or {}
+                    haystack = " ".join(str(v or "") for v in (
+                        item.get("raw_text"), item.get("summary"), item.get("category_label"),
+                        item.get("source_account"), loc.get("display_name"), loc.get("raw_text"),
+                        loc.get("administrative_boundary"),
+                    )).casefold()
+                    if needle not in haystack:
+                        return False
+                if start_date or end_date:
+                    ts_str = str(item.get("comment_created_at") or item.get("timestamp") or "")[:10]
+                    if start_date and ts_str and ts_str < start_date:
+                        return False
+                    if end_date and ts_str and ts_str > end_date:
+                        return False
+                return True
+            cat_source = [item for item in all_items if matches_without_category(item)]
+        else:
+            cat_source = filtered_items
+        cat_counts = Counter(i.get("category") for i in cat_source)
         result["category_distribution"] = [
             {
                 "key": key,
                 "label": label,
                 "count": cat_counts.get(key, 0),
-                "current_ai_count": sum(1 for i in filtered_items if i.get("category") == key and _quality_bucket(i) == "current"),
+                "current_ai_count": sum(1 for i in cat_source if i.get("category") == key and _quality_bucket(i) == "current"),
                 "outdated_ai_count": 0,
-                "legacy_count": sum(1 for i in filtered_items if i.get("category") == key and _quality_bucket(i) == "legacy"),
-                "fallback_count": sum(1 for i in filtered_items if i.get("category") == key and _quality_bucket(i) == "fallback"),
+                "legacy_count": sum(1 for i in cat_source if i.get("category") == key and _quality_bucket(i) == "legacy"),
+                "fallback_count": sum(1 for i in cat_source if i.get("category") == key and _quality_bucket(i) == "fallback"),
                 "all_count": cat_counts.get(key, 0),
             }
             for key, label in CATEGORIES.items()
@@ -1390,6 +1427,20 @@ def build_dynamic_dashboard(
         result["regions"] = [{"name": n, "count": c} for n, c in reg_counts.most_common(10)]
         result["urgent_items"] = [i for i in filtered_items if i.get("urgency") in {"critical", "high"}][:12]
         result["map_points"] = located_items
+
+        # Build filtered daily timeline so Tren Indikasi Harian updates cleanly with any filter
+        by_day: dict[str, dict[str, int]] = {}
+        for item in filtered_items:
+            day = str(item.get("comment_created_at") or item.get("timestamp") or "")[:10]
+            if not day:
+                continue
+            bucket = by_day.setdefault(day, {"total": 0, "critical": 0, "high": 0, "medium": 0, "low": 0, "analyzed": 0})
+            bucket["total"] += 1
+            bucket["analyzed"] += 1
+            u = str(item.get("urgency") or "medium").lower()
+            if u in bucket:
+                bucket[u] += 1
+        result["timeline"] = [{"date": day, **by_day[day]} for day in sorted(by_day)]
 
     safe_per_page = max(1, min(100, int(per_page)))
     total_rows = len(filtered_items)

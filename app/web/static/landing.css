@@ -1472,10 +1472,10 @@ html.lp-anim-ready [data-reveal].is-visible {
   color: #ffffff;
 }
 
-/* ── Section 6: 3-Role Access Cards on White Canvas ───────────────────── */
+/* ── Section 6: Staff Access Cards on White Canvas ───────────────────── */
 .lp-roles-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -1510,10 +1510,6 @@ html.lp-anim-ready [data-reveal].is-visible {
 
 .lp-role-banner--balaikota {
   background-image: linear-gradient(180deg, rgba(0, 48, 44, 0.32), rgba(0, 34, 32, 0.88)), url("brand/real/balai-kota.webp");
-}
-
-.lp-role-banner--tunjungan {
-  background-image: linear-gradient(180deg, rgba(0, 48, 44, 0.32), rgba(0, 34, 32, 0.88)), url("brand/real/jalan-tunjungan.webp");
 }
 
 .lp-role-banner--suroboyo {

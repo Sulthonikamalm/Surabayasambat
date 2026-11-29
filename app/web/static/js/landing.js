@@ -78,7 +78,7 @@ const FEATURES = [
     alt: "Jalan Tunjungan Surabaya — Pencocokan Kasus Berulang SurabayaSambat",
     tag: "Validasi Kasus",
     title: "PENCOCOKAN KASUS BERULANG & RIWAYAT KEPUTUSAN",
-    desc: "Operator dapat menautkan komentar warga baru ke kasus terverifikasi yang relevan atau menugaskan cek ulang bila masalah kembali muncul di lokasi yang sama.",
+    desc: "Superadmin dapat menautkan komentar warga baru ke kasus terverifikasi yang relevan atau menugaskan cek ulang bila masalah kembali muncul di lokasi yang sama.",
   },
 ];
 
@@ -129,7 +129,7 @@ const CATEGORIES = {
   },
   portal: {
     title: "Portal Staf Terpadu",
-    desc: "Sistem sesi staf berbasis peran untuk Superadmin, Operator, dan Petugas Lapangan dengan perlindungan otentikasi dan pencatatan riwayat lengkap.",
+    desc: "Sistem sesi staf berbasis peran untuk Superadmin dan Petugas Lapangan dengan perlindungan otentikasi dan pencatatan riwayat lengkap.",
   },
 };
 

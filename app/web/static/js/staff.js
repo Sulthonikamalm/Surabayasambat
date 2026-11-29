@@ -106,12 +106,12 @@ function eyeIcon(visible) {
 
 function poweredLockup(variant) {
   return el("div", { className: `login-powered login-powered--${variant}` }, [
-    variant === "desktop" ? el("span", { className: "login-powered-label", text: "Didukung oleh" }) : null,
+    variant === "desktop" ? el("span", { className: "login-powered-label", text: "Dibuat oleh" }) : null,
     el("span", { className: "login-powered-brand" }, [
       el("span", { className: "login-powered-mark", "aria-hidden": "true" }, [
         el("img", { src: "/static/brand/surabayasambat.webp", alt: "", width: "640", height: "640" }),
       ]),
-      el("strong", { className: "login-powered-name" }, ["Sambat", el("span", { text: "-AI" })]),
+      el("strong", { className: "login-powered-name" }, ["Surabaya", el("span", { text: "Sambat" })]),
     ]),
   ]);
 }
@@ -279,7 +279,7 @@ function showLogin() {
 
   const panelTools = el("div", { className: "login-panel-tools" }, accessControl ? [accessControl] : []);
   const mobileFooter = el("div", { className: "login-mobile-footer" }, [
-    el("div", { className: "login-separator" }, [el("span", { text: "Didukung oleh" })]),
+    el("div", { className: "login-separator" }, [el("span", { text: "Dibuat oleh" })]),
     poweredLockup("mobile"),
   ]);
 

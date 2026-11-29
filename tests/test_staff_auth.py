@@ -38,7 +38,9 @@ def test_staff_login_and_permissions(project_root, tmp_path):
                 forged = {"X-User-Role": "ADMIN", "X-User-Id": "root"}
                 for route in ("/api/cases", "/api/findings", "/api/events", "/api/comments", "/api/export-csv"):
                     assert (await field.get(route, headers=forged)).status_code == 401
-                assert (await field.get("/")).headers["location"] == "/login"
+                landing = await field.get("/")
+                assert landing.status_code == 200 and 'href="/login"' in landing.text and 'id="app-content"' not in landing.text
+                assert (await field.get("/account")).headers["location"] == "/login"
                 response = await admin.post("/api/auth/login", json={"username": "ROOT", "password": ADMIN_PASSWORD})
                 assert response.status_code == 200, response.text
                 assert all(flag in response.headers["set-cookie"].lower() for flag in ("httponly", "secure", "samesite=lax"))

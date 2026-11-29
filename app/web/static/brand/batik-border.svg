@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 360" width="180" height="360" fill="none">
+  <g stroke="#8be0d5" stroke-opacity="0.18" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flowing Surabaya wave vine -->
+    <path d="M90 0 C130 45 50 95 90 145 C130 195 50 245 90 295 C115 325 105 345 90 360"/>
+    <path d="M35 0 C75 55 15 110 55 170 C95 230 15 280 55 340 L35 360"/>
+    <path d="M145 0 C105 55 165 110 125 170 C85 230 165 280 125 340 L145 360"/>
+
+    <!-- Botanical batik blossoms -->
+    <g transform="translate(90, 72)">
+      <circle r="10"/>
+      <circle r="4"/>
+      <path d="M0 -24 C8 -16 8 -10 0 -10 C-8 -10 -8 -16 0 -24 Z"/>
+      <path d="M0 24 C8 16 8 10 0 10 C-8 10 -8 16 0 24 Z"/>
+      <path d="M-24 0 C-16 -8 -10 -8 -10 0 C-10 8 -16 8 -24 0 Z"/>
+      <path d="M24 0 C16 -8 10 -8 10 0 C10 8 16 8 24 0 Z"/>
+      <path d="M-17 -17 C-10 -15 -7 -10 -7 -7 C-10 -7 -15 -10 -17 -17 Z"/>
+      <path d="M17 -17 C10 -15 7 -10 7 -7 C10 -7 15 -10 17 -17 Z"/>
+      <path d="M-17 17 C-10 15 -7 10 -7 7 C-10 7 -15 10 -17 17 Z"/>
+      <path d="M17 17 C10 15 7 10 7 7 C10 7 15 10 17 17 Z"/>
+    </g>
+
+    <!-- Stylized Sura-Baya scale & leaf scrollwork -->
+    <g transform="translate(46, 178)">
+      <path d="M0 0 C-22 -18 -26 14 -4 26 C18 38 38 14 20 -6 C10 -16 -6 -10 0 4"/>
+      <path d="M-14 8 C-4 2 6 8 10 18"/>
+      <circle cx="8" cy="6" r="2.2"/>
+    </g>
+
+    <g transform="translate(134, 248)">
+      <path d="M0 0 C22 -18 26 14 4 26 C-18 38 -38 14 -20 -6 C-10 -16 6 -10 0 4"/>
+      <path d="M14 8 C4 2 -6 8 -10 18"/>
+      <circle cx="-8" cy="6" r="2.2"/>
+    </g>
+
+    <!-- Lower diamond batik rosette -->
+    <g transform="translate(90, 295)">
+      <polygon points="0,-24 18,0 0,24 -18,0"/>
+      <polygon points="0,-13 10,0 0,13 -10,0"/>
+      <circle r="3.5"/>
+    </g>
+
+    <!-- Delicate cecek dots -->
+    <circle cx="24" cy="44" r="2"/>
+    <circle cx="154" cy="112" r="2"/>
+    <circle cx="148" cy="38" r="2"/>
+    <circle cx="30" cy="252" r="2"/>
+    <circle cx="156" cy="316" r="2"/>
+    <circle cx="28" cy="322" r="2"/>
+  </g>
+</svg>

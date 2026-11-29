@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#005c56">
+  <meta name="description" content="SurabayaSambat — Portal pemantauan aspirasi dan pengaduan warga Kota Surabaya berbasis Sambat-AI, pemetaan 31 kecamatan, dan koordinasi penugasan lapangan terpadu.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>SurabayaSambat — Portal Aspirasi &amp; Pengaduan Warga Kota Surabaya</title>
+  <script src="/static/js/theme.js?v=20261130-17"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261130-17">
+  <link rel="stylesheet" href="/static/landing.css?v=20261130-17">
+  <script type="module" src="/static/js/landing.js?v=20261130-17"></script>
+</head>
+<body class="lp-body">
+  <a class="skip-link" href="#lp-main">Lewati ke konten utama</a>
+
+  <!-- Floating Pill Navigation (inspired by surabaya.go.id) -->
+  <header class="lp-header" id="lp-header">
+    <div class="lp-nav-pill">
+      <a class="lp-brand" href="#beranda" aria-label="SurabayaSambat — Beranda">
+        <span class="lp-brand-mark" aria-hidden="true">
+          <img src="/static/brand/surabayasambat.webp" alt="" width="640" height="640">
+        </span>
+        <span class="lp-brand-word">Surabaya<span>Sambat</span></span>
+      </a>
+
+      <nav class="lp-nav-links" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#peta-wilayah">Peta Wilayah</a>
+        <a href="#fitur-utama">Fitur Utama</a>
+        <a href="#kategori">Kategori Aduan</a>
+        <a href="#peran">Akses Staf</a>
+      </nav>
+
+      <div class="lp-nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          Mode gelap
+        </button>
+        <a id="lp-login-cta" class="lp-cta-pill" href="/login">Masuk Staf</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="lp-main" class="lp-main">
+    <!-- Hero Stage -->
+    <section id="beranda" class="lp-hero" aria-labelledby="lp-hero-title">
+      <div class="lp-hero-watermark" aria-hidden="true"></div>
+      <div class="lp-container lp-hero-inner">
+        <div class="lp-wordmark-wrap">
+          <h1 id="lp-hero-title" class="lp-hero-title">SurabayaSambat</h1>
+          <span class="lp-hero-swoosh" aria-hidden="true"></span>
+        </div>
+        <p class="lp-hero-tagline">
+          MENDENGAR ASPIRASI WARGA MENUJU SURABAYA YANG TANGGAP, TRANSPARAN, DAN TERUKUR
+        </p>
+
+        <!-- Signature warm-sand pill search bar -->
+        <div class="lp-search-wrap">
+          <label class="lp-sr-only" for="lp-search-input">Cari kategori aduan, wilayah kecamatan, atau fitur SurabayaSambat</label>
+          <div class="lp-search-pill">
+            <svg class="lp-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input
+              id="lp-search-input"
+              class="lp-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Cari kategori aduan, kecamatan, atau fitur…"
+              aria-controls="lp-search-results"
+              aria-expanded="false"
+            >
+          </div>
+          <div id="lp-search-results" class="lp-search-results" role="listbox" hidden></div>
+        </div>
+
+        <div class="lp-hero-actions">
+          <a class="lp-hero-btn lp-hero-btn--primary" href="/login">Masuk Portal Staf</a>
+          <a class="lp-hero-btn lp-hero-btn--ghost" href="#peta-wilayah">Jelajahi Peta 31 Kecamatan</a>
+        </div>
+
+        <!-- 4 Fanned White-Framed Surabaya Landmark Cards -->
+        <div class="lp-fan" aria-label="Sorotan kawasan Kota Surabaya">
+          <figure class="lp-fan-card lp-fan-card--1">
+            <img src="/static/brand/tugu-pahlawan.webp" alt="Monumen Tugu Pahlawan Surabaya saat senja" width="836" height="1120">
+          </figure>
+          <figure class="lp-fan-card lp-fan-card--2">
+            <img src="/static/brand/kalimas.webp" alt="Kawasan Sungai Kalimas dan jembatan bersejarah Surabaya" width="720" height="720">
+          </figure>
+          <figure class="lp-fan-card lp-fan-card--3">
+            <img src="/static/brand/bungkul.webp" alt="Taman Bungkul dan ruang terbuka hijau Surabaya" width="720" height="720">
+          </figure>
+          <figure class="lp-fan-card lp-fan-card--4">
+            <img src="/static/brand/kembang-jepun.webp" alt="Kawasan cagar budaya Kembang Jepun Surabaya" width="720" height="720">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Rounded Section 1: Tentang SurabayaSambat + 4 Metric Cards -->
+    <section id="tentang" class="lp-band lp-band--card" aria-labelledby="lp-about-heading">
+      <div class="lp-container">
+        <div class="lp-white-card lp-about-grid">
+          <!-- Left photo poster -->
+          <div class="lp-about-poster">
+            <img src="/static/brand/kalimas.webp" alt="Panorama Sungai Kalimas Kota Surabaya" width="720" height="720" loading="lazy">
+            <div class="lp-about-poster-overlay">
+              <span class="lp-poster-brand">SurabayaSambat</span>
+              <p>Pemantauan Aspirasi Publik<br>Kota Surabaya</p>
+            </div>
+          </div>
+
+          <!-- Center column: Tentang + Alur Kerja -->
+          <div class="lp-about-center">
+            <article class="lp-about-box">
+              <div class="lp-vertical-tab lp-vertical-tab--teal" aria-hidden="true">TENTANG SURABAYASAMBAT</div>
+              <div class="lp-about-copy">
+                <div class="lp-about-copy-head">
+                  <span class="lp-mini-ornament" aria-hidden="true"></span>
+                  <h2 id="lp-about-heading" class="lp-sr-only">Tentang SurabayaSambat</h2>
+                </div>
+                <p>
+                  <strong>SurabayaSambat</strong> adalah sistem intelijen pemantauan aspirasi dan pengaduan warga
+                  Kota Surabaya. Platform ini menghimpun laporan masyarakat dari kanal publik, mengekstrak kutipan bukti
+                  serta urgensi secara teraudit melalui <strong>Sambat-AI</strong>, memetakan lokasi ke 31 kecamatan dan
+                  153 kelurahan, lalu mengoordinasikan penugasan petugas lapangan hingga tuntas.
+                </p>
+              </div>
+            </article>
+
+            <div class="lp-workflow-box">
+              <div class="lp-workflow-items">
+                <a class="lp-workflow-item" href="#fitur-utama">
+                  <span class="lp-wf-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <span>Pantau Kanal Publik</span>
+                </a>
+                <a class="lp-workflow-item" href="#kategori">
+                  <span class="lp-wf-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
+                  </span>
+                  <span>Verifikasi Sambat-AI</span>
+                </a>
+                <a class="lp-workflow-item" href="#peran">
+                  <span class="lp-wf-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  <span>Penugasan Lapangan</span>
+                </a>
+              </div>
+              <div class="lp-vertical-tab lp-vertical-tab--light" aria-hidden="true">ALUR KERJA</div>
+            </div>
+          </div>
+
+          <!-- Right column: 4 crisp metric cards -->
+          <div class="lp-stat-stack" aria-label="Ringkasan cakupan sistem">
+            <article class="lp-stat-tile">
+              <div>
+                <span class="lp-stat-label">Cakupan Kecamatan</span>
+                <strong class="lp-stat-value">31</strong>
+                <small class="lp-stat-sub">Seluruh Kota Surabaya</small>
+              </div>
+              <span class="lp-stat-badge lp-stat-badge--teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+            </article>
+
+            <article class="lp-stat-tile">
+              <div>
+                <span class="lp-stat-label">Wilayah Kelurahan</span>
+                <strong class="lp-stat-value">153</strong>
+                <small class="lp-stat-sub">Pemetaan alamat terstruktur</small>
+              </div>
+              <span class="lp-stat-badge lp-stat-badge--sand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              </span>
+            </article>
+
+            <article class="lp-stat-tile">
+              <div>
+                <span class="lp-stat-label">Kategori Aduan</span>
+                <strong class="lp-stat-value">8</strong>
+                <small class="lp-stat-sub">Taksonomi resmi v2</small>
+              </div>
+              <span class="lp-stat-badge lp-stat-badge--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </span>
+            </article>
+
+            <article class="lp-stat-tile">
+              <div>
+                <span class="lp-stat-label">Alur Peran Staf</span>
+                <strong class="lp-stat-value">3 Peran</strong>
+                <small class="lp-stat-sub">Superadmin, Operator, Petugas</small>
+              </div>
+              <span class="lp-stat-badge lp-stat-badge--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Teal Section 2: Interactive 5 Wilayah / 31 Kecamatan Map -->
+    <section id="peta-wilayah" class="lp-band lp-band--teal" aria-labelledby="lp-map-heading">
+      <div class="lp-container">
+        <h2 id="lp-map-heading" class="lp-sr-only">Peta Interaktif Cakupan 31 Kecamatan Kota Surabaya</h2>
+        <div class="lp-map-frame">
+          <div class="lp-map-stage">
+            <div class="lp-map-pills" role="tablist" aria-label="Pilih wilayah Surabaya">
+              <button type="button" class="lp-zone-btn is-active" data-zone="pusat" role="tab" aria-selected="true">Surabaya Pusat</button>
+              <button type="button" class="lp-zone-btn" data-zone="utara" role="tab" aria-selected="false">Surabaya Utara</button>
+              <button type="button" class="lp-zone-btn" data-zone="timur" role="tab" aria-selected="false">Surabaya Timur</button>
+              <button type="button" class="lp-zone-btn" data-zone="selatan" role="tab" aria-selected="false">Surabaya Selatan</button>
+              <button type="button" class="lp-zone-btn" data-zone="barat" role="tab" aria-selected="false">Surabaya Barat</button>
+            </div>
+
+            <!-- Stylized Interactive Surabaya 5-Zone Vector Map -->
+            <svg id="lp-surabaya-map" class="lp-map-svg" viewBox="0 0 680 420" role="img" aria-label="Peta interaktif 5 wilayah dan 31 kecamatan Kota Surabaya">
+              <!-- Subtle coast & Selat Madura ripple -->
+              <path class="lp-map-water" d="M350 26 C445 34 550 74 630 162 C658 212 652 292 608 358 L675 358 L675 10 L350 10 Z"/>
+
+              <!-- Surabaya Barat (7 kec: Benowo, Pakal, Asemrowo, Sukomanunggal, Tandes, Sambikerep, Lakarsantri) -->
+              <g class="lp-map-zone" data-zone="barat" tabindex="0" role="button" aria-label="Surabaya Barat — 7 Kecamatan">
+                <path d="M56 154 L118 118 L206 112 L252 146 L246 232 L218 286 L154 316 L84 294 L46 238 Z"/>
+                <path class="lp-map-subline" d="M118 118 L156 202 L246 232 M156 202 L84 294 M206 112 L192 178 L154 316"/>
+                <text x="148" y="218">BARAT</text>
+                <text class="lp-map-sub" x="148" y="236">7 Kecamatan</text>
+              </g>
+
+              <!-- Surabaya Utara (5 kec: Bulak, Kenjeran, Semampir, Pabean Cantian, Krembangan) -->
+              <g class="lp-map-zone" data-zone="utara" tabindex="0" role="button" aria-label="Surabaya Utara — 5 Kecamatan">
+                <path d="M206 112 L268 58 L374 44 L462 78 L496 126 L414 148 L314 146 L252 146 Z"/>
+                <path class="lp-map-subline" d="M268 58 L306 146 M374 44 L366 147 M462 78 L414 148"/>
+                <text x="352" y="102">UTARA</text>
+                <text class="lp-map-sub" x="352" y="120">5 Kecamatan</text>
+              </g>
+
+              <!-- Surabaya Pusat (4 kec: Tegalsari, Simokerto, Genteng, Bubutan) -->
+              <g class="lp-map-zone is-active" data-zone="pusat" tabindex="0" role="button" aria-label="Surabaya Pusat — 4 Kecamatan">
+                <path d="M252 146 L314 146 L414 148 L402 224 L318 232 L246 232 Z"/>
+                <path class="lp-map-subline" d="M314 146 L318 232 M250 188 L408 188"/>
+                <text x="330" y="186">PUSAT</text>
+                <text class="lp-map-sub" x="330" y="204">4 Kecamatan</text>
+              </g>
+
+              <!-- Surabaya Timur (7 kec: Gubeng, Gunung Anyar, Sukolilo, Tambaksari, Mulyorejo, Rungkut, Tenggilis Mejoyo) -->
+              <g class="lp-map-zone" data-zone="timur" tabindex="0" role="button" aria-label="Surabaya Timur — 7 Kecamatan">
+                <path d="M414 148 L496 126 L568 176 L594 268 L544 344 L440 348 L406 286 L402 224 Z"/>
+                <path class="lp-map-subline" d="M402 224 L582 224 M406 286 L574 294 M496 126 L484 346"/>
+                <text x="498" y="236">TIMUR</text>
+                <text class="lp-map-sub" x="498" y="254">7 Kecamatan</text>
+              </g>
+
+              <!-- Surabaya Selatan (8 kec: Wonokromo, Wonocolo, Wiyung, Karang Pilang, Jambangan, Gayungan, Dukuh Pakis, Sawahan) -->
+              <g class="lp-map-zone" data-zone="selatan" tabindex="0" role="button" aria-label="Surabaya Selatan — 8 Kecamatan">
+                <path d="M246 232 L318 232 L402 224 L406 286 L440 348 L334 374 L224 358 L154 316 L218 286 Z"/>
+                <path class="lp-map-subline" d="M318 232 L334 374 M218 286 L406 286 M270 232 L254 362"/>
+                <text x="314" y="308">SELATAN</text>
+                <text class="lp-map-sub" x="314" y="326">8 Kecamatan</text>
+              </g>
+            </svg>
+
+            <div class="lp-map-footnote">
+              <div class="lp-map-area-pill">
+                <span>Cakupan Pemetaan</span>
+                <strong>31 Kecamatan · 153 Kelurahan</strong>
+              </div>
+              <p class="lp-map-hint">Klik salah satu wilayah pada peta untuk melihat daftar kecamatan &amp; fokus pemantauan.</p>
+            </div>
+          </div>
+
+          <!-- Right white inspector sidebar (mirroring surabaya.go.id's Demografi sidebar) -->
+          <aside class="lp-map-panel" aria-live="polite">
+            <div id="lp-zone-title" class="lp-map-panel-pill">Wilayah Surabaya Pusat</div>
+
+            <div class="lp-map-metric">
+              <div class="lp-map-metric-head">
+                <span>Jumlah Kecamatan</span>
+                <span class="lp-metric-dot" aria-hidden="true"></span>
+              </div>
+              <strong id="lp-zone-kec-count">4 Kecamatan</strong>
+              <p id="lp-zone-kec-list" class="lp-map-metric-list">Genteng, Tegalsari, Bubutan, Simokerto</p>
+            </div>
+
+            <div class="lp-map-metric">
+              <div class="lp-map-metric-head">
+                <span>Cakupan Kelurahan</span>
+              </div>
+              <strong id="lp-zone-kel-count">20 Kelurahan</strong>
+              <div class="lp-progress-track" aria-hidden="true">
+                <span id="lp-zone-kel-bar" class="lp-progress-fill lp-progress-fill--pusat"></span>
+              </div>
+              <small id="lp-zone-kel-share">13% dari total kelurahan Surabaya</small>
+            </div>
+
+            <div class="lp-map-metric">
+              <div class="lp-map-metric-head">
+                <span>Fokus Pemantauan Utama</span>
+              </div>
+              <strong id="lp-zone-focus" class="lp-map-metric-focus">Jalan, Drainase &amp; Fasilitas Publik</strong>
+              <small id="lp-zone-focus-note">Prioritas kawasan pusat layanan, koridor utama, dan cagar budaya.</small>
+            </div>
+
+            <div class="lp-map-metric">
+              <div class="lp-map-metric-head">
+                <span>Alur Tindak Lanjut</span>
+              </div>
+              <strong id="lp-zone-route" class="lp-map-metric-route">Terhubung ke Dashboard Staf</strong>
+              <small>Verifikasi bukti komentar → Penugasan cek lapangan → Pelaporan hasil.</small>
+            </div>
+          </aside>
+        </div>
+
+        <!-- White rounded caption bar under the map -->
+        <div class="lp-map-caption">
+          <p>
+            Peta interaktif ini menggambarkan pembagian wilayah pemantauan aspirasi warga di <strong>31 kecamatan Kota Surabaya</strong>
+            yang terbagi ke dalam lima zona utama: Pusat, Utara, Timur, Selatan, dan Barat. Di dalam portal staf, setiap pengaduan
+            yang terverifikasi dipetakan hingga tingkat lokasi rujukan dan ruas jalan agar koordinasi lapangan lebih cepat dan tepat sasaran.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Teal Section 3: Sorotan Fitur Utama (mirroring Berita Terbaru layout) -->
+    <section id="fitur-utama" class="lp-band lp-band--teal" aria-labelledby="lp-features-heading">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <h2 id="lp-features-heading" class="lp-section-title">
+            <span class="lp-star" aria-hidden="true"></span>
+            FITUR UTAMA SURABAYASAMBAT
+          </h2>
+          <a class="lp-pill-link" href="/login">Masuk Dashboard →</a>
+        </div>
+
+        <div class="lp-feature-grid">
+          <!-- Left interactive showcase -->
+          <article class="lp-feature-stage">
+            <img id="lp-feature-img" src="/static/brand/kalimas.webp" alt="Analisis Masalah dan Peta Sebaran SurabayaSambat" width="720" height="720" loading="lazy">
+            <div class="lp-feature-overlay">
+              <div class="lp-feature-controls">
+                <button id="lp-feature-prev" class="lp-circle-btn" type="button" aria-label="Fitur sebelumnya">‹</button>
+                <button id="lp-feature-next" class="lp-circle-btn" type="button" aria-label="Fitur berikutnya">›</button>
+              </div>
+              <div class="lp-feature-copy">
+                <span id="lp-feature-tag" class="lp-feature-tag">Analisis &amp; Geospasial</span>
+                <h3 id="lp-feature-title">ANALISIS MASALAH &amp; PETA SEBARAN ADUAN WARGA</h3>
+                <p id="lp-feature-desc">
+                  Himpun indikasi masalah dari komentar publik, saring berdasarkan kategori, tingkat urgensi, dan kecamatan, lalu pantau sebarannya pada peta interaktif.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right white selectable list -->
+          <div class="lp-feature-list" role="tablist" aria-label="Daftar fitur utama">
+            <button type="button" class="lp-feature-item is-active" data-feature="0" role="tab" aria-selected="true">
+              <span class="lp-feature-item-icon" aria-hidden="true">01</span>
+              <span>
+                <small>Analisis &amp; Geospasial</small>
+                <strong>Analisis Masalah &amp; Peta Sebaran Aduan Warga</strong>
+              </span>
+            </button>
+            <button type="button" class="lp-feature-item" data-feature="1" role="tab" aria-selected="false">
+              <span class="lp-feature-item-icon" aria-hidden="true">02</span>
+              <span>
+                <small>Sambat-AI Teraudit</small>
+                <strong>Ekstraksi Bukti Komentar &amp; Penilaian Urgensi Otomatis</strong>
+              </span>
+            </button>
+            <button type="button" class="lp-feature-item" data-feature="2" role="tab" aria-selected="false">
+              <span class="lp-feature-item-icon" aria-hidden="true">03</span>
+              <span>
+                <small>Koordinasi Lapangan</small>
+                <strong>Penugasan Petugas, Progres Real-Time &amp; Foto Bukti</strong>
+              </span>
+            </button>
+            <button type="button" class="lp-feature-item" data-feature="3" role="tab" aria-selected="false">
+              <span class="lp-feature-item-icon" aria-hidden="true">04</span>
+              <span>
+                <small>Validasi Kasus</small>
+                <strong>Pencocokan Kasus Berulang &amp; Riwayat Keputusan</strong>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Rounded Section 4: Kategori Aduan & Layanan (mirroring Pelayanan Pemerintah Kota Surabaya gold medallions) -->
+    <section id="kategori" class="lp-band lp-band--card" aria-labelledby="lp-cat-heading">
+      <div class="lp-container">
+        <div class="lp-white-card lp-services-card">
+          <div class="lp-section-head lp-section-head--light">
+            <h2 id="lp-cat-heading" class="lp-section-title lp-section-title--dark">
+              <span class="lp-star lp-star--teal" aria-hidden="true"></span>
+              KATEGORI ADUAN &amp; LAYANAN TERINTEGRASI
+            </h2>
+          </div>
+
+          <div id="lp-cat-grid" class="lp-medallion-grid" role="list">
+            <button type="button" class="lp-medallion is-active" data-cat="road" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5h8l4 14"/><line x1="12" y1="7" x2="12" y2="10"/><line x1="12" y1="13" x2="12" y2="17"/></svg>
+              </span>
+              <strong>Jalan &amp; Transportasi</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="drainage" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 6.8a7.5 7.5 0 1 1-11.4 0z"/><path d="M8 16c1.5 1 3.5 1 5 0"/></svg>
+              </span>
+              <strong>Drainase &amp; Banjir</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="waste" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </span>
+              <strong>Sampah &amp; Kebersihan</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="water" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <strong>Air &amp; Utilitas</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="facilities" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              </span>
+              <strong>Fasilitas Umum</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="admin" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </span>
+              <strong>Layanan Administrasi</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="order" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <strong>Ketertiban &amp; Keamanan</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="other" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1"/></svg>
+              </span>
+              <strong>Isu Kota Lainnya</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="ai" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6z"/></svg>
+              </span>
+              <strong>Analisis Sambat-AI</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="geo" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <strong>Peta Sebaran Isu</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="dispatch" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <strong>Penugasan Lapangan</strong>
+            </button>
+
+            <button type="button" class="lp-medallion" data-cat="portal" role="listitem">
+              <span class="lp-medallion-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <strong>Portal Staf Terpadu</strong>
+            </button>
+          </div>
+
+          <div id="lp-cat-detail" class="lp-cat-detail" aria-live="polite">
+            <div>
+              <span id="lp-cat-detail-tag" class="lp-cat-detail-tag">Taksonomi Resmi v2</span>
+              <h3 id="lp-cat-detail-title">Jalan &amp; Transportasi</h3>
+              <p id="lp-cat-detail-desc">
+                Mencakup laporan jalan rusak, berlubang, trotoar, jembatan, rambu lalu lintas, kemacetan, serta lampu lalu lintas bermasalah di wilayah Kota Surabaya.
+              </p>
+            </div>
+            <a class="lp-detail-cta" href="/login">Pantau di Dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Teal Section 5: Peran Pengguna (echoing Agenda Kota 3-column card strip) -->
+    <section id="peran" class="lp-band lp-band--teal" aria-labelledby="lp-roles-heading">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <h2 id="lp-roles-heading" class="lp-section-title">
+            <span class="lp-star" aria-hidden="true"></span>
+            AKSES PERAN TERPADU
+          </h2>
+          <a class="lp-pill-link" href="/login">Masuk dengan Akun Staf →</a>
+        </div>
+
+        <div class="lp-roles-grid">
+          <article class="lp-role-card">
+            <div class="lp-role-banner lp-role-banner--kalimas">
+              <span class="lp-role-pill">Koordinasi &amp; Audit</span>
+              <h3>Superadmin</h3>
+            </div>
+            <div class="lp-role-body">
+              <p>Mengelola akuisisi data, memantau kinerja Sambat-AI, menugaskan cek lapangan, meninjau hasil laporan petugas, dan mengelola akun staf.</p>
+              <a class="lp-role-link" href="/login">Masuk sebagai Superadmin →</a>
+            </div>
+          </article>
+
+          <article class="lp-role-card">
+            <div class="lp-role-banner lp-role-banner--bungkul">
+              <span class="lp-role-pill">Verifikasi Kasus</span>
+              <h3>Operator</h3>
+            </div>
+            <div class="lp-role-body">
+              <p>Menelaah dashboard analisis masalah, mencocokkan indikasi aduan baru terhadap kasus terverifikasi, serta menandai potensi kasus berulang.</p>
+              <a class="lp-role-link" href="/login">Masuk sebagai Operator →</a>
+            </div>
+          </article>
+
+          <article class="lp-role-card">
+            <div class="lp-role-banner lp-role-banner--jepun">
+              <span class="lp-role-pill">Eksekusi Lapangan</span>
+              <h3>Petugas Lapangan</h3>
+            </div>
+            <div class="lp-role-body">
+              <p>Menerima daftar penugasan terprioritas berdasarkan tenggat, mencatat progres atau hambatan, dan mengunggah foto bukti hasil lapangan.</p>
+              <a class="lp-role-link" href="/login">Masuk sebagai Petugas →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- White Rounded Section 6: Galeri Surabaya (mirroring FOTO bento mosaic on surabaya.go.id) -->
+    <section class="lp-band lp-band--card" aria-labelledby="lp-gallery-heading">
+      <div class="lp-container">
+        <div class="lp-white-card lp-gallery-card">
+          <div class="lp-section-head lp-section-head--light">
+            <h2 id="lp-gallery-heading" class="lp-section-title lp-section-title--dark">
+              <span class="lp-star lp-star--teal" aria-hidden="true"></span>
+              WAJAH KOTA SURABAYA
+            </h2>
+            <a class="lp-pill-link lp-pill-link--dark" href="/login">Buka Portal Staf →</a>
+          </div>
+
+          <div class="lp-gallery-mosaic">
+            <figure class="lp-gal-item lp-gal-item--wide">
+              <img src="/static/brand/kalimas.webp" alt="Kawasan Sungai Kalimas Kota Surabaya" width="720" height="720" loading="lazy">
+              <figcaption>Koridor Kalimas &amp; Pusat Kota</figcaption>
+            </figure>
+            <figure class="lp-gal-item">
+              <img src="/static/brand/tugu-pahlawan.webp" alt="Tugu Pahlawan Surabaya" width="836" height="1120" loading="lazy">
+              <figcaption>Tugu Pahlawan</figcaption>
+            </figure>
+            <figure class="lp-gal-item">
+              <img src="/static/brand/bungkul.webp" alt="Taman Bungkul Surabaya" width="720" height="720" loading="lazy">
+              <figcaption>Ruang Terbuka Taman Bungkul</figcaption>
+            </figure>
+            <figure class="lp-gal-item lp-gal-item--wide">
+              <img src="/static/brand/kembang-jepun.webp" alt="Kawasan Heritage Kembang Jepun Surabaya" width="720" height="720" loading="lazy">
+              <figcaption>Kawasan Cagar Budaya Kembang Jepun</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Teal Footer (mirroring surabaya.go.id footer) -->
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-grid">
+      <div class="lp-footer-brand">
+        <div class="lp-footer-logo">
+          <span class="lp-brand-mark" aria-hidden="true">
+            <img src="/static/brand/surabayasambat.webp" alt="" width="640" height="640">
+          </span>
+          <strong class="lp-brand-word">Surabaya<span>Sambat</span></strong>
+        </div>
+        <p>
+          Platform pemantauan aspirasi, verifikasi bukti berbasis Sambat-AI, dan koordinasi tindak lanjut pengaduan warga di seluruh wilayah Kota Surabaya.
+        </p>
+        <p class="lp-footer-credit">Dibuat oleh <strong>SurabayaSambat</strong></p>
+      </div>
+
+      <div class="lp-footer-info">
+        <h3>Wilayah &amp; Navigasi</h3>
+        <ul>
+          <li>Kota Surabaya, Jawa Timur (31 Kecamatan · 153 Kelurahan)</li>
+          <li><a href="#tentang">Tentang SurabayaSambat</a></li>
+          <li><a href="#peta-wilayah">Peta 5 Wilayah &amp; 31 Kecamatan</a></li>
+          <li><a href="#kategori">Taksonomi 8 Kategori Aduan</a></li>
+        </ul>
+      </div>
+
+      <div class="lp-footer-cta">
+        <h3>Akses Portal Internal</h3>
+        <p>Khusus Superadmin, Operator, dan Petugas Lapangan terdaftar.</p>
+        <a class="lp-footer-btn" href="/login">Masuk Portal Staf</a>
+        <small>© 2026 SurabayaSambat · Kota Surabaya</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (mirroring surabaya.go.id mobile bar) -->
+  <nav class="lp-mobile-dock" aria-label="Navigasi cepat mobile">
+    <a href="#beranda">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#tentang">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="1"/></svg>
+      <span>Tentang</span>
+    </a>
+    <a href="#peta-wilayah">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Peta</span>
+    </a>
+    <a href="#kategori">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Kategori</span>
+    </a>
+    <a href="/login">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>Masuk</span>
+    </a>
+  </nav>
+</body>
+</html>

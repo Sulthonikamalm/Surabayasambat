@@ -1,0 +1,1751 @@
+/* ── SurabayaSambat Public Landing Page (inspired by surabaya.go.id) ──── */
+:root {
+  --lp-teal: #005c56;
+  --lp-teal-deep: #004742;
+  --lp-teal-dark: #063734;
+  --lp-teal-pill: rgba(6, 36, 34, 0.72);
+  --lp-sand: #cfa974;
+  --lp-sand-hover: #dec092;
+  --lp-gold: #9e7e49;
+  --lp-gold-dark: #826537;
+  --lp-gold-border: #d5b27b;
+  --lp-card: #ffffff;
+  --lp-card-soft: #f6f9f8;
+  --lp-card-border: #dce7e4;
+  --lp-ink: #17302d;
+  --lp-muted: #526865;
+}
+
+:root[data-theme="dark"] {
+  --lp-teal: #072927;
+  --lp-teal-deep: #041e1c;
+  --lp-teal-dark: #031514;
+  --lp-teal-pill: rgba(4, 24, 22, 0.84);
+  --lp-card: #121e1c;
+  --lp-card-soft: #182926;
+  --lp-card-border: #2a423e;
+  --lp-ink: #edf6f3;
+  --lp-muted: #b0c6c0;
+}
+
+.lp-body {
+  position: relative;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--lp-teal);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Signature left & right Surabaya batik side bands (matching surabaya.go.id) */
+body.lp-body::before,
+body.lp-body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: clamp(92px, 12vw, 184px);
+  z-index: 0;
+  pointer-events: none;
+  background: url("brand/batik-border.svg") top center / 100% auto repeat-y;
+  opacity: 0.92;
+}
+
+body.lp-body::before {
+  left: 0;
+  right: auto;
+}
+
+body.lp-body::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.lp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lp-container {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 36px));
+  margin-inline: auto;
+}
+
+/* ── Floating Pill Header ─────────────────────────────────────────────── */
+.lp-header {
+  position: fixed;
+  top: 22px;
+  inset-inline: 0;
+  z-index: 50;
+  padding-inline: 18px;
+  pointer-events: none;
+}
+
+.lp-nav-pill {
+  pointer-events: auto;
+  width: min(1220px, 100%);
+  min-height: 64px;
+  margin-inline: auto;
+  padding: 8px 14px 8px 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--lp-teal-pill);
+  box-shadow: 0 12px 34px rgba(0, 20, 18, 0.34);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.lp-brand:hover {
+  color: #ffffff;
+}
+
+.lp-brand-mark {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f8f2e5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lp-brand-mark img {
+  position: absolute;
+  top: -11.3%;
+  left: -22.1%;
+  width: 144.2%;
+  height: auto;
+}
+
+.lp-brand-word {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.lp-brand-word span {
+  color: var(--lp-sand-hover);
+}
+
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8vw, 24px);
+}
+
+.lp-nav-links a {
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.lp-nav-links a:hover,
+.lp-nav-links a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-nav-actions .access-trigger {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.78rem;
+}
+
+.lp-nav-actions .access-icon {
+  color: var(--lp-sand-hover);
+}
+
+.lp-nav-actions .access-trigger:hover,
+.lp-nav-actions .access-menu[open] .access-trigger {
+  border-color: var(--lp-sand-hover);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.lp-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--lp-sand);
+  color: #16302d;
+  font-size: 0.84rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 150ms ease, box-shadow 160ms ease;
+}
+
+.lp-cta-pill:hover {
+  background: var(--lp-sand-hover);
+  color: #0e2422;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* ── Hero Stage ───────────────────────────────────────────────────────── */
+.lp-main {
+  position: relative;
+  z-index: 2;
+}
+
+.lp-hero {
+  position: relative;
+  padding: 138px 0 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.lp-hero-watermark {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: min(560px, 86vw);
+  height: min(560px, 86vw);
+  transform: translateX(-50%);
+  background: url("brand/hero-monument.svg") center top / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lp-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-wordmark-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.lp-hero-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.55rem, 6.2vw, 4.7rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-shadow: 0 10px 28px rgba(0, 26, 24, 0.28);
+}
+
+.lp-hero-swoosh {
+  width: 84%;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 74%, var(--lp-sand-hover) 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.lp-hero-tagline {
+  max-width: 660px;
+  margin: 22px auto 0;
+  font-size: clamp(0.84rem, 1.3vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Signature Warm-Sand Interactive Search Pill */
+.lp-search-wrap {
+  position: relative;
+  width: min(468px, 100%);
+  margin: 28px auto 0;
+  z-index: 15;
+}
+
+.lp-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--lp-sand);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 28, 25, 0.28);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.lp-search-pill:focus-within {
+  background: #d8b580;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 12px 30px rgba(0, 24, 22, 0.34);
+}
+
+.lp-search-icon {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.lp-search-input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.lp-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lp-search-input:focus {
+  outline: none;
+}
+
+.lp-search-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline: 0;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--lp-card-border);
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  box-shadow: 0 18px 42px rgba(0, 22, 20, 0.32);
+  text-align: left;
+  display: grid;
+  gap: 4px;
+}
+
+.lp-search-option {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-search-option:hover,
+.lp-search-option:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lp-search-option strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.lp-search-option small {
+  display: block;
+  color: var(--lp-muted);
+  font-size: 0.76rem;
+}
+
+.lp-search-tag {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lp-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.lp-hero-btn--primary {
+  background: #ffffff;
+  color: #005c56;
+}
+
+.lp-hero-btn--primary:hover {
+  background: #f3f7f6;
+  color: #004742;
+  transform: translateY(-1px);
+}
+
+.lp-hero-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.lp-hero-btn--ghost:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* 4 Fanned White-Framed Landmark Cards (exact surabaya.go.id hero signature) */
+.lp-fan {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 46px;
+  padding-bottom: 18px;
+  margin-bottom: -48px;
+  position: relative;
+  z-index: 4;
+}
+
+.lp-fan-card {
+  position: relative;
+  width: clamp(148px, 18vw, 232px);
+  aspect-ratio: 3 / 3.9;
+  margin: 0 -24px;
+  padding: 0;
+  overflow: hidden;
+  border: 7px solid #ffffff;
+  border-radius: 18px;
+  background: #0d2b29;
+  box-shadow: 0 20px 38px rgba(0, 20, 18, 0.36);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, z-index 0s;
+}
+
+.lp-fan-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-fan-card figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 26px 12px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 26, 24, 0.84) 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.lp-fan-card--1 { transform: rotate(-11deg) translateY(20px); z-index: 1; }
+.lp-fan-card--2 { transform: rotate(-4deg) translateY(4px); z-index: 2; }
+.lp-fan-card--3 { transform: rotate(4deg) translateY(6px); z-index: 3; }
+.lp-fan-card--4 { transform: rotate(11deg) translateY(22px); z-index: 4; }
+
+.lp-fan-card:hover {
+  transform: rotate(0deg) translateY(-14px) scale(1.03);
+  z-index: 10;
+  box-shadow: 0 26px 48px rgba(0, 18, 16, 0.48);
+}
+
+/* ── Alternating Bands & White Rounded Cards ──────────────────────────── */
+.lp-band {
+  position: relative;
+  padding: 28px 0;
+}
+
+.lp-band--teal {
+  padding: 46px 0;
+}
+
+.lp-white-card {
+  border-radius: 26px;
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  padding: clamp(22px, 3.2vw, 36px);
+  box-shadow: 0 20px 52px rgba(0, 24, 22, 0.22);
+}
+
+/* ── Section 1: Tentang SurabayaSambat (Exact surabaya.go.id 3-column bento) */
+#tentang {
+  padding-top: 24px;
+  position: relative;
+  z-index: 5;
+}
+
+.lp-about-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.82fr) minmax(0, 1.55fr) minmax(220px, 0.86fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.lp-about-poster {
+  position: relative;
+  min-height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--lp-teal-deep);
+}
+
+.lp-about-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-about-poster-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0, 38, 35, 0.56) 0%, rgba(0, 38, 35, 0.08) 46%, rgba(0, 32, 30, 0.86) 100%);
+  color: #ffffff;
+}
+
+.lp-poster-brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lp-about-poster-overlay p {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.lp-about-center {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+
+.lp-about-box {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  border: 1.5px solid var(--lp-teal);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--lp-card);
+}
+
+.lp-vertical-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 14px 6px;
+  user-select: none;
+}
+
+.lp-vertical-tab--teal {
+  background: var(--lp-teal);
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+.lp-vertical-tab--light {
+  background: var(--lp-card);
+  color: var(--lp-teal);
+  border-left: 1px solid var(--lp-card-border);
+}
+
+:root[data-theme="dark"] .lp-vertical-tab--light {
+  color: #9ad8cd;
+}
+
+.lp-about-copy {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lp-mini-ornament {
+  display: inline-block;
+  width: 34px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lp-sand) 0%, var(--lp-teal) 100%);
+}
+
+.lp-about-copy p {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 0.9rem;
+  line-height: 1.66;
+}
+
+.lp-about-copy strong {
+  color: var(--lp-ink);
+}
+
+.lp-workflow-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--lp-teal);
+  background: var(--lp-teal);
+}
+
+.lp-workflow-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px 16px;
+  align-items: center;
+}
+
+.lp-workflow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.lp-workflow-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.lp-wf-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--lp-sand-hover);
+}
+
+.lp-stat-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.lp-stat-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 14px;
+  background: var(--lp-card-soft);
+}
+
+.lp-stat-label {
+  display: block;
+  color: var(--lp-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.lp-stat-value {
+  display: block;
+  margin: 2px 0;
+  color: var(--lp-ink);
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lp-stat-sub {
+  display: block;
+  color: var(--lp-muted);
+  font-size: 0.73rem;
+}
+
+.lp-stat-badge {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.lp-stat-badge--teal { background: #dff1ee; color: #0b4f4a; }
+.lp-stat-badge--sand { background: #f6ead4; color: #8c6628; }
+.lp-stat-badge--blue { background: #e3eef9; color: #2b5985; }
+.lp-stat-badge--green { background: #e2f2e7; color: #256146; }
+
+:root[data-theme="dark"] .lp-stat-badge--teal { background: #193834; color: #9ad8cd; }
+:root[data-theme="dark"] .lp-stat-badge--sand { background: #342c1c; color: #e8cfa8; }
+:root[data-theme="dark"] .lp-stat-badge--blue { background: #1e2e40; color: #9fc5f0; }
+:root[data-theme="dark"] .lp-stat-badge--green { background: #1c3528; color: #9fd8b5; }
+
+/* ── Section 2: Interactive 5-Zone Surabaya Map (Gold Bordered Frame) ─── */
+.lp-map-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+  gap: 20px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 2px solid var(--lp-gold-border);
+  border-radius: 22px;
+  background: rgba(0, 44, 40, 0.42);
+  box-shadow: 0 22px 48px rgba(0, 20, 18, 0.28);
+}
+
+.lp-map-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lp-map-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lp-zone-btn {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.lp-zone-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.lp-zone-btn.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #005c56;
+}
+
+.lp-map-svg {
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  display: block;
+}
+
+.lp-map-water {
+  fill: rgba(255, 255, 255, 0.05);
+}
+
+.lp-map-zone {
+  cursor: pointer;
+  outline: none;
+}
+
+.lp-map-zone path:first-child {
+  fill: #ffffff;
+  stroke: #0b4f4a;
+  stroke-width: 2.2;
+  transition: fill 180ms ease, transform 180ms ease;
+}
+
+.lp-map-zone .lp-map-subline {
+  fill: none;
+  stroke: rgba(11, 79, 74, 0.24);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
+.lp-map-zone text {
+  fill: #0b4f4a;
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.lp-map-zone text.lp-map-sub {
+  fill: #4f6764;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.lp-map-zone:hover path:first-child,
+.lp-map-zone:focus-visible path:first-child {
+  fill: #eef6f4;
+}
+
+.lp-map-zone.is-active path:first-child {
+  fill: #e8cfa8;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+}
+
+.lp-map-zone.is-active text {
+  fill: #1b312e;
+}
+
+.lp-map-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lp-map-area-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  box-shadow: 0 8px 20px rgba(0, 20, 18, 0.22);
+}
+
+.lp-map-area-pill span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--lp-muted);
+  font-weight: 700;
+}
+
+.lp-map-area-pill strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.lp-map-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Right white inspector panel */
+.lp-map-panel {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.lp-map-panel-pill {
+  padding: 9px 14px;
+  border: 1.5px solid var(--lp-teal);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--lp-teal);
+}
+
+:root[data-theme="dark"] .lp-map-panel-pill {
+  border-color: #9ad8cd;
+  color: #9ad8cd;
+}
+
+.lp-map-metric {
+  padding: 12px 14px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 12px;
+  background: var(--lp-card-soft);
+}
+
+.lp-map-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--lp-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.lp-metric-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lp-teal);
+}
+
+.lp-map-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--lp-ink);
+  line-height: 1.25;
+}
+
+.lp-map-metric-focus,
+.lp-map-metric-route {
+  font-size: 0.96rem;
+}
+
+.lp-map-metric-list {
+  margin: 5px 0 0;
+  color: var(--lp-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.lp-map-metric small {
+  display: block;
+  margin-top: 5px;
+  color: var(--lp-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.lp-progress-track {
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--lp-card-border);
+  overflow: hidden;
+}
+
+.lp-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lp-teal) 0%, var(--lp-sand) 100%);
+  transition: width 260ms ease;
+}
+
+.lp-progress-fill--pusat { width: 42%; }
+.lp-progress-fill--utara { width: 52%; }
+.lp-progress-fill--timur { width: 78%; }
+.lp-progress-fill--selatan { width: 84%; }
+.lp-progress-fill--barat { width: 68%; }
+
+.lp-map-caption {
+  margin-top: 16px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: var(--lp-card);
+  color: var(--lp-muted);
+  box-shadow: 0 12px 30px rgba(0, 20, 18, 0.16);
+}
+
+.lp-map-caption p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.lp-map-caption strong {
+  color: var(--lp-ink);
+}
+
+/* ── Section Heads & Geometric Star Ornament ──────────────────────────── */
+.lp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lp-section-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.lp-section-title--dark {
+  color: var(--lp-teal);
+}
+
+:root[data-theme="dark"] .lp-section-title--dark {
+  color: #9ad8cd;
+}
+
+.lp-star {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 4px;
+  background: var(--lp-sand);
+  clip-path: polygon(50% 0%, 62% 34%, 98% 22%, 70% 50%, 98% 78%, 62% 66%, 50% 100%, 38% 66%, 2% 78%, 30% 50%, 2% 22%, 38% 34%);
+}
+
+.lp-star--teal {
+  background: var(--lp-gold);
+}
+
+.lp-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #005c56;
+  font-size: 0.82rem;
+  font-weight: 750;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.lp-pill-link:hover {
+  background: #f0f7f5;
+  color: #004742;
+  transform: translateY(-1px);
+}
+
+.lp-pill-link--dark {
+  border: 1px solid var(--lp-card-border);
+  background: var(--lp-card-soft);
+  color: var(--lp-ink);
+}
+
+.lp-pill-link--dark:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── Section 3: Fitur Utama Showcase (mirroring Berita Terbaru) ───────── */
+.lp-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.lp-feature-stage {
+  position: relative;
+  min-height: 370px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #062b28;
+  box-shadow: 0 18px 42px rgba(0, 20, 18, 0.28);
+}
+
+.lp-feature-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-feature-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0, 30, 28, 0.22) 0%, rgba(0, 24, 22, 0.26) 44%, rgba(0, 24, 22, 0.92) 100%);
+}
+
+.lp-feature-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lp-circle-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 36, 33, 0.58);
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.lp-circle-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #005c56;
+}
+
+.lp-feature-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lp-sand);
+  color: #16302d;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lp-feature-copy h3 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.lp-feature-copy p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lp-feature-list {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--lp-card);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  box-shadow: 0 18px 42px rgba(0, 20, 18, 0.2);
+}
+
+.lp-feature-item {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 14px;
+  background: var(--lp-card-soft);
+  color: var(--lp-ink);
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.lp-feature-item:hover {
+  border-color: var(--lp-teal);
+  transform: translateX(2px);
+}
+
+.lp-feature-item.is-active {
+  border-color: var(--lp-teal);
+  background: var(--accent-soft);
+}
+
+.lp-feature-item-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--lp-teal);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.lp-feature-item small {
+  display: block;
+  color: var(--lp-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.lp-feature-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.86rem;
+  font-weight: 750;
+  line-height: 1.32;
+}
+
+/* ── Section 4: Gold Circular Medallions Grid (mirroring Pelayanan Pemkot) */
+.lp-services-card {
+  padding: clamp(26px, 4vw, 44px);
+}
+
+.lp-medallion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-top: 10px;
+}
+
+.lp-medallion {
+  padding: 14px 10px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--lp-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 170ms ease, background-color 170ms ease, border-color 170ms ease;
+}
+
+.lp-medallion:hover {
+  transform: translateY(-3px);
+  background: var(--lp-card-soft);
+  border-color: var(--lp-card-border);
+}
+
+.lp-medallion.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lp-medallion-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ab8c56 0%, var(--lp-gold) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(130, 101, 55, 0.28);
+  transition: transform 170ms ease, background 170ms ease;
+}
+
+.lp-medallion:hover .lp-medallion-circle,
+.lp-medallion.is-active .lp-medallion-circle {
+  transform: scale(1.06);
+  background: linear-gradient(145deg, var(--lp-teal) 0%, var(--lp-teal-deep) 100%);
+}
+
+.lp-medallion strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--lp-teal);
+}
+
+:root[data-theme="dark"] .lp-medallion strong {
+  color: #d7ebe5;
+}
+
+.lp-cat-detail {
+  margin-top: 26px;
+  padding: 20px 24px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 16px;
+  background: var(--lp-card-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lp-cat-detail-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lp-cat-detail h3 {
+  margin: 8px 0 4px;
+  font-size: 1.1rem;
+  color: var(--lp-ink);
+}
+
+.lp-cat-detail p {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.lp-detail-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--lp-teal);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lp-detail-cta:hover {
+  background: var(--lp-teal-deep);
+  color: #ffffff;
+}
+
+/* ── Section 5: 3 Role Cards (mirroring Agenda Kota 3-column strip) ───── */
+.lp-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lp-role-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  box-shadow: 0 16px 38px rgba(0, 20, 18, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-role-banner {
+  position: relative;
+  min-height: 146px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+}
+
+.lp-role-banner--kalimas {
+  background-image: linear-gradient(180deg, rgba(0, 48, 44, 0.35), rgba(0, 32, 30, 0.88)), url("brand/kalimas.webp");
+}
+
+.lp-role-banner--bungkul {
+  background-image: linear-gradient(180deg, rgba(0, 48, 44, 0.35), rgba(0, 32, 30, 0.88)), url("brand/bungkul.webp");
+}
+
+.lp-role-banner--jepun {
+  background-image: linear-gradient(180deg, rgba(0, 48, 44, 0.35), rgba(0, 32, 30, 0.88)), url("brand/kembang-jepun.webp");
+}
+
+.lp-role-pill {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lp-sand);
+  color: #16302d;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lp-role-banner h3 {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.lp-role-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+}
+
+.lp-role-body p {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.lp-role-link {
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+/* ── Section 6: Gallery Mosaic (mirroring FOTO section) ───────────────── */
+.lp-gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lp-gal-item {
+  position: relative;
+  margin: 0;
+  min-height: 210px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--lp-teal-deep);
+}
+
+.lp-gal-item--wide {
+  grid-column: span 2;
+}
+
+.lp-gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms ease;
+}
+
+.lp-gal-item:hover img {
+  transform: scale(1.04);
+}
+
+.lp-gal-item figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 16px 12px;
+  background: linear-gradient(180deg, transparent, rgba(0, 24, 22, 0.84));
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* ── Footer (mirroring surabaya.go.id footer) ─────────────────────────── */
+.lp-footer {
+  position: relative;
+  z-index: 2;
+  padding: 46px 0 54px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(0, 44, 40, 0.35), rgba(0, 32, 30, 0.72));
+}
+
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.lp-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lp-footer-brand p {
+  margin: 0;
+  max-width: 44ch;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.lp-footer-credit {
+  margin-top: 14px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.lp-footer h3 {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-sand-hover);
+}
+
+.lp-footer-info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.86rem;
+}
+
+.lp-footer-info a {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lp-footer-info a:hover {
+  color: var(--lp-sand-hover);
+}
+
+.lp-footer-cta p {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.lp-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--lp-sand);
+  color: #16302d;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.lp-footer-btn:hover {
+  background: var(--lp-sand-hover);
+  color: #0e2422;
+}
+
+.lp-footer-cta small {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.76rem;
+}
+
+/* ── Mobile Bottom Dock (mirroring surabaya.go.id mobile bar) ─────────── */
+.lp-mobile-dock {
+  display: none;
+}
+
+/* ── High Contrast & Reduced Motion ───────────────────────────────────── */
+:root[data-contrast="true"] .lp-body::before,
+:root[data-contrast="true"] .lp-body::after,
+:root[data-contrast="true"] .lp-hero-watermark {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-fan-card,
+  .lp-gal-item img,
+  .lp-medallion,
+  .lp-medallion-circle,
+  .lp-progress-fill,
+  .lp-cta-pill,
+  .lp-hero-btn {
+    transition: none;
+  }
+}
+
+/* ── Responsive Breakpoints ───────────────────────────────────────────── */
+@media (max-width: 1040px) {
+  .lp-nav-links {
+    display: none;
+  }
+
+  .lp-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-about-poster {
+    min-height: 220px;
+  }
+
+  .lp-stat-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-map-frame,
+  .lp-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-medallion-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-roles-grid,
+  .lp-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .lp-body {
+    padding-bottom: 68px;
+  }
+
+  body.lp-body::before,
+  body.lp-body::after {
+    width: 68px;
+    opacity: 0.45;
+  }
+
+  .lp-header {
+    top: 12px;
+    padding-inline: 12px;
+  }
+
+  .lp-nav-pill {
+    min-height: 54px;
+    padding: 6px 10px 6px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lp-nav-actions .access-label {
+    display: none;
+  }
+
+  .lp-cta-pill {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+
+  .lp-hero {
+    padding-top: 98px;
+  }
+
+  .lp-fan {
+    margin-top: 32px;
+    margin-bottom: -30px;
+  }
+
+  .lp-fan-card {
+    width: 118px;
+    margin: 0 -16px;
+    border-width: 5px;
+  }
+
+  .lp-fan-card figcaption {
+    font-size: 0.68rem;
+    padding: 16px 8px 8px;
+  }
+
+  .lp-about-box,
+  .lp-workflow-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-vertical-tab {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 10px 14px;
+    justify-content: flex-start;
+  }
+
+  .lp-workflow-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-stat-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-medallion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lp-gallery-mosaic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-gal-item--wide {
+    grid-column: span 1;
+  }
+
+  .lp-mobile-dock {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--lp-teal-deep);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lp-mobile-dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .lp-mobile-dock a:hover,
+  .lp-mobile-dock a:focus-visible {
+    color: var(--lp-sand-hover);
+  }
+}

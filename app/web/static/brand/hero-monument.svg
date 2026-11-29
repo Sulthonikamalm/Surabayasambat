@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560" fill="none">
+  <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Central Tugu Pahlawan fluted spire -->
+    <path d="M280 28 L292 66 L300 442 L260 442 L268 66 Z"/>
+    <line x1="280" y1="42" x2="280" y2="442"/>
+    <line x1="272" y1="78" x2="269" y2="442"/>
+    <line x1="288" y1="78" x2="291" y2="442"/>
+    <!-- Spire finial flame -->
+    <path d="M280 16 C285 24 286 30 280 34 C274 30 275 24 280 16 Z"/>
+    <!-- Pedestal tiers -->
+    <path d="M236 442 L324 442 L338 474 L222 474 Z"/>
+    <path d="M210 474 L350 474 L362 496 L198 496 Z"/>
+    <line x1="170" y1="496" x2="390" y2="496"/>
+
+    <!-- Sura (Shark) leaping arc on upper-left to upper-right -->
+    <path d="M120 270 C128 190 198 134 292 146 C348 153 398 176 432 142 C416 184 388 212 344 224 C368 238 386 254 396 270 C354 252 310 246 266 252 C210 258 172 288 156 322 C132 308 118 292 120 270 Z"/>
+    <!-- Dorsal fin -->
+    <path d="M214 156 C206 118 228 96 256 106 C248 124 252 138 262 146"/>
+    <!-- Gill arcs -->
+    <path d="M226 196 C222 206 222 216 228 224"/>
+    <path d="M240 194 C236 204 236 214 242 222"/>
+    <path d="M254 194 C250 204 250 212 256 220"/>
+    <!-- Tail fluke -->
+    <path d="M402 156 C428 122 456 112 468 122 C452 148 446 168 456 196 C432 188 416 178 402 156 Z"/>
+
+    <!-- Baya (Crocodile) coiling arc on lower-right to lower-left -->
+    <path d="M428 308 C436 376 382 430 296 428 C222 426 164 394 128 424 C144 384 176 356 226 346 C278 336 334 342 374 316 C396 302 414 296 428 308 Z"/>
+    <!-- Crocodile snout & ridges -->
+    <path d="M358 326 C386 312 418 310 434 322 C416 336 388 344 360 346"/>
+    <path d="M248 358 L260 350 L272 358 L284 350 L296 358 L308 350 L320 358"/>
+    <path d="M236 392 C276 404 328 402 368 384"/>
+    <!-- Tail swirl -->
+    <path d="M168 388 C134 394 106 376 102 352 C122 360 144 362 164 354"/>
+
+    <!-- Subtle circular civic halo -->
+    <circle cx="280" cy="282" r="196" stroke-dasharray="6 10" stroke-opacity="0.1"/>
+  </g>
+</svg>

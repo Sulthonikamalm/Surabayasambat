@@ -231,11 +231,16 @@ def reset_password(account_id: str, db: Session = Depends(get_db)):
 
 
 def install_staff_pages(application, templates_dir: Path) -> None:
+    @application.get("/beranda", include_in_schema=False)
+    @application.get("/landing", include_in_schema=False)
+    def landing_page():
+        return FileResponse(templates_dir / "landing.html", headers={"Cache-Control": "no-store"})
+
     @application.get("/", include_in_schema=False)
     def index(request: Request):
         user = request.state.staff_user
         if user is None:
-            return RedirectResponse("/login")
+            return FileResponse(templates_dir / "landing.html", headers={"Cache-Control": "no-store"})
         if user.must_change_password:
             return RedirectResponse("/account")
         if user.role == UserRole.FIELD_OFFICER:

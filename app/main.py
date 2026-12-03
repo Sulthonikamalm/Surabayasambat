@@ -17,13 +17,14 @@ from starlette.concurrency import run_in_threadpool
 
 from app.assignments import assignment_router
 from app.case_matching import matching_router
+from app.public_tracking import public_tracking_router
 from app.auth import COOKIE, install_access_boundary, session_user, validate_origin
 from app.config import Settings, get_settings
 from app.domain import UserRole
 from app.staff import LoginLimits, admin as staff_admin_router, install_staff_pages, router as auth_router
 from app.database import session as db_session
 from app.database.migrate import upgrade_database
-from app.database.models import AcquisitionSource, IngestionRun, ModelPrediction, RawSignal
+from app.database.models import ModelPrediction, RawSignal
 from app.database.session import get_db
 from app.events import EventBroker
 from app.modules.acquisition.routes import router as acquisition_router
@@ -113,6 +114,7 @@ def create_app(settings_override: Settings | None = None, orchestrator_override=
     application.include_router(staff_admin_router)
     application.include_router(assignment_router())
     application.include_router(matching_router())
+    application.include_router(public_tracking_router(hosted=False))
     application.include_router(acquisition_router)
     application.include_router(signals_router)
     application.include_router(intelligence_router)

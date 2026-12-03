@@ -269,6 +269,15 @@ document.querySelectorAll(".lp-medallion").forEach(btn => {
 
 // Wire interactive quick-search bar
 const searchEntries = [
+  {
+    label: "Lacak Progres Aduan Publik (#SBY-xxxxx)",
+    hint: "Pantau status tindak lanjut aduan warga Surabaya tanpa perlu login.",
+    kind: "Lacak",
+    keywords: "lacak kode tracking tiket progres aduan transparansi publik sby",
+    action: () => {
+      window.location.href = "/lacak";
+    },
+  },
   ...Object.entries(CATEGORIES).map(([key, item]) => ({
     label: item.title,
     hint: item.desc,
@@ -304,6 +313,12 @@ const searchEntries = [
 const searchInput = document.getElementById("lp-search-input");
 const searchResults = document.getElementById("lp-search-results");
 
+function parseTrackingCode(raw) {
+  const cleaned = String(raw || "").trim().replace(/^#/, "").trim().toUpperCase();
+  const match = cleaned.match(/^(?:SBY[-\s]?)?(\d{5})$/);
+  return match ? `SBY-${match[1]}` : null;
+}
+
 function closeSearch() {
   if (!searchResults || !searchInput) return;
   searchResults.hidden = true;
@@ -317,11 +332,25 @@ function renderSearch(query) {
     closeSearch();
     return;
   }
-  const matches = searchEntries.filter(entry => entry.keywords.includes(term)).slice(0, 6);
+  const trackingCode = parseTrackingCode(query);
+  const directTrack = trackingCode
+    ? [{
+      label: `Lacak Kode #${trackingCode}`,
+      hint: "Buka halaman pelacakan progres aduan publik tanpa login →",
+      kind: "Kode Lacak",
+      action: () => {
+        window.location.href = `/lacak/${encodeURIComponent(trackingCode)}`;
+      },
+    }]
+    : [];
+  const matches = [
+    ...directTrack,
+    ...searchEntries.filter(entry => entry.keywords.includes(term)),
+  ].slice(0, 6);
   if (!matches.length) {
     const emptyNode = document.createElement("div");
     emptyNode.className = "lp-search-option";
-    emptyNode.textContent = "Tidak ada kecocokan. Coba cari 'jalan', 'banjir', 'Gubeng', atau 'Sambat-AI'.";
+    emptyNode.textContent = "Tidak ada kecocokan. Coba cari 'jalan', 'banjir', 'Gubeng', atau ketik kode '#SBY-56789'.";
     searchResults.replaceChildren(emptyNode);
   } else {
     searchResults.replaceChildren(...matches.map(match => {

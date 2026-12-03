@@ -1,6 +1,6 @@
-import { caseMatching } from "../case-matching.js";
+import { caseMatching } from "../case-matching.js?v=20261202-24";
 import { api, withQuery } from "../api.js";
-import { assignmentBadge, openAssignmentForm } from "../assignments.js";
+import { assignmentBadge, openAssignmentForm, trackingCodePill } from "../assignments.js?v=20261202-24";
 import {
   badge,
   clear,
@@ -36,6 +36,7 @@ const CHART_COLORS = ["#18755a", "#175cd3", "#e86516", "#9a6700", "#7f56d9", "#0
 const URGENCY_COLORS = { critical: "#b42318", high: "#e86516", medium: "#d29b00", low: "#23855e" };
 
 function number(value, fallback = 0) {
+  if (value === null || value === undefined || value === "") return fallback;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
@@ -796,6 +797,7 @@ export async function mountAnalysis(ctx) {
         el("td", {}, [validCoordinate(issue) ? badge("Terpetakan", "done") : badge("Belum ditemukan")]),
         ctx.user?.role === "ADMIN" ? el("td", {}, issue.assignment ? [
           assignmentBadge(issue.assignment),
+          trackingCodePill(issue.assignment),
           el("span", { className: "table-secondary", text: issue.assignment.assignee_name || "" }),
         ] : [badge(issue.assignment_unavailable || !issue.assignment_ref ? "Status belum tersedia" : "Belum ditugaskan")]) : null,
         el("td", { className: "table-actions" }, [el("button", { className: "button button-quiet", type: "button", text: "Lihat detail", onClick: () => openIssue(issue) }),
@@ -1048,7 +1050,7 @@ export async function mountAnalysis(ctx) {
 
   function openIssue(issue) {
     const link = safeHttpUrl(issue.postUrl);
-    const confidence = Number(issue.locationConfidence);
+    const confidence = number(issue.locationConfidence, NaN);
     const quality = analysisQualityMeta(issue.analysisQuality, issue.groundingLabel);
     const body = [
       el("div", { className: "dialog-grid" }, [

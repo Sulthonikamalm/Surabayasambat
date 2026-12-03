@@ -1,9 +1,9 @@
 import { api } from "./api.js";
 import { el, loading } from "./dom.js";
-import { mountAnalysis } from "./views/analysis.js?v=20261130-14";
+import { mountAnalysis } from "./views/analysis.js?v=20261202-24";
 import { mountMonitoring } from "./views/monitoring.js?v=20261130-11";
 import { mountAiAnalysis } from "./views/ai-analysis.js?v=20261130-12";
-import { mountAssignments } from "./views/assignments.js?v=20261130-15";
+import { mountAssignments } from "./views/assignments.js?v=20261202-24";
 
 const mount = document.getElementById("app-content");
 const main = document.getElementById("main-content");

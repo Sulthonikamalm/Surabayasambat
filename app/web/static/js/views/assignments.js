@@ -1,5 +1,5 @@
 import { api, withQuery } from "../api.js";
-import { taskPanel, taskSummary } from "../assignment-progress.js?v=20261130-15";
+import { taskPanel, taskSummary } from "../assignment-progress.js?v=20261202-24";
 import { badge, clear, el, empty, errorState, field, pageHeading, surfaceHeader } from "../dom.js";
 import { formatNumber } from "../format.js";
 
@@ -65,6 +65,7 @@ export async function mountAssignments(ctx) {
     ["review", "Perlu ditinjau"],
     ["blocked", "Hambatan aktif"],
     ["late", "Lewat tenggat"],
+    ["ig_pending", "Belum dibalas IG"],
   ].map(([name, label]) => {
     const input = el("input", { type: "checkbox", name, value: "true" });
     return {
@@ -115,7 +116,7 @@ export async function mountAssignments(ctx) {
     pageHeading(
       "analysis",
       "Penugasan",
-      "Pantau progres pengerjaan, hambatan lapangan, dan tinjau hasil dari seluruh penugasan yang telah diberikan.",
+      "Pantau progres pengerjaan, hambatan lapangan, kode lacak publik, dan balasan komentar warga dalam satu halaman.",
     ),
     summaryMount,
     focusedMount,
@@ -130,10 +131,11 @@ export async function mountAssignments(ctx) {
     const done = Number(counts.done) || 0;
     const late = Number(counts.late) || 0;
     const blocked = Number(counts.blocked) || 0;
+    const igPending = Number(counts.ig_pending) || 0;
     const attention = late + blocked;
 
     summaryMount.replaceChildren(
-      summaryCard("Total Penugasan", total, `${formatNumber(active)} sedang berjalan`),
+      summaryCard("Total Penugasan", total, `${formatNumber(active)} aktif · ${formatNumber(igPending)} belum dibalas IG`),
       summaryCard("Perlu Ditinjau", review, "Menunggu persetujuan atau tindakan"),
       summaryCard(
         "Perlu Perhatian",
@@ -147,7 +149,7 @@ export async function mountAssignments(ctx) {
 
   function hasActiveFilter() {
     const data = Object.fromEntries(new FormData(filtersForm));
-    return Boolean(data.assignee_id || data.status || data.review || data.blocked || data.late);
+    return Boolean(data.assignee_id || data.status || data.review || data.blocked || data.late || data.ig_pending);
   }
 
   function renderFocused(taskId) {
@@ -220,7 +222,8 @@ export async function mountAssignments(ctx) {
         ));
       } else {
         listMount.replaceChildren(...result.items.map(task => {
-          const panel = taskPanel(task.id, task.summary, ctx.user, updated => {
+          const summaryTitle = task.tracking_code ? `#${task.tracking_code} · ${task.summary}` : task.summary;
+          const panel = taskPanel(task.id, summaryTitle, ctx.user, updated => {
             panel.preview.replaceChildren(...taskSummary(updated));
             ctx.toast("Pembaruan penugasan tersimpan.");
             ctx.dataChanged("assignments");

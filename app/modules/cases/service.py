@@ -5,7 +5,7 @@ import json
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database.models import CaseEvent, ComplaintCase, RawSignal
+from app.database.models import CaseEvent, ComplaintCase
 from app.domain import VerificationStatus, WorkflowStatus, validate_workflow_transition
 from app.modules.cases.schemas import WorkflowUpdate
 

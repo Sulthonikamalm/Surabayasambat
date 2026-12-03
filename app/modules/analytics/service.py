@@ -8,7 +8,7 @@ from datetime import date, datetime, time, timedelta, timezone
 import json
 import math
 
-from sqlalchemy import String, and_, cast, func, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.database.models import (

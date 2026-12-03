@@ -1,6 +1,6 @@
 import { api, submitOnce } from "./api.js";
-import { showAssignments } from "./assignment-progress.js";
-import { showOfficerWorkspace } from "./officer-workspace.js";
+import { showAssignments } from "./assignment-progress.js?v=20261202-24";
+import { showOfficerWorkspace } from "./officer-workspace.js?v=20261202-24";
 import { el, field } from "./dom.js";
 
 document.body.dataset.staffView = ({

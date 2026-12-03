@@ -15,7 +15,7 @@
   <script src="/static/js/theme.js?v=20261130-21"></script>
   <link rel="stylesheet" href="/static/styles.css?v=20261130-21">
   <link rel="stylesheet" href="/static/landing.css?v=20261130-21">
-  <script type="module" src="/static/js/landing.js?v=20261130-21"></script>
+  <script type="module" src="/static/js/landing.js?v=20261202-23"></script>
 </head>
 <body class="lp-body">
   <a class="skip-link" href="#lp-main">Lewati ke konten utama</a>
@@ -35,6 +35,7 @@
         <a href="#tentang">Tentang</a>
         <a href="#fitur-utama">Fitur Utama</a>
         <a href="#kategori">Kategori Aduan</a>
+        <a href="/lacak">Lacak Aduan</a>
       </nav>
 
       <div class="lp-nav-actions">
@@ -63,7 +64,7 @@
 
           <!-- Interactive Deep-Green Quick Search Bar -->
           <div class="lp-search-wrap">
-            <label class="lp-sr-only" for="lp-search-input">Cari kategori aduan, wilayah kecamatan, atau fitur SurabayaSambat</label>
+            <label class="lp-sr-only" for="lp-search-input">Cari kategori aduan, wilayah kecamatan, atau ketik kode lacak aduan</label>
             <div class="lp-search-pill">
               <svg class="lp-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -74,7 +75,7 @@
                 class="lp-search-input"
                 type="search"
                 autocomplete="off"
-                placeholder="Cari aduan, kecamatan, atau fitur…"
+                placeholder="Cari aduan, kecamatan, atau kode #SBY-56789…"
                 aria-controls="lp-search-results"
                 aria-expanded="false"
               >
@@ -84,6 +85,7 @@
 
           <div class="lp-hero-actions">
             <a class="lp-btn lp-btn--green" href="/login">Masuk Portal Staf</a>
+            <a class="lp-btn lp-btn--outline" href="/lacak">Lacak Progres Aduan</a>
           </div>
         </div>
 
@@ -568,6 +570,7 @@
         <h3>Wilayah &amp; Navigasi</h3>
         <ul>
           <li>Kota Surabaya, Jawa Timur (31 Kecamatan · 153 Kelurahan)</li>
+          <li><a href="/lacak">Lacak Progres Aduan Publik</a></li>
           <li><a href="#tentang">Tentang SurabayaSambat</a></li>
           <li><a href="#peta-wilayah">Peta 5 Wilayah &amp; 31 Kecamatan</a></li>
           <li><a href="#kategori">8 Kategori Aduan</a></li>
@@ -589,9 +592,9 @@
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       <span>Beranda</span>
     </a>
-    <a href="#tentang">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="1"/></svg>
-      <span>Tentang</span>
+    <a href="/lacak">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <span>Lacak</span>
     </a>
     <a href="#peta-wilayah">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>

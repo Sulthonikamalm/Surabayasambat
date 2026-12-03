@@ -88,6 +88,10 @@ def install_access_boundary(application, origin: str, test_identity=None):
                 return JSONResponse({"detail": "Origin permintaan tidak diizinkan."}, status_code=403)
         if path in public_paths:
             return await call_next(request)
+        if request.method in {"GET", "HEAD", "OPTIONS"} and (
+            path == "/api/public/track" or path.startswith("/api/public/track/")
+        ):
+            return await call_next(request)
 
         user = (test_identity(request) if test_identity is not None
                 else await run_in_threadpool(session_user, request.cookies.get(COOKIE)))

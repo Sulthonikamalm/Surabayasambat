@@ -1,0 +1,778 @@
+/* Public Tracking Portal (/lacak) — Mobile-First Civic Transparency UI */
+
+.track-body .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.track-body {
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.track-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.track-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px clamp(16px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.track-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.track-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.track-nav a:hover {
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.track-nav a.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.track-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vw, 36px) clamp(16px, 3vw, 28px) 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Hero & Search Card */
+.track-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(135deg, #0a3d3a 0%, #0f5650 62%, #14695f 100%);
+  color: #f6faf8;
+  box-shadow: var(--shadow-md);
+}
+
+.track-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 92% 18%, rgba(201, 161, 90, 0.24), transparent 45%);
+  pointer-events: none;
+}
+
+.track-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.track-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(232, 207, 168, 0.35);
+  color: #f5e6c8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.track-hero h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.track-lead {
+  margin: 0 0 22px;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.58;
+  color: rgba(242, 249, 246, 0.9);
+}
+
+.track-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(5, 28, 26, 0.24);
+}
+
+.track-search-box:focus-within {
+  border-color: #e8cfa8;
+}
+
+.track-search-hash {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0b4f4a;
+  user-select: none;
+}
+
+.track-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #162422;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 4px;
+}
+
+.track-search-box input::placeholder {
+  color: #6b7d78;
+  font-weight: 400;
+}
+
+.track-search-btn {
+  flex-shrink: 0;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: 700;
+  background: #0b4f4a;
+  color: #ffffff;
+  border: 1px solid #0b4f4a;
+}
+
+.track-search-btn:hover {
+  background: #083935;
+}
+
+.track-form-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(235, 246, 242, 0.85);
+}
+
+.track-form-hint code {
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.14);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #f8ecd4;
+}
+
+/* Result Cards */
+.track-result:empty {
+  display: none;
+}
+
+.track-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.track-status-banner {
+  padding: clamp(18px, 3vw, 26px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface-alt);
+}
+
+.track-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.track-code-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.track-status-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.track-status-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+.track-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 5-Step Progress Stepper */
+.track-stepper-wrap {
+  padding: clamp(18px, 3vw, 26px);
+  border-bottom: 1px solid var(--border);
+}
+
+.track-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.track-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.track-step-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.track-step-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.track-step[data-state="done"] .track-step-dot {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: #ffffff;
+}
+
+.track-step[data-state="done"] .track-step-label {
+  color: var(--ink);
+}
+
+.track-step[data-state="current"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.track-step[data-state="current"] .track-step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px rgba(11, 79, 74, 0.16);
+}
+
+.track-step[data-state="current"] .track-step-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.track-step[data-state="skipped"] {
+  opacity: 0.55;
+}
+
+/* Detail & Map Grid */
+.track-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(18px, 3vw, 26px);
+  border-bottom: 1px solid var(--border);
+}
+
+.track-meta-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.track-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.track-meta-item--full {
+  grid-column: 1 / -1;
+}
+
+.track-meta-item span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.track-meta-item strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.track-map-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-map-canvas {
+  width: 100%;
+  height: 240px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  z-index: 1;
+}
+
+.track-map-empty {
+  height: 240px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  gap: 6px;
+}
+
+.track-map-caption {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Timeline & Evidence */
+.track-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 20px;
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.track-section-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.track-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.track-timeline-item {
+  position: relative;
+  padding-left: 14px;
+}
+
+.track-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.track-timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.track-timeline-head strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.track-timeline-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.track-timeline-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.track-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.track-evidence-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface-alt);
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.track-evidence-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-evidence-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.track-evidence-card figcaption {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-evidence-empty {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Error / Loading States */
+.track-state-card {
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-state-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.track-state-card p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Showcase Discovery Grid */
+.track-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.track-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.track-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.track-showcase-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.track-showcase-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.track-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.track-sample-btn {
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.track-sample-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-sample-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.track-sample-code {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.track-sample-summary {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.track-sample-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Footer */
+.track-footer {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.track-footer p {
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.track-footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.track-footer-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.track-footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Dark theme refinements */
+:root[data-theme="dark"] .track-search-box {
+  background: #102422;
+  border-color: rgba(154, 216, 205, 0.3);
+}
+
+:root[data-theme="dark"] .track-search-hash {
+  color: #9ad8cd;
+}
+
+:root[data-theme="dark"] .track-search-box input {
+  color: #eff6f3;
+}
+
+:root[data-theme="dark"] .track-search-box input::placeholder {
+  color: #95b2ab;
+}
+
+:root[data-theme="dark"] .track-search-btn {
+  background: #9ad8cd;
+  color: #082926;
+  border-color: #9ad8cd;
+}
+
+/* Responsive Mobile First Polish */
+@media (max-width: 860px) {
+  .track-detail-grid,
+  .track-lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .track-stepper {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .track-step {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 12px;
+  }
+
+  .track-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .track-header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .track-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .track-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 0.86rem;
+  }
+
+  .track-search-box {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+
+  .track-search-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .track-meta-list {
+    grid-template-columns: 1fr;
+  }
+}

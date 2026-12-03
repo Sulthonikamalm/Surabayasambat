@@ -264,6 +264,11 @@ def install_staff_pages(application, templates_dir: Path) -> None:
     def landing_page():
         return FileResponse(templates_dir / "landing.html", headers={"Cache-Control": "no-store"})
 
+    @application.get("/lacak", include_in_schema=False)
+    @application.get("/lacak/{tracking_code}", include_in_schema=False)
+    def tracking_page(tracking_code: str | None = None):
+        return FileResponse(templates_dir / "tracking.html", headers={"Cache-Control": "no-store"})
+
     @application.get("/dashboard", include_in_schema=False)
     def dashboard_page(request: Request):
         user = request.state.staff_user

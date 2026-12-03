@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Body, Depends, FastAPI, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -50,6 +51,7 @@ from app.hosted_demo import (
     write_state_cookie,
 )
 from app.hosted_demo_corpus import prebuilt_demo_catalog
+from app.public_tracking import public_tracking_router
 from app.staff import admin, install_staff_pages, router
 
 ROOT = Path(PROJECT_ROOT)
@@ -133,7 +135,7 @@ def snapshot_table_count():
 
 
 def _demo_json(payload: Any, state: dict[str, Any], *, dirty: bool = False, status_code: int = 200) -> JSONResponse:
-    response = JSONResponse(payload, status_code=status_code)
+    response = JSONResponse(jsonable_encoder(payload), status_code=status_code)
     if dirty:
         write_state_cookie(response, state, settings)
     return response
@@ -156,6 +158,7 @@ async def seed_demo_assignments_once(request: Request, call_next):
     if should_seed_demo_assignments() and (
         path.startswith("/api/assignments")
         or path.startswith("/api/admin/users")
+        or path.startswith("/api/public/track")
         or path == "/api/analytics/dashboard"
     ):
         _maybe_seed_assignments()
@@ -167,6 +170,7 @@ app.include_router(router)
 app.include_router(admin)
 app.include_router(assignment_router(lambda ref: snapshot_catalog().get(ref)))
 app.include_router(matching_router(lambda ref: snapshot_catalog().get(ref)))
+app.include_router(public_tracking_router(hosted=True))
 install_staff_pages(app, ROOT / "app/web/templates")
 # The Vercel runtime can lack OS MIME registry entries for WebP, SVG, and ICO.
 mimetypes.add_type("image/webp", ".webp")

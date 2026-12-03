@@ -31,12 +31,6 @@ export function clear(node, ...children) {
   return node;
 }
 
-export function fragment(...children) {
-  const result = document.createDocumentFragment();
-  result.append(...children.flat(Infinity).filter(Boolean));
-  return result;
-}
-
 export function field({
   id,
   label,

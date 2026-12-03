@@ -1,5 +1,5 @@
 import { api, submitOnce } from "./api.js";
-import { openAssignmentForm } from "./assignments.js";
+import { openAssignmentForm } from "./assignments.js?v=20261202-24";
 import { badge, detailValue, el, field, safeHttpUrl } from "./dom.js";
 import { formatDate } from "./format.js";
 

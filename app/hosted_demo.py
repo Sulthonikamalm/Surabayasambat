@@ -36,13 +36,10 @@ from app.hosted_demo_corpus import (
     BATCH_SIZE,
     CATEGORIES,
     INITIAL_PENDING_COUNT,
-    MAX_CURATED_BATCHES,
     URGENCY_LABELS,
-    batch_range,
     build_batch_posts,
     get_batch_entries,
     get_entries_up_to_batch,
-    prebuilt_demo_catalog,
 )
 
 DEMO_COOKIE = "surabayasambat_demo_state"

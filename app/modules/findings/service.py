@@ -21,7 +21,7 @@ from app.database.models import (
 from app.domain import DeskReviewDecision, FieldTaskStatus, UserRole, VerificationStatus, WorkflowStatus
 from app.modules.findings.schemas import DeskReviewRequest, FieldAssignmentRequest
 from app.modules.intelligence.taxonomy import TaxonomyRegistry
-from app.presentation import CATEGORY_LABELS, FINDING_STATUS_LABELS, category_label, indonesia_time, urgency_label, workflow_label
+from app.presentation import FINDING_STATUS_LABELS, category_label, indonesia_time, urgency_label, workflow_label
 
 
 URGENCY_WEIGHT = {"critical": 4, "high": 3, "medium": 2, "low": 1}

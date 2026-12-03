@@ -19,6 +19,14 @@ from app.database.models import (DeskReview, FieldVerification, FindingAssignmen
                                  ModelPrediction, RawSignal, StaffAccount, utcnow)
 from app.database.session import get_db
 from app.domain import UserRole
+from app.public_tracking import (
+    allocate_unique_tracking_code,
+    build_ig_reply_template,
+    default_ig_reply_state,
+    parse_context,
+    resolve_tracking_code,
+    tracking_url_for,
+)
 
 
 class AssignmentCreate(BaseModel):
@@ -29,6 +37,10 @@ class AssignmentCreate(BaseModel):
     location_hint: Annotated[str, StringConstraints(strip_whitespace=True, max_length=512)] | None = None
     due_at: AwareDatetime
 
+
+class IgReplyUpdate(BaseModel):
+    replied: bool = True
+    mode: Literal["manual_assist", "graph_api"] = "manual_assist"
 
 
 Note = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
@@ -122,24 +134,46 @@ def lock_signal(db, signal_id):
     db.execute(update(RawSignal).where(RawSignal.id == signal_id).values(id=RawSignal.id))
 
 
-def context(item):
-    return {
+def context(item, *, tracking_code: str | None = None):
+    data = {
         "summary": item.get("summary") or "Indikasi masalah",
         "category": item.get("category_label"),
+        "urgency": item.get("urgency"),
+        "urgency_label": item.get("urgency_label"),
         "source_url": item.get("post_url"),
         "source_text": (item.get("raw_text") or "")[:4000],
         "source_at": item.get("timestamp"),
         "comment_created_at": item.get("comment_created_at"),
         "category_key": item.get("category"),
         "match_location": item.get("location"),
+        "ig_reply": {
+            "mode": "manual_assist",
+            "status": "PENDING",
+            "replied_at": None,
+            "replied_by": None,
+        },
     }
+    if tracking_code:
+        data["tracking_code"] = tracking_code
+    return data
 
 
 def public(task, officer, latest=None):
+    ctx = parse_context(task.context_json)
     status = latest.status if latest else "ASSIGNED"
     action_id = latest.action_assignee_id if latest else None
     due_at = latest.action_due_at if action_id else task.due_at
-    return {**json.loads(task.context_json), "id": task.id, "kind": task.kind, "status": status,
+    code = resolve_tracking_code(task, ctx)
+    ig_reply = default_ig_reply_state(ctx)
+    reply_template = build_ig_reply_template(
+        code=code,
+        summary=ctx.get("summary"),
+        location_hint=task.location_hint,
+        status=status,
+    )
+    return {**ctx, "id": task.id, "kind": task.kind, "status": status,
+            "tracking_code": code, "tracking_url": tracking_url_for(code),
+            "ig_reply": ig_reply, "ig_reply_template": reply_template,
             "assignee_name": latest.action_assignee_name if action_id else officer.name,
             "assignee_id": action_id or officer.id, "instructions": task.instructions,
             "location_hint": task.location_hint, "due_at": as_utc(due_at), "created_at": as_utc(task.created_at),
@@ -240,10 +274,12 @@ def create_assignment_record(db, item, payload, user):
     if active.rowcount != 1:
         raise HTTPException(422, "Pilih akun Petugas aktif.")
     officer = db.get(StaffAccount, payload.assignee_id)
-    task = FindingAssignment(id=str(uuid4()), finding_ref=payload.finding_ref, kind=payload.kind,
+    task_id = str(uuid4())
+    tracking_code = allocate_unique_tracking_code(db, task_id)
+    task = FindingAssignment(id=task_id, finding_ref=payload.finding_ref, kind=payload.kind,
                              assignee_id=officer.id, created_by=user.id, instructions=payload.instructions,
                              due_at=payload.due_at.astimezone(timezone.utc), location_hint=hint,
-                             context_json=json.dumps(context(item), ensure_ascii=False))
+                             context_json=json.dumps(context(item, tracking_code=tracking_code), ensure_ascii=False))
     db.add(task)
     return task, officer
 
@@ -350,7 +386,8 @@ def assignment_router(snapshot_lookup=None):
                   status: Literal["ASSIGNED", "IN_PROGRESS", "REPORTED", "ACTION_REVIEW", "AWAITING_DISPATCH",
                                   "CLOSED_NO_ACTION", "APPROVED", "COMPLETED", "CANCELLED"] | None = None,
                   review: bool = False,
-                  blocked: bool = False, late: bool = False, db=Depends(get_db)):
+                  blocked: bool = False, late: bool = False,
+                  ig_pending: bool = False, db=Depends(get_db)):
         all_items = list_tasks(db)
         counts = {
             "total": len(all_items),
@@ -359,13 +396,44 @@ def assignment_router(snapshot_lookup=None):
             "done": sum(1 for task in all_items if task["status"] in {"APPROVED", "COMPLETED", "CLOSED_NO_ACTION"}),
             "blocked": sum(1 for task in all_items if task["blocker"]),
             "late": sum(1 for task in all_items if task["overdue"]),
+            "ig_pending": sum(
+                1 for task in all_items
+                if not task.get("legacy") and (task.get("ig_reply") or {}).get("status") != "REPLIED"
+            ),
         }
         tasks = [task for task in all_items if
                  (status is None or task["status"] == status) and
                  (not review or task["status"] in {"REPORTED", "ACTION_REVIEW"}) and
                  (assignee_id is None or task["assignee_id"] == assignee_id) and
-                 (not blocked or task["blocker"]) and (not late or task["overdue"])]
+                 (not blocked or task["blocker"]) and (not late or task["overdue"]) and
+                 (not ig_pending or (not task.get("legacy") and (task.get("ig_reply") or {}).get("status") != "REPLIED"))]
         return {**paginate(tasks, page), "counts": counts, "total_filtered": len(tasks)}
+
+    @router.post("/{task_id}/ig-reply")
+    def mark_ig_reply(task_id: str, payload: IgReplyUpdate, user=Depends(require_roles(UserRole.ADMIN)), db=Depends(get_db)):
+        row = db.execute(new_rows().where(FindingAssignment.id == task_id)).first()
+        if not row:
+            raise HTTPException(404, "Penugasan tidak ditemukan.")
+        task, officer, latest = row
+        ctx = parse_context(task.context_json)
+        ctx["tracking_code"] = resolve_tracking_code(task, ctx)
+        if payload.replied:
+            ctx["ig_reply"] = {
+                "mode": payload.mode,
+                "status": "REPLIED",
+                "replied_at": utcnow().isoformat(),
+                "replied_by": user.name,
+            }
+        else:
+            ctx["ig_reply"] = {
+                "mode": payload.mode,
+                "status": "PENDING",
+                "replied_at": None,
+                "replied_by": None,
+            }
+        task.context_json = json.dumps(ctx, ensure_ascii=False)
+        db.commit()
+        return public(task, officer, latest)
 
     @router.get("/{task_id}")
     def detail(task_id: str, user=Depends(require_roles(UserRole.ADMIN, UserRole.FIELD_OFFICER)), db=Depends(get_db)):

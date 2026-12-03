@@ -1,5 +1,12 @@
 import { api, submitOnce, withQuery } from "./api.js";
-import { assignmentBadge, assignmentDetail, assignmentKind } from "./assignments.js";
+import {
+  assignmentBadge,
+  assignmentDetail,
+  assignmentKind,
+  igReplyBadge,
+  publicTrackingBox,
+  trackingCodePill,
+} from "./assignments.js?v=20261202-24";
 import { badge, detailValue, el, field } from "./dom.js";
 import { formatDate } from "./format.js";
 
@@ -30,6 +37,8 @@ export function taskSummary(task) {
   return [
     el("div", { className: "staff-toolbar" }, [
       assignmentBadge(task),
+      trackingCodePill(task),
+      igReplyBadge(task),
       task.overdue ? badge("Lewat tenggat", "review") : null,
       task.blocker ? badge("Hambatan aktif", "review") : null,
     ]),
@@ -99,10 +108,19 @@ export function taskPanel(id, fallbackSummary, user, onSaved, open = false) {
 
   async function refresh() {
     current = await api(taskPath(id));
-    heading.textContent = current.summary;
+    heading.textContent = current.tracking_code ? `#${current.tracking_code} · ${current.summary}` : current.summary;
+    const trackingBox = admin && !current.legacy && current.tracking_code
+      ? publicTrackingBox(current, {
+        onUpdated: updated => {
+          current = { ...current, ...updated };
+          onSaved(current);
+        },
+      })
+      : null;
     record.replaceChildren(...[
-      ...assignmentDetail(current), current.overdue ? badge("Lewat tenggat", "review") : null,
+      ...assignmentDetail(current, { showIgReply: admin }), current.overdue ? badge("Lewat tenggat", "review") : null,
       current.blocker ? detailValue("Hambatan aktif", current.blocker) : null,
+      trackingBox,
       current.legacy ? null : taskStages(current),
     ].filter(Boolean));
     timeline.replaceChildren(historyTitle, taskHistory(current));

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from collections import defaultdict
-
 
 def classification_metrics(y_true: list[str], y_pred: list[str]) -> dict:
     if len(y_true) != len(y_pred):

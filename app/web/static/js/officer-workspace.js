@@ -1,6 +1,6 @@
 import { api, withQuery } from "./api.js";
-import { assignmentActions, taskPanel } from "./assignment-progress.js";
-import { assignmentBadge, assignmentKind } from "./assignments.js";
+import { assignmentActions, taskPanel } from "./assignment-progress.js?v=20261202-24";
+import { assignmentBadge, assignmentKind } from "./assignments.js?v=20261202-24";
 import { badge, el, field } from "./dom.js";
 import { formatDate, formatNumber } from "./format.js";
 

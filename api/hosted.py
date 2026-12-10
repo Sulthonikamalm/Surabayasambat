@@ -52,10 +52,10 @@ from app.hosted_demo import (
 )
 from app.hosted_demo_corpus import prebuilt_demo_catalog
 from app.public_tracking import public_tracking_router
-from app.staff import admin, install_staff_pages, router
+from app.staff import LoginLimits, admin, install_staff_pages, router
 
 ROOT = Path(PROJECT_ROOT)
-SNAPSHOTS = json.loads((ROOT / "app/hosted_snapshots.json").read_text())
+SNAPSHOTS = json.loads((ROOT / "app/hosted_snapshots.json").read_text(encoding="utf-8"))
 settings = get_settings()
 if os.getenv("VERCEL") == "1" and not settings.database_url.startswith("postgresql+psycopg://"):
     raise RuntimeError("Configure the persistent Vercel staff database.")
@@ -102,7 +102,7 @@ def dashboard_pages():
 
 @lru_cache
 def snapshot_match_metadata():
-    return json.loads((ROOT / "api" / "analytics_match_metadata.json").read_text())
+    return json.loads((ROOT / "api" / "analytics_match_metadata.json").read_text(encoding="utf-8"))
 
 
 def snapshot_findings(data):
@@ -120,7 +120,7 @@ def snapshot_findings(data):
 @lru_cache
 def _base_snapshot_catalog():
     return {item["assignment_ref"]: item for path in dashboard_pages()
-            for item in snapshot_findings(json.loads(path.read_text()))}
+            for item in snapshot_findings(json.loads(path.read_text(encoding="utf-8")))}
 
 
 def snapshot_catalog():
@@ -131,7 +131,7 @@ def snapshot_catalog():
 
 @lru_cache
 def snapshot_table_count():
-    return sum(len(json.loads(path.read_text())["table"]["items"]) for path in dashboard_pages())
+    return sum(len(json.loads(path.read_text(encoding="utf-8"))["table"]["items"]) for path in dashboard_pages())
 
 
 def _demo_json(payload: Any, state: dict[str, Any], *, dirty: bool = False, status_code: int = 200) -> JSONResponse:
@@ -149,7 +149,7 @@ def _maybe_seed_assignments() -> None:
 
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.state.login_limits = HostedLoginLimits()
+app.state.login_limits = LoginLimits() if settings.database_url.startswith("sqlite:") else HostedLoginLimits()
 
 
 @app.middleware("http")
@@ -209,8 +209,8 @@ def health(evidence: bool = False):
             verify_evidence_storage()
         except HTTPException:
             return JSONResponse({"status": "unavailable", "evidence": "unavailable"}, status_code=503)
-        return {"status": "ok", "mode": "snapshot", "evidence": "ready"}
-    return {"status": "ok", "mode": "snapshot"}
+        return {"status": "ok", "mode": "snapshot", "evidence": "ready", "simulation_demo": True}
+    return {"status": "ok", "mode": "snapshot", "simulation_demo": True}
 
 
 # ---------------------------------------------------------------------------

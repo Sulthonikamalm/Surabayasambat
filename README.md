@@ -49,7 +49,13 @@ Untuk menjalankan versi penuh dengan fitur *scraping* dan analisis AI aktif, And
 
 ---
 
-## 🌐 Mode Demo (Vercel)
+## Demo interaktif (lokal dan Vercel)
+
+Jalankan `py -3.11 run_demo.py` dari direktori proyek untuk memakai simulasi Vercel secara lokal pada `http://127.0.0.1:8001`. Demo menyimpan data di `data/demo-local.db` dan membuat dua akun lokal di `data/demo-local-credentials.json`. Gunakan akun `demo-admin` untuk Monitoring Data dan Analisis AI. Akun `demo-petugas` hanya dapat mengakses alur petugas.
+
+Untuk presentasi, buka **Monitoring Data → Ambil Data Terbaru**, tunggu hingga selesai, lalu buka **Analisis AI → Mulai analisis**. Temuan yang sudah dianalisis muncul pada daftar dan peta. Tautan **Lihat contoh pelacakan** membuka skenario jalan berlubang, genangan, dan sampah tanpa login. Foto ilustrasi AI ditampilkan terpisah dari bukti lapangan terverifikasi.
+
+## 🌐 Mode Demo Statis (arsip)
 
 Aplikasi ini dilengkapi dengan versi Demo Statis yang cocok untuk presentasi tanpa perlu menyalakan server AI yang berat. Mode ini menggunakan data simulasi (ekspor dari *database* SQLite).
 

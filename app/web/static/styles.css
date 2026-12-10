@@ -1544,3 +1544,23 @@ main:focus { outline: none; }
   min-height: 1em;
 }
 
+.demo-session:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  width: min(1200px, calc(100% - 2rem));
+  margin: .7rem auto 0;
+  padding: .65rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sand);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .875rem;
+}
+
+.demo-session p { margin: 0; }
+.demo-session a { color: var(--accent); font-weight: 700; }
+

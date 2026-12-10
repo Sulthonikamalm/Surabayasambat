@@ -155,6 +155,8 @@ def context(item, *, tracking_code: str | None = None):
     }
     if tracking_code:
         data["tracking_code"] = tracking_code
+    if item.get("simulation_demo") is True:
+        data["simulation_demo"] = True
     return data
 
 

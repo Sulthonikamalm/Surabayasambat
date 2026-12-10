@@ -20,6 +20,7 @@ from app.assignment_evidence import EvidenceStorage
 from app.config import get_settings
 from app.database.models import FindingAssignment, FindingAssignmentUpdate
 from app.database.session import get_db
+from app.demo_examples import DEMO_SHOWCASE_IDS, demo_illustration, is_simulated
 from app.presentation import CATEGORY_LABELS, URGENCY_LABELS
 
 CODE_PREFIX = "SBY"
@@ -473,6 +474,8 @@ def public_tracking_payload(
     return {
         "tracking_code": code,
         "tracking_url": tracking_url_for(code, origin=origin),
+        "simulation_demo": is_simulated(task.id, ctx),
+        "demo_illustration": demo_illustration(task.id, ctx),
         "status_code": meta["status_code"],
         "status_label": meta["status_label"],
         "status_tone": meta["status_tone"],
@@ -535,19 +538,21 @@ def public_tracking_router(*, hosted: bool = False) -> APIRouter:
     limiter = PublicTrackRateLimit(max_requests=60, window_seconds=60)
 
     @router.get("")
-    def showcase_tracked_cases(request: Request, response: Response, db: Session = Depends(get_db)):
+    def showcase_tracked_cases(request: Request, response: Response, demo: bool = False, db: Session = Depends(get_db)):
         """Return up to 4 representative public tracked cases across statuses for discovery."""
         response.headers["Cache-Control"] = "no-store"
         origin = public_origin(request)
-        tasks = list(
-            db.scalars(
-                select(FindingAssignment).order_by(FindingAssignment.created_at.desc()).limit(30)
-            ).all()
-        )
+        query = select(FindingAssignment)
+        if demo:
+            fixtures = {task.id: task for task in db.scalars(query.where(FindingAssignment.id.in_(DEMO_SHOWCASE_IDS)))}
+            tasks = [fixtures[task_id] for task_id in DEMO_SHOWCASE_IDS if task_id in fixtures]
+        else:
+            tasks = list(db.scalars(query.order_by(FindingAssignment.created_at.desc()).limit(30)))
         if not tasks:
             return {"items": [], "total_tracked": 0}
 
         buckets: dict[str, list[dict[str, Any]]] = {"running": [], "review": [], "done": []}
+        cards = []
         for task in tasks:
             events = _load_events(db, task.id)
             full = public_tracking_payload(task, events, origin=origin)
@@ -562,8 +567,14 @@ def public_tracking_router(*, hosted: bool = False) -> APIRouter:
                 "status_tone": full["status_tone"],
                 "stage_index": full["stage_index"],
                 "updated_at": full["updated_at"],
+                "simulation_demo": full["simulation_demo"],
+                "demo_illustration": full["demo_illustration"],
             }
+            cards.append(card)
             buckets.setdefault(full["status_tone"], []).append(card)
+
+        if demo:
+            return {"items": cards, "total_tracked": len(cards)}
 
         picked: list[dict[str, Any]] = []
         for tone in ("running", "review", "done", "done"):

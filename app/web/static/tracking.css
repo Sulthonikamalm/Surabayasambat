@@ -546,6 +546,23 @@
   color: var(--muted);
 }
 
+.track-demo-photo img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.track-demo-photo + .track-section-title {
+  margin-top: 1.25rem;
+}
+
+.track-sample-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 /* Error / Loading States */
 .track-state-card {
   padding: 28px 24px;

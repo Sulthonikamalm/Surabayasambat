@@ -49,6 +49,19 @@ def test_hosted_demo_10_batches_ai_and_seeded_assignments(project_root, tmp_path
             assert ensure_demo_assignments(db, force=True) is True
             assert ensure_demo_assignments(db, force=True) is False  # idempotent second call
 
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=hosted_module.app), base_url=origin) as guest:
+            examples = (await guest.get("/api/public/track?demo=1")).json()["items"]
+            assert len(examples) == 3
+            images = set()
+            for example in examples:
+                detail = (await guest.get(f"/api/public/track/{example['tracking_code']}")).json()
+                assert detail["simulation_demo"] is True
+                assert detail["public_evidence"] == []
+                image = detail["demo_illustration"]["src"]
+                images.add(image)
+                assert (await guest.get(image)).headers["content-type"] == "image/webp"
+            assert len(images) == 3
+
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=hosted_module.app),
             base_url=origin,
@@ -199,6 +212,9 @@ def test_hosted_demo_10_batches_ai_and_seeded_assignments(project_root, tmp_path
                 },
             )
             assert assign_resp.status_code == 201, assign_resp.text
+            code = assign_resp.json()["tracking_code"]
+            public_detail = (await admin.get(f"/api/public/track/{code}")).json()
+            assert public_detail["simulation_demo"] is True
 
     asyncio.run(scenario())
 

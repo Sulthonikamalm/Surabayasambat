@@ -19,7 +19,6 @@ from pathlib import Path
 from secrets import token_urlsafe
 import time
 from typing import Any
-from uuid import NAMESPACE_DNS, uuid5
 import zlib
 
 from argon2 import PasswordHasher
@@ -31,6 +30,7 @@ from sqlalchemy.orm import Session
 from app.assignments import context as assignment_context, snapshot_ref
 from app.config import PROJECT_ROOT, Settings
 from app.database.models import FindingAssignment, FindingAssignmentUpdate, StaffAccount, utcnow
+from app.demo_examples import demo_uuid as _demo_uuid
 from app.domain import UserRole
 from app.hosted_demo_corpus import (
     BATCH_SIZE,
@@ -210,45 +210,45 @@ def load_demo_state(request: Request) -> tuple[dict[str, Any], bool]:
 
 @lru_cache(maxsize=1)
 def _base_sources() -> list[dict[str, Any]]:
-    return json.loads((ROOT / "api/acquisition_sources.json").read_text())["sources"]
+    return json.loads((ROOT / "api/acquisition_sources.json").read_text(encoding="utf-8"))["sources"]
 
 
 @lru_cache(maxsize=1)
 def _base_runs() -> list[dict[str, Any]]:
-    return json.loads((ROOT / "api/acquisition_runs_page.json").read_text())["runs"]
+    return json.loads((ROOT / "api/acquisition_runs_page.json").read_text(encoding="utf-8"))["runs"]
 
 
 @lru_cache(maxsize=1)
 def _base_posts() -> tuple[list[dict[str, Any]], int]:
-    data = json.loads((ROOT / "api/posts.json").read_text())
+    data = json.loads((ROOT / "api/posts.json").read_text(encoding="utf-8"))
     return data["posts"], int(data.get("total") or len(data["posts"]))
 
 
 @lru_cache(maxsize=1)
 def _base_comments() -> tuple[list[dict[str, Any]], int]:
-    data = json.loads((ROOT / "api/acquisition_comments.json").read_text())
+    data = json.loads((ROOT / "api/acquisition_comments.json").read_text(encoding="utf-8"))
     return data["comments"], int(data.get("total") or len(data["comments"]))
 
 
 @lru_cache(maxsize=1)
 def _base_usage() -> dict[str, Any]:
-    return json.loads((ROOT / "api/usage.json").read_text())
+    return json.loads((ROOT / "api/usage.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def _base_settings() -> dict[str, Any]:
-    return json.loads((ROOT / "api/monitoring-settings.json").read_text())
+    return json.loads((ROOT / "api/monitoring-settings.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def _base_status() -> dict[str, Any]:
-    return json.loads((ROOT / "api/acquisition_status.json").read_text())
+    return json.loads((ROOT / "api/acquisition_status.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def _base_audit_items() -> list[dict[str, Any]]:
     """Normalize legacy flat api/analysis-audit.json items into AnalysisAuditPublic item format."""
-    raw = json.loads((ROOT / "api/analysis-audit.json").read_text())
+    raw = json.loads((ROOT / "api/analysis-audit.json").read_text(encoding="utf-8"))
     items: list[dict[str, Any]] = []
     for row in raw.get("items", []):
         is_complaint = row.get("is_complaint")
@@ -335,8 +335,8 @@ def _base_audit_items() -> list[dict[str, Any]]:
 def _base_dashboard_bundle() -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     """Load base analytics_dashboard.json + all table, map, and urgent items across pages 1..5."""
     directory = ROOT / "api"
-    first = json.loads((directory / "analytics_dashboard.json").read_text())
-    metadata = json.loads((directory / "analytics_match_metadata.json").read_text())
+    first = json.loads((directory / "analytics_dashboard.json").read_text(encoding="utf-8"))
+    metadata = json.loads((directory / "analytics_match_metadata.json").read_text(encoding="utf-8"))
     items: list[dict[str, Any]] = []
     seen: set[str] = set()
 
@@ -358,7 +358,7 @@ def _base_dashboard_bundle() -> tuple[dict[str, Any], list[dict[str, Any]], dict
         path = directory / ("analytics_dashboard.json" if page == 1 else f"analytics_dashboard_page_{page}.json")
         if not path.is_file():
             break
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for item in data["table"]["items"]:
             _add(item)
     for item in [*first.get("urgent_items", []), *first.get("map_points", [])]:
@@ -1457,10 +1457,6 @@ def build_dynamic_dashboard(
 # ---------------------------------------------------------------------------
 # Idempotent Penugasan Seeding in Existing Supabase Tables (5+ Active, 5 Done)
 # ---------------------------------------------------------------------------
-
-def _demo_uuid(tag: str) -> str:
-    return str(uuid5(NAMESPACE_DNS, f"surabayasambat.demo.{tag}"))
-
 
 def _seed_specs() -> list[dict[str, Any]]:
     """12 realistic Surabaya assignments: 5 Active, 2 Review (Clarification), 5 Completed."""

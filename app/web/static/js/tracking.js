@@ -167,6 +167,7 @@ function renderResult(data) {
       el("div", { className: "track-code-row" }, [
         el("span", { className: "track-code-pill", text: `#${code}` }),
         badge(data.status_label, data.status_tone || "running"),
+        data.simulation_demo ? badge("Skenario demo") : null,
         data.urgency_label ? badge(`Urgensi ${data.urgency_label}`) : null,
       ]),
       el("h2", { className: "track-status-title", text: data.summary }),
@@ -252,14 +253,30 @@ function renderResult(data) {
         text: "Dokumentasi foto lapangan akan ditampilkan di sini setelah petugas mengunggah bukti dan diverifikasi oleh tim SurabayaSambat.",
       });
 
+  const demoPhoto = data.demo_illustration;
+  const illustrated = demoPhoto ? el("section", { className: "track-demo-photo" }, [
+    el("h3", { className: "track-section-title", text: "Ilustrasi Kondisi Lapangan" }),
+    el("a", { className: "track-evidence-card", href: demoPhoto.src, target: "_blank", rel: "noopener" }, [
+      el("figure", {}, [
+        el("img", { src: demoPhoto.src, alt: demoPhoto.alt }),
+        el("figcaption", {}, [
+          el("strong", { text: demoPhoto.title }),
+          el("span", { text: "Ilustrasi AI untuk simulasi · Bukan foto lokasi yang tercantum" }),
+        ]),
+      ]),
+    ]),
+  ]) : null;
+
   const lowerGrid = el("section", { className: "track-lower-grid" }, [
     el("div", {}, [
       el("h3", { className: "track-section-title", text: "Linimasa Progres Penanganan" }),
       timelineList,
     ]),
     el("div", {}, [
-      el("h3", { className: "track-section-title", text: "Dokumentasi Lapangan Terverifikasi" }),
-      evidenceContent,
+      illustrated,
+      !illustrated || data.public_evidence?.length
+        ? el("h3", { className: "track-section-title", text: "Dokumentasi Lapangan Terverifikasi" }) : null,
+      !illustrated || data.public_evidence?.length ? evidenceContent : null,
     ]),
   ]);
 
@@ -328,11 +345,19 @@ async function lookupCode(rawCode, { pushUrl = true } = {}) {
 
 async function loadShowcase() {
   try {
-    const response = await fetch("/api/public/track", { headers: { Accept: "application/json" } });
+    const demo = new URLSearchParams(location.search).get("demo") === "1";
+    const response = await fetch(demo ? "/api/public/track?demo=1" : "/api/public/track", {
+      headers: { Accept: "application/json" },
+    });
     if (!response.ok) return;
     const payload = await response.json();
     const items = Array.isArray(payload.items) ? payload.items : [];
     if (!items.length) return;
+    if (demo) {
+      document.getElementById("track-showcase-title").textContent = "Contoh Laporan dalam Simulasi";
+      showcaseSection.querySelector(".track-showcase-note").textContent =
+        "Buka satu skenario untuk meninjau lokasi, linimasa status, dan ilustrasi kondisi lapangan.";
+    }
     showcaseGrid.replaceChildren(
       ...items.map(item =>
         el(
@@ -347,6 +372,9 @@ async function loadShowcase() {
             },
           },
           [
+            item.demo_illustration ? el("img", {
+              className: "track-sample-photo", src: item.demo_illustration.src, alt: "", loading: "lazy",
+            }) : null,
             el("div", { className: "track-sample-top" }, [
               el("span", { className: "track-sample-code", text: `#${item.tracking_code}` }),
               badge(item.status_label, item.status_tone || "running"),
@@ -356,6 +384,7 @@ async function loadShowcase() {
               className: "track-sample-meta",
               text: `${item.category_label} · ${item.location_display}`,
             }),
+            item.simulation_demo ? el("span", { className: "track-sample-meta", text: "Skenario demo" }) : null,
           ],
         ),
       ),

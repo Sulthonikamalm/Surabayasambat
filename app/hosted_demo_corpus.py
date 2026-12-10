@@ -658,6 +658,7 @@ def _build_entry(
     dashboard_item: dict[str, Any] | None = None
     if is_complaint:
         dashboard_item = {
+            "simulation_demo": True,
             "id": prediction_id,
             "prediction_id": prediction_id,
             "signal_id": signal_id,

@@ -164,6 +164,11 @@ document.addEventListener("keydown", event => {
 });
 
 updateConnection();
+api("/api/health")
+  .then(health => {
+    if (health.simulation_demo === true) document.getElementById("demo-session").hidden = false;
+  })
+  .catch(() => {});
 try {
   context.user = await api("/api/auth/me");
   if (context.user.role === "OPERATOR") {
